@@ -1,0 +1,52 @@
+version: '3.8'
+services:
+  api:
+    build: ./api
+    container_name: django
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./api:/code
+    ports:
+      - 8000:8000
+    environment:
+      - DATABASE_NAME=NP_API
+      - POSTGRES_USER=admin123
+      - POSTGRES_PASSWORD=admin123
+    networks:
+      - django-postgres
+  db-postgress:
+    image: postgres:latest
+    container_name: postgres
+    restart: always
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_DB=NP_API
+      - POSTGRES_PASSWORD=admin123
+      - POSTGRES_USER=admin123
+    networks:
+      - django-postgres
+      # - postgres-pgadmin
+  # pgadmin:
+  #   image: dpage/pgadmin4:latest
+  #   container_name: pgadmin
+  #   environment:
+  #     - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
+  #     - PGADMIN_DEFAULT_PASSWORD=admin123
+  #   ports:
+  #     - "5000:80"
+  #   depends_on:
+  #     - db-postgress
+  #   networks:
+  #     - postgres-pgadmin
+networks:
+  # postgres-pgadmin:
+  #   driver: bridge
+  django-postgres:
+    driver: bridge
+volumes:
+  db-data:
+    external: true
+      
