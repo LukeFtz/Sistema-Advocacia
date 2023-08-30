@@ -18,12 +18,19 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 from usuarios import views
+from artigos.views import CategoriaViewSet, ArtigoViewSet
 
 router = routers.DefaultRouter()
+artigos_router = routers.DefaultRouter()
+
 router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
 
+artigos_router.register(r'categorias', CategoriaViewSet)
+artigos_router.register(r'artigo', ArtigoViewSet)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include(router.urls))
+    path('', include(router.urls)),
+    path('artigos/', include(artigos_router.urls))
 ]
