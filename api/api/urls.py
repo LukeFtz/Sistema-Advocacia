@@ -18,7 +18,10 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 from usuarios import views
-from artigos.views import CategoriaViewSet, ArtigoViewSet
+from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view
+from django.views.decorators.csrf import csrf_protect, csrf_exempt
+from django.conf.urls.static import static
+from django.conf import settings
 
 router = routers.DefaultRouter()
 artigos_router = routers.DefaultRouter()
@@ -27,10 +30,11 @@ router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
 
 artigos_router.register(r'categorias', CategoriaViewSet)
-artigos_router.register(r'artigo', ArtigoViewSet)
+artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
-    path('artigos/', include(artigos_router.urls))
-]
+    path('artigos/', include(artigos_router.urls)),
+    path('media/artigos_media/', csrf_exempt(upload_image_view))
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

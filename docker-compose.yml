@@ -28,7 +28,7 @@ services:
       - POSTGRES_USER=admin123
     networks:
       - django-postgres
-      # - postgres-pgadmin
+  #     - postgres-pgadmin
   # pgadmin:
   #   image: dpage/pgadmin4:latest
   #   container_name: pgadmin
