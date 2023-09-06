@@ -18,8 +18,8 @@ class Artigo(models.Model):
               "Image":{
                   "config": {
                       "endpoints":{
-                          "byFile": "http://localhost:8000/media/artigos_media/",
-                          "byUrl": "http://localhost:8000/media/artigos_media/"
+                          "byFile": "media/artigos_media/",
+                          "byUrl": "media/artigos_media/"
                       },
                       "additionalRequestHeaders": [{"Content-Type":"multipart/form-data"}]
                   }

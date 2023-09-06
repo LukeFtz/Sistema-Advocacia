@@ -19,4 +19,4 @@ class ArtigoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Artigo
-        fields = ['url', 'titulo', 'descricao', 'imagem', 'descricao_imagem', 'fonte_imagem', 'conteudo', 'autor', 'categoria']
+        fields = ['id', 'url', 'titulo', 'descricao', 'imagem', 'descricao_imagem', 'fonte_imagem', 'conteudo', 'autor', 'categoria']

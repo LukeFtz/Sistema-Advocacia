@@ -36,5 +36,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
     path('artigos/', include(artigos_router.urls)),
+    # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     path('media/artigos_media/', csrf_exempt(upload_image_view))
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

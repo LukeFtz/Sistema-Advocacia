@@ -12,16 +12,23 @@ class CategoriaViewSet(viewsets.ModelViewSet):
     # permission_classes = [permissions.IsAuthenticated]
 
 class ArtigoViewSet(viewsets.ModelViewSet):
-    queryset = Artigo.objects.all()
+    queryset = Artigo.objects.all().order_by('id').reverse()
     serializer_class = ArtigoSerializer
     # permission_classes = [permissions.IsAuthenticated]
 
-@requires_csrf_token
-def upload_image_view(request):
-    f= request.FILES['image']
-    fs = FileSystemStorage()
-    filename = str(f).split('.')[0]
-    file = fs.save(filename,f)
-    fileurl = fs.url(file)
-    return JsonResponse({'success':1, 'file':{'url':fileurl}})
+class upload_image_view(viewsets.ViewSet):
+    def create(self, request):
+        f= request.FILES['image']
+        fs = FileSystemStorage()
+        filename = str(f).split('.')[0]
+        file = fs.save(filename,f)
+        fileurl = fs.url(file)
+        return JsonResponse({'success':1, 'file':{'url':fileurl}})
 
+    def update(self, request):
+        f= request.FILES['image']
+        fs = FileSystemStorage()
+        filename = str(f).split('.')[0]
+        file = fs.save(filename,f)
+        fileurl = fs.url(file)
+        return JsonResponse({'success':1, 'file':{'url':fileurl}})
