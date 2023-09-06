@@ -15,7 +15,7 @@ class ArtigoSerializer(serializers.ModelSerializer):
     def get_conteudo(self,obj):
         return json.loads(obj.conteudo)
 
-    def create_conteudo(self):
+    # def create_conteudo(self):
 
     class Meta:
         model = Artigo
