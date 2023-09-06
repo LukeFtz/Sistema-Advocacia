@@ -5,7 +5,7 @@ from rest_framework import serializers
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
-        fields = ['nome']
+        fields = ['id','nome']
 
 
 class ArtigoSerializer(serializers.ModelSerializer):

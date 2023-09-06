@@ -30,7 +30,8 @@ router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
 
 artigos_router.register(r'categorias', CategoriaViewSet)
-artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
+artigos_router.register(r'artigo', ArtigoViewSet.as_view({'get':'list'}), basename='artigo')
+artigos_router.register(r'artigo/<int:category>/', ArtigoViewSet.as_view({'get':'retrieve'}), basename='artigo')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
