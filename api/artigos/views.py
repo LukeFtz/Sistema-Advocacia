@@ -1,5 +1,8 @@
+from rest_framework.exceptions import NotFound
+
 from .models import Categoria, Artigo
 from rest_framework import viewsets
+from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import CategoriaSerializer, ArtigoSerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
@@ -13,19 +16,26 @@ class CategoriaViewSet(viewsets.ModelViewSet):
     # permission_classes = [permissions.IsAuthenticated]
 
 class ArtigoViewSet(viewsets.ModelViewSet):
-    def list(self, request):
-        queryset = Artigo.objects.all().order_by('id').reverse()
-        serializer = ArtigoSerializer(queryset, many=True)
-        return Response(serializer.data)
-
-    def retrieve(self, request):
-        queryset = Artigo.objects.filter(categoria = request.query_params('category')).order_by('id').reverse()
-        serializer = ArtigoSerializer(queryset, many=True)
-        return Response(serializer.data)
-
-    # serializer_class = ArtigoSerializer
+    queryset = Artigo.objects.all().order_by('id').reverse()
+    serializer_class = ArtigoSerializer
     # permission_classes = [permissions.IsAuthenticated]
 
+class ArtigoByCategoryViewSet(APIView):
+    def get(self, request, category=None):
+        model_category = Categoria.objects.filter(nome=category).first()
+        if (model_category):
+            list_items = Artigo.objects.filter(categoria=model_category).order_by('id').reverse()
+            serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
+            return Response(serializer.data)
+
+        raise NotFound(detail="Error 404, data not found", code=404)
+
+class ArtigoFrontViewSet(APIView):
+    def get(self, request, category=None):
+        model_category = Categoria.objects.get(name=category.replace('_',' '))
+        list_items = Artigo.objects.filter(categoria=model_category).order_by('id').reverse()
+        serializer = ArtigoSerializer(list_items, many=True,context={'request': request})
+        return Response(serializer.data)
 
 
 class upload_image_view(viewsets.ViewSet):
