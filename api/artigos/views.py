@@ -1,3 +1,6 @@
+import copy
+import json
+
 from rest_framework.exceptions import NotFound
 
 from .models import Categoria, Artigo
@@ -31,11 +34,20 @@ class ArtigoByCategoryViewSet(APIView):
         raise NotFound(detail="Error 404, data not found", code=404)
 
 class ArtigoFrontViewSet(APIView):
-    def get(self, request, category=None):
-        model_category = Categoria.objects.get(name=category.replace('_',' '))
-        list_items = Artigo.objects.filter(categoria=model_category).order_by('id').reverse()
-        serializer = ArtigoSerializer(list_items, many=True,context={'request': request})
-        return Response(serializer.data)
+    def get(self, request):
+        categories = list(Categoria.objects.all().order_by('nome'))
+        front_data = {}
+        for category in categories:
+            data = category.__dict__
+            untreated=Artigo.objects.filter(categoria=category).values().order_by('id').reverse()[:3]
+            new_data = []
+            for item in untreated:
+                newcontent = copy.deepcopy(item)
+                newcontent['conteudo'] = json.loads(item['conteudo'])
+                new_data.append(newcontent)
+            front_data[data['nome']] = new_data
+
+        return Response(front_data)
 
 
 class upload_image_view(viewsets.ViewSet):

@@ -1,3 +1,4 @@
+from rest_framework.fields import CharField
 from rest_framework.utils import json
 
 from .models import Categoria, Artigo
@@ -9,7 +10,6 @@ class CategoriaSerializer(serializers.ModelSerializer):
 
 
 class ArtigoSerializer(serializers.ModelSerializer):
-
     categoria = CategoriaSerializer(many=True)
     conteudo = serializers.SerializerMethodField()
     def get_conteudo(self,obj):
@@ -20,3 +20,5 @@ class ArtigoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Artigo
         fields = ['id', 'url', 'titulo', 'descricao', 'imagem', 'descricao_imagem', 'fonte_imagem', 'conteudo', 'autor', 'categoria']
+
+
