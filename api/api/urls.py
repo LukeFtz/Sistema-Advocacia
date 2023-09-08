@@ -19,12 +19,14 @@ from django.urls import path, include
 from rest_framework import routers
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, ArtigoFrontViewSet
+from atuacao.views import AreaAtuacaoViewSet,DiretrizViewSet, DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet
 from django.views.decorators.csrf import csrf_protect, csrf_exempt
 from django.conf.urls.static import static
 from django.conf import settings
 
 router = routers.DefaultRouter()
 artigos_router = routers.DefaultRouter()
+atuacao_router = routers.DefaultRouter()
 
 router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
@@ -33,14 +35,24 @@ artigos_router.register(r'categorias', CategoriaViewSet)
 artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 # artigos_router.register(r'frontpage', ArtigoFrontViewSet.as_view(), basename='artigo')
 # artigos_router.register(r'artigo/<int:category>/', ArtigoByCategoryViewSet.as_view(), basename='artigo')
+
+atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
+atuacao_router.register(r'diretriz', DiretrizViewSet)
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
+
     path('artigos/', include(artigos_router.urls)),
     path('artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
-    path('artigos/frontpage/', ArtigoFrontViewSet.as_view())
+    path('artigos/frontpage/', ArtigoFrontViewSet.as_view()),
 
-                  # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
+    path('areaatuacao/', include(atuacao_router.urls)),
+    path('areaatuacao/area/<str:atuacao>/', DiretrizByAtuacaoViewSet.as_view()),
+    path('areaatuacao/frontpage/', AtuacaoFrontViewSet.as_view())
+
+    # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

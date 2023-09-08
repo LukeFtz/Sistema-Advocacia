@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django_editorjs import EditorJsField
-from rest_framework.utils import json
 
 
 class Categoria(models.Model):
@@ -33,6 +32,3 @@ class Artigo(models.Model):
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
       def __str__(self):
           return self.titulo
-      def get_conteudo(self):
-          cleaned_data = self.clean()
-          return  json.loads(cleaned_data.get('conteudo'))

@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'django_editorjs',
     'usuarios',
-    'artigos'
+    'artigos',
+    'atuacao'
 ]
 
 MIDDLEWARE = [

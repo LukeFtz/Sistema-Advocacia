@@ -19,15 +19,6 @@ class ArtigoAdmin(admin.ModelAdmin):
             extra_context=extra_context,
         )
 
-    # def add_view(self, request, form_url="", extra_context=None):
-    #     extra_context = extra_context or {}
-    #     extra_context["osm_data"] = self.get_osm_info()
-    #     return super().change_view(
-    #         request,
-    #         form_url,
-    #         extra_context=extra_context,
-    #     )
-
 
 admin.site.register(Categoria)
 admin.site.register(Artigo, ArtigoAdmin)

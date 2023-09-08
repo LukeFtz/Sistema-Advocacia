@@ -1,4 +1,3 @@
-from rest_framework.fields import CharField
 from rest_framework.utils import json
 
 from .models import Categoria, Artigo
