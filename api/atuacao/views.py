@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 
 from rest_framework.exceptions import NotFound
 
@@ -29,6 +30,11 @@ class DiretrizByAtuacaoViewSet(APIView):
         if (model_category):
             _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values().first()
             list_items = Diretrizes.objects.filter(atuacao=model_category).values()
+            host = os.environ.get('LOCAL_HOST')
+            for item in list_items:
+                item['imagem'] = host+'media/'+item['imagem']
+                item['conteudo'] = json.loads(item['conteudo'])
+
             data = {}
             data[_atuacao['nome']] = list_items
 
@@ -40,6 +46,12 @@ class DiretrizByAtuacaoViewSet(APIView):
 class AtuacaoFrontViewSet(APIView):
     def get(self, request):
         atuacao = AreaAtuacao.objects.filter(home=True).values().order_by('posicao')[:6]
+        host = os.environ.get('LOCAL_HOST')
+
+        for item in atuacao:
+            item['imagem'] = host + 'media/' + item['imagem']
+            item['conteudo'] = json.loads(item['conteudo'])
+
         count = AreaAtuacao.objects.all().count()
         front_data = {}
 

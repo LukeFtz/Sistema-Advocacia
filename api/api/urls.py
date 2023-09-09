@@ -39,7 +39,6 @@ artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),

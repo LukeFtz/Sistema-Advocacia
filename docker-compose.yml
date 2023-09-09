@@ -5,6 +5,7 @@ services:
     container_name: django
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
+      - media:/media
       - ./api:/code
     ports:
       - 8000:8000
@@ -12,6 +13,7 @@ services:
       - DATABASE_NAME=NP_API
       - POSTGRES_USER=admin123
       - POSTGRES_PASSWORD=admin123
+      - LOCAL_HOST=http://localhost:8000/
     networks:
       - django-postgres
   db-postgress:
@@ -48,5 +50,7 @@ networks:
     driver: bridge
 volumes:
   db-data:
+    external: true
+  media:
     external: true
       
