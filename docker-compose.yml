@@ -1,5 +1,19 @@
 version: '3.8'
 services:
+  web:
+    build: ./web
+    container_name: next-app
+    environment:
+      API_HOST: ${API_HOST}
+    env_file:
+      - .env
+    volumes:
+      - ./web:/app
+    restart: always
+    ports:
+      - 3000:3000
+    networks:
+      - next-django    
   api:
     build: ./api
     container_name: django
@@ -29,6 +43,7 @@ services:
       - POSTGRES_PASSWORD=admin123
       - POSTGRES_USER=admin123
     networks:
+      - next-django
       - django-postgres
   #     - postgres-pgadmin
   # pgadmin:
@@ -46,6 +61,8 @@ services:
 networks:
   # postgres-pgadmin:
   #   driver: bridge
+  next-django:
+    driver: bridge
   django-postgres:
     driver: bridge
 volumes:
