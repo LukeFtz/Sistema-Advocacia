@@ -7,7 +7,6 @@ export const getAtuacoes = async () => {
         process.env.API_HOST + process.env.ATUACAO_END_POINT
       );
       const json: autacaoType[] = await response.json();
-      console.log(json);
       return json;
     } else {
       console.log("No Server Defined");

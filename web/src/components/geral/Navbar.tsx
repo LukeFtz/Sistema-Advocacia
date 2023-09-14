@@ -1,25 +1,20 @@
-import "server-only";
+// import "server-only";
 import React from "react";
 import { getAtuacoes } from "../../../utilities/requests/layoutRequests";
-// const NavItems = createContext(null);
+import dynamic from "next/dynamic";
 
 const Navbar: React.FC = async () => {
-  // const navItems = useContext(NavItems);
   const data = await getAtuacoes();
-  console.log("data");
+
+  const DynamicNavbar = dynamic(() => import("./NavBarContent"), {
+    loading: () => <p>Loading...</p>,
+  });
+
   if (!data) {
-    console.log(data);
     return <div />;
   }
 
-  console.log(data);
-  // useEffect(() => {
-  //   console.log(process.env.API_HOST);
-  //   if (!navItems) {
-  //   }
-  // }, []);
-
-  return <div>asd{data[0].nome}</div>;
+  return <DynamicNavbar />;
 };
 
 export default Navbar;
