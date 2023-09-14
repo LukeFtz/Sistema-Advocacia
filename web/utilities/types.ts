@@ -1,0 +1,39 @@
+interface paragraph {
+  text: string;
+}
+
+interface header {
+  text: string;
+  level: number;
+}
+
+interface list {
+  style: "ordered" | "unordered";
+  items: string[];
+}
+
+interface cheackList {
+  items: {
+    text: string;
+    checked: boolean;
+  }[];
+}
+
+interface link {
+  link: string;
+}
+
+export interface autacaoType {
+  id: number;
+  nome: string;
+  imagem: string;
+  icone: string;
+  conteudo: {
+    blocks: [
+      {
+        type: "paragraph" | "Header" | "List" | "Checklist" | "Link";
+        data: paragraph | header | list | cheackList | link;
+      }
+    ];
+  };
+}

@@ -1,15 +1,30 @@
 version: '3.8'
 services:
   web:
-    build: ./web
+    build: 
+      context: ./web
+      dockerfile: Dockerfile
     container_name: next-app
     environment:
+      NODE_ENV: development
       API_HOST: ${API_HOST}
     env_file:
       - .env
-    volumes:
-      - ./web:/app
-    restart: always
+    # environment:
+    #   API_HOST: http://localhost:8000/
+    # volumes:
+    #   - ./web/src:/app/src
+    #   - ./web/public:/app/public
+    x-develop:
+      watch:
+        - action: sync
+          path: ./web
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+    restart: on-failure
     ports:
       - 3000:3000
     networks:
@@ -23,6 +38,7 @@ services:
       - ./api:/code
     ports:
       - 8000:8000
+    restart: on-failure
     environment:
       - DATABASE_NAME=NP_API
       - POSTGRES_USER=admin123
@@ -30,6 +46,7 @@ services:
       - LOCAL_HOST=http://localhost:8000/
     networks:
       - django-postgres
+      - next-django
   db-postgress:
     image: postgres:latest
     container_name: postgres
@@ -43,7 +60,6 @@ services:
       - POSTGRES_PASSWORD=admin123
       - POSTGRES_USER=admin123
     networks:
-      - next-django
       - django-postgres
   #     - postgres-pgadmin
   # pgadmin:

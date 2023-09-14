@@ -1,0 +1,5 @@
+.next/
+.vscode/
+.gitignore
+README.md
+node_modules/
