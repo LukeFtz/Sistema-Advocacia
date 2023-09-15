@@ -9,13 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "home-bg": "url('../../public/geral/predio.png')",
+        // "home-line": "url('../../public/svg/line.png')",
       },
       colors: {
         "dark-blue": "#03021C",
         "drop-gray": "#F0F0F0",
+        "black-opacity": "#00000030",
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],

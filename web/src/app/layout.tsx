@@ -40,7 +40,9 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
+        {/* <div className=""> */}
         <Navbar />
+        {/* </div> */}
         {children}
       </body>
     </html>
