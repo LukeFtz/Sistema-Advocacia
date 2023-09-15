@@ -45,14 +45,14 @@ class DiretrizByAtuacaoViewSet(APIView):
 
 class AtuacaoFrontViewSet(APIView):
     def get(self, request):
-        atuacao = AreaAtuacao.objects.filter(home=True).values().order_by('posicao')[:6]
+        atuacao = AreaAtuacao.objects.filter(home=True).values().order_by('posicao')[:8]
         host = os.environ.get('LOCAL_HOST')
 
         for item in atuacao:
             item['imagem'] = host + 'media/' + item['imagem']
             item['conteudo'] = json.loads(item['conteudo'])
 
-        count = AreaAtuacao.objects.all().count()
+        count = AreaAtuacao.objects.all().count()-8
         front_data = {}
 
         front_data['count'] = count

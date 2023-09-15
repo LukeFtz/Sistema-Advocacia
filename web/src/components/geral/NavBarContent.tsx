@@ -2,10 +2,14 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { dropDownMouse } from "../../../utilities/layoutTypes";
+import { autacaoType } from "../../../utilities/types";
+import Image from "next/image";
+import artigoIcone from "public/geral/artigosicon.svg";
+// import { API_HOST } from "../../../utilities/constants";
 
 // import { Container } from './styles';
-
-const NavBarContent: React.FC = () => {
+const API_HOST = "localhost";
+const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
 
   const [inBtnAtuacao, setInBtnAtucao] = useState<boolean>(false);
@@ -78,11 +82,34 @@ const NavBarContent: React.FC = () => {
       {dropAtuacao && (
         <div
           id="id_areaatuacao_dropdown"
-          className="w-full h-96 bg-drop-gray"
+          className="w-full bg-drop-gray py-10"
           onMouseOver={mouseInAtuacaoContent}
           onMouseLeave={mouseOutAtuacaoContent}
         >
-          asdsa
+          <div className="w-9/12 h-full mx-auto grid grid-flow-row grid-cols-4">
+            <div className="col-span-3 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
+              {data.map((item) => (
+                <Link
+                  href={"#"}
+                  className="flex flex-row gap-4 hover:bg-slate-400 transition-colors"
+                  key={item.id}
+                >
+                  <div className="my-auto p-1">
+                    <Image
+                      src={item.icone.replace("api", API_HOST)}
+                      width={40}
+                      height={40}
+                      alt={item.nome}
+                    />
+                  </div>
+                  <div className="my-auto">{item.nome}</div>
+                </Link>
+              ))}
+            </div>
+            <div className="my-auto">
+              <Image src={artigoIcone} alt="Artigo icone" />
+            </div>
+          </div>
         </div>
       )}
     </div>

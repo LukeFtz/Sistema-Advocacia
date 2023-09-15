@@ -19,6 +19,7 @@ const config: Config = {
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],
+        raleway: "[sans-serif]",
       },
       spacing: {
         half: "40rem",

@@ -2,9 +2,12 @@ from django.db import models
 from django.contrib.auth.models import User
 from django_editorjs import EditorJsField
 
+from atuacao.validators import validate_icon_extension
+
 
 class Categoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
+    icone = models.FileField(upload_to='atuacao/icons/', validators=[validate_icon_extension], null=True)# remover o null
     def __str__(self):
         return self.nome
 
@@ -25,7 +28,15 @@ class Artigo(models.Model):
                       },
                       "additionalRequestHeaders": [{"Content-Type":"multipart/form-data"}]
                   }
+              },
+              "Header":{
+                  "config":{
+                      'placeholder':'Enter a header',
+                      'levels': [1, 2, 3, 4],
+
+                  }
               }
+
           }
       })
       autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))

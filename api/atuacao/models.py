@@ -4,7 +4,6 @@ from .validators import validate_icon_extension
 
 class AreaAtuacao(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
-    descricao = models.CharField(max_length=300)
     home = models.BooleanField()
     posicao = models.IntegerField(unique=True, verbose_name='Posição', blank=True, null=True)
     imagem = models.ImageField(upload_to='atuacao/')
@@ -18,6 +17,13 @@ class AreaAtuacao(models.Model):
                         "byUrl": "media/artigos_media/"
                     },
                     "additionalRequestHeaders": [{"Content-Type": "multipart/form-data"}]
+                }
+            },
+            "Header": {
+                "config": {
+                    'placeholder': 'Enter a header',
+                    'levels': [1, 2, 3, 4],
+
                 }
             }
         }

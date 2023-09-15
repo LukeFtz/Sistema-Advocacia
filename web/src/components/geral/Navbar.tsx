@@ -14,7 +14,7 @@ const Navbar: React.FC = async () => {
     return <div />;
   }
 
-  return <DynamicNavbar />;
+  return <DynamicNavbar data={data} />;
 };
 
 export default Navbar;

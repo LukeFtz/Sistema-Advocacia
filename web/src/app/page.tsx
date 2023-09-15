@@ -1,9 +1,9 @@
-import Image from "next/image";
+import InitialScreen from "@/components/home/InitialScreen";
 
 export default function Home() {
   return (
-    <div>
-      <p></p>
+    <div className="w-screen">
+      <InitialScreen />
     </div>
   );
 }
