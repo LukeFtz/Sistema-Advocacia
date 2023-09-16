@@ -15,11 +15,13 @@ const config: Config = {
       colors: {
         "dark-blue": "#03021C",
         "drop-gray": "#F0F0F0",
-        "black-opacity": "#00000030",
+        "black-opacity": "#00000050",
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],
-        raleway: "[sans-serif]",
+        raleway: ["Raleway", "sans-serif"],
+        cinzel: ["Cinzel", "serif"],
+        playfair: ["Playfair Display", "serif"],
       },
       spacing: {
         half: "40rem",

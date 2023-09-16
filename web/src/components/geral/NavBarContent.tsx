@@ -82,7 +82,7 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
       {dropAtuacao && (
         <div
           id="id_areaatuacao_dropdown"
-          className="w-full bg-drop-gray py-10 absolute"
+          className="w-full bg-drop-gray py-10 absolute z-50"
           onMouseOver={mouseInAtuacaoContent}
           onMouseLeave={mouseOutAtuacaoContent}
         >
