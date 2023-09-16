@@ -2,6 +2,7 @@ import React from "react";
 // import InitialScreenLabel from "./InitialScreenLabel";
 import dynamic from "next/dynamic";
 import Contact from "./Contact";
+import National from "./National";
 // import { Container } from './styles';
 
 const InitialScreen: React.FC = () => {
@@ -11,20 +12,23 @@ const InitialScreen: React.FC = () => {
 
   return (
     <div className="w-full">
-      <div className="w-full h-screen bg-home-bg overflow-y-hidden">
-        <div className="w-full h-screen bg-black-opacity flex flex-row justify-center">
-          {/* <div className="w-1/12"></div> */}
+      <div className="w-full bg-home-bg bg-no-repeat ">
+        <div className="w-full h-screen flex flex-row justify-center">
           <div className="w-1/3 h-3/4 grid content-center">
             <Label />
           </div>
           <div className="w-1/12"></div>
-
-          <div className="w-1/3 h-auto backdrop-blur-sm backdrop-brightness-150 mb-5 mt-5 rounded-2xl">
+          <div
+            className="w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+                          border-8 border-black/50 shadow-card "
+          >
             <Contact />
           </div>
         </div>
+        <div className="">
+          <National />
+        </div>
       </div>
-      {/* <div className="">adsad</div> */}
     </div>
   );
 };

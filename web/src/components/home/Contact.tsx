@@ -11,16 +11,7 @@ const Contact: React.FC = () => {
       {/* <div className="absolute w-full h-full" /> */}
       <div className="flex flex-row justify-center mt-5">
         <div className="basis-1/5 my-auto flex justify-center">
-          <Image
-            src={mailIcon}
-            alt="e-mail icone"
-            //   sizes="100%"
-            //   // Make the image display full width
-            //   style={{
-            //     width: "100%",
-            //     height: "auto",
-            //   }}
-          />
+          <Image src={mailIcon} alt="e-mail icone" />
         </div>
         <div className="basis-9/12">
           <p className="font-playfair text-white text-3xl text-center">
@@ -51,6 +42,14 @@ const Contact: React.FC = () => {
           className="w-full text-lg p-2 px-5 rounded-2xl h-52"
           placeholder="menssagem"
         />
+      </div>
+      <div className="m-5 flex justify-center">
+        <button
+          className="w-4/5 text-center p-5 bg-green-600/80 hover:bg-green-600 rounded-xl
+                    font-cinzel text-xl text-white transition-colors hover:cursor-pointer"
+        >
+          Entar Em Contato
+        </button>
       </div>
       {/* </div> */}
     </div>

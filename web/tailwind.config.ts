@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       backgroundImage: {
-        "home-bg": "url('../../public/geral/predio.png')",
+        "home-bg": "url('../../public/geral/predio.jpg')",
         // "home-line": "url('../../public/svg/line.png')",
       },
       colors: {
@@ -25,6 +25,9 @@ const config: Config = {
       },
       spacing: {
         half: "40rem",
+      },
+      boxShadow: {
+        card: "0 0 10px rgba(0, 0, 0, 0.5)",
       },
     },
   },
