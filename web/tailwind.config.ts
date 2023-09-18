@@ -17,6 +17,7 @@ const config: Config = {
         "drop-gray": "#F0F0F0",
         "black-opacity": "#00000050",
         "custom-orange": "#8E641A",
+        "inverted-blue": "#fff6e3",
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],

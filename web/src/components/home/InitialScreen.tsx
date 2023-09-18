@@ -7,6 +7,7 @@ import Atuacoes from "./Atuacoes";
 import { getFrontPage } from "../../../utilities/requests/layoutRequests";
 import { data } from "autoprefixer";
 import { frontpage } from "../../../utilities/types";
+import Valores from "./Valores";
 // import { Container } from './styles';
 
 const InitialScreen: React.FC = async () => {
@@ -59,6 +60,7 @@ const InitialScreen: React.FC = async () => {
           <National />
         </div>
         <Atuacoes data={frontdata.atuacao} />
+        <Valores />
       </div>
     </div>
   );
