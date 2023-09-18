@@ -4,6 +4,7 @@ import os
 
 from rest_framework.exceptions import NotFound
 
+from artigos.models import Artigo
 from .models import AreaAtuacao, Diretrizes
 from rest_framework import viewsets
 from rest_framework.views import APIView
@@ -45,12 +46,12 @@ class DiretrizByAtuacaoViewSet(APIView):
 
 class AtuacaoFrontViewSet(APIView):
     def get(self, request):
-        atuacao = AreaAtuacao.objects.filter(home=True).values().order_by('posicao')[:8]
-        host = os.environ.get('LOCAL_HOST')
+        atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
+        # host = os.environ.get('LOCAL_HOST')
 
         for item in atuacao:
-            item['imagem'] = host + 'media/' + item['imagem']
-            item['conteudo'] = json.loads(item['conteudo'])
+            item['icone'] ='media/' + item['icone']
+            # item['conteudo'] = json.loads(item['conteudo'])
 
         count = AreaAtuacao.objects.all().count()-8
         front_data = {}
@@ -58,4 +59,16 @@ class AtuacaoFrontViewSet(APIView):
         front_data['count'] = count
         front_data['atuacao'] = atuacao
 
-        return Response(front_data)
+        data = Artigo.objects.all().values('id','titulo','imagem').order_by('id').reverse()[:3]
+
+        for item in data:
+            item['imagem'] ='media/' + item['imagem']
+
+        response={}
+        response['atuacao']=front_data
+        response['artigos']=data
+
+
+
+        return Response(response)
+        # return Response(front_data)

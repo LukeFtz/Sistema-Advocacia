@@ -49,7 +49,7 @@ urlpatterns = [
 
     path('areaatuacao/', include(atuacao_router.urls)),
     path('areaatuacao/area/<str:atuacao>/', DiretrizByAtuacaoViewSet.as_view()),
-    path('areaatuacao/frontpage/', AtuacaoFrontViewSet.as_view())
+    path('frontpage/', AtuacaoFrontViewSet.as_view())
 
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))

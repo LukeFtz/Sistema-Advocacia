@@ -37,3 +37,22 @@ export interface autacaoType {
     ];
   };
 }
+
+export interface atuacaoFrontPage {
+  count: number;
+  atuacao: {
+    id: number;
+    nome: string;
+    icone: string;
+  }[];
+}
+export interface artigosFrontPage {
+  id: number;
+  titulo: string;
+  imagem: string;
+}
+
+export interface frontpage {
+  atuacao: atuacaoFrontPage;
+  artigos: artigosFrontPage[];
+}

@@ -3,12 +3,42 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Contact from "./Contact";
 import National from "./National";
+import Atuacoes from "./Atuacoes";
+import { getFrontPage } from "../../../utilities/requests/layoutRequests";
+import { data } from "autoprefixer";
+import { frontpage } from "../../../utilities/types";
 // import { Container } from './styles';
 
-const InitialScreen: React.FC = () => {
+const InitialScreen: React.FC = async () => {
   const Label = dynamic(() => import("./InitialScreenLabel"), {
     loading: () => <p>Loading...</p>,
   });
+
+  const frontdata: frontpage | null = await getFrontPage();
+
+  if (!frontdata) {
+    return (
+      <div className="w-full">
+        <div className="w-full bg-home-bg bg-no-repeat ">
+          <div className="w-full h-screen flex flex-row justify-center">
+            <div className="w-1/3 h-3/4 grid content-center">
+              <Label />
+            </div>
+            <div className="w-1/12"></div>
+            <div
+              className="w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+                          border-8 border-black/50 shadow-card "
+            >
+              <Contact />
+            </div>
+          </div>
+          <div className="">
+            <National />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">
@@ -28,6 +58,7 @@ const InitialScreen: React.FC = () => {
         <div className="">
           <National />
         </div>
+        <Atuacoes data={frontdata.atuacao} />
       </div>
     </div>
   );
