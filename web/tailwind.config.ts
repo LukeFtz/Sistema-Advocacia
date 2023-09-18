@@ -12,12 +12,16 @@ const config: Config = {
         "home-bg": "url('../../public/geral/predio.jpg')",
         // "home-line": "url('../../public/svg/line.png')",
       },
+      backgroundSize: {
+        "fill-width": "100%",
+      },
       colors: {
         "dark-blue": "#03021C",
         "drop-gray": "#F0F0F0",
         "black-opacity": "#00000050",
         "custom-orange": "#8E641A",
-        "inverted-blue": "#fff6e3",
+        "custom-light-orange": "#E8BB6F",
+        "custom-blue": "#00091C",
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],
@@ -27,10 +31,18 @@ const config: Config = {
       },
       spacing: {
         half: "40rem",
+        negative: "-2rem",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
         card_btn: "0 4px 10px rgba(0, 0, 0, 0.5)",
+        "to-right": "15px 5px 5px rgba(0, 0, 0, 0.25)",
+      },
+      width: {
+        "blue-tags": "10%",
+      },
+      borderRadius: {
+        large: "3rem",
       },
     },
   },

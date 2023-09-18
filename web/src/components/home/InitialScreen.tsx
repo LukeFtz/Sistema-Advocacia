@@ -8,6 +8,7 @@ import { getFrontPage } from "../../../utilities/requests/layoutRequests";
 import { data } from "autoprefixer";
 import { frontpage } from "../../../utilities/types";
 import Valores from "./Valores";
+import ConteConosco from "./ConteConosco";
 // import { Container } from './styles';
 
 const InitialScreen: React.FC = async () => {
@@ -43,7 +44,7 @@ const InitialScreen: React.FC = async () => {
 
   return (
     <div className="w-full">
-      <div className="w-full bg-home-bg bg-no-repeat ">
+      <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
         <div className="w-full h-screen flex flex-row justify-center">
           <div className="w-1/3 h-3/4 grid content-center">
             <Label />
@@ -61,6 +62,7 @@ const InitialScreen: React.FC = async () => {
         </div>
         <Atuacoes data={frontdata.atuacao} />
         <Valores />
+        <ConteConosco />
       </div>
     </div>
   );
