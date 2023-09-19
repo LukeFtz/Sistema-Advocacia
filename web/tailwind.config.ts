@@ -45,6 +45,9 @@ const config: Config = {
       width: {
         "blue-tags": "10%",
       },
+      height: {
+        line: "1px",
+      },
       borderRadius: {
         large: "3rem",
       },

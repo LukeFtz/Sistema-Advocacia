@@ -15,7 +15,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
         {/* <div>&ensp;</div> */}
         {/* <div>&ensp;</div> */}
         <div className="col-span-2">
-          <p className="font-playfair text-custom-orange">
+          <p className="font-playfair text-custom-orange text-lg">
             Um dos melhores escritórios de advocacia do Brasil, mais de 500
             clientes satisfeitos!
           </p>

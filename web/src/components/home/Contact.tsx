@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const Contact: React.FC = () => {
   return (
-    <div className="w-full p-5">
+    <div className="w-full md:p-2 xl:p-5">
       {/* <div className="w-11/12 p-5  "> */}
       {/* <div className="absolute w-full h-full" /> */}
       <div className="flex flex-row justify-center mt-5">
@@ -19,33 +19,33 @@ const Contact: React.FC = () => {
           </p>
         </div>
       </div>
-      <div className="m-5 mt-14">
+      <div className="md:m-2 md:mt-8 xl:m-5 xl:mt-14">
         <input
-          className="w-full text-lg p-2 px-5 rounded-2xl"
+          className="w-full xl:text-lg p-2 px-5 rounded-2xl"
           placeholder="Nome Completo"
         />
       </div>
-      <div className="m-5">
+      <div className="md:m-2 xl:m-5">
         <input
-          className="w-full text-lg p-2 px-5 rounded-2xl"
+          className="w-full xl:text-lg p-2 px-5 rounded-2xl"
           placeholder="Numero: (xx) xxxxxx-xxxx"
         />
       </div>
-      <div className="m-5">
+      <div className="md:m-2 xl:m-5">
         <input
-          className="w-full text-lg p-2 px-5 rounded-2xl"
+          className="w-full xl:text-lg p-2 px-5 rounded-2xl"
           placeholder="Email: exemplo@exemplo.com"
         />
       </div>
-      <div className="m-5">
+      <div className="md:m-2 xl:m-5">
         <textarea
-          className="w-full text-lg p-2 px-5 rounded-2xl h-52"
+          className="w-full xl:text-lg p-2 px-5 rounded-2xl xl:h-52 md:h-40"
           placeholder="menssagem"
         />
       </div>
-      <div className="m-5 flex justify-center">
+      <div className="md:m-2 xl:m-5 flex justify-center">
         <button
-          className="w-4/5 text-center p-5 bg-green-600/80 hover:bg-green-600 rounded-xl
+          className="md:w-10/12 ld:w-1/2 xl:w-4/5 text-center p-5 bg-green-600/80 hover:bg-green-600 rounded-xl
                     font-cinzel text-xl text-white transition-colors hover:cursor-pointer"
         >
           Entar Em Contato

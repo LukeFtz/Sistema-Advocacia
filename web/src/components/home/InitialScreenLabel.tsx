@@ -56,10 +56,10 @@ function InitialScreenLabel() {
         </defs>
       </svg>
       <div className="w-full z-10">
-        <h1 className="font-cinzel text-6xl leading-relaxed text-white pt-20 text-center">
+        <h1 className="font-cinzel 2xl:text-6xl lg:text-4xl md:text-3xl leading-relaxed text-white pt-20 text-center">
           Advocacia de Excelência
         </h1>
-        <p className="font-playfair text-center pt-5 text-amber-300 text-3xl">
+        <p className="font-playfair text-center pt-5 text-amber-300 2xl:text-3xl lg:text-xl md:text-lg">
           Disponíveis a qualquer tempo!
         </p>
       </div>

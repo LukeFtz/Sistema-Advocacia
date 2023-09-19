@@ -22,7 +22,7 @@ const InitialScreen: React.FC = async () => {
   if (!frontdata) {
     return (
       <div className="w-full">
-        <div className="w-full bg-home-bg bg-no-repeat ">
+        <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
           <div className="w-full h-screen flex flex-row justify-center">
             <div className="w-1/3 h-3/4 grid content-center">
               <Label />
@@ -38,6 +38,15 @@ const InitialScreen: React.FC = async () => {
           <div className="">
             <National />
           </div>
+          {/* <Atuacoes data={frontdata.atuacao} /> */}
+          <Valores />
+          <ConteConosco />
+          <p className="text-center font-raleway font-semibold w-1/2 mx-auto">
+            Visamos abordar assuntos que mantenha as pessoas informadas além de
+            manter a clareza dos processos constitucionais para isso temos nossa
+            seção de artigos.
+          </p>
+          {/* <Artigos data={frontdata.artigos} /> */}
         </div>
       </div>
     );
@@ -47,12 +56,12 @@ const InitialScreen: React.FC = async () => {
     <div className="w-full">
       <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
         <div className="w-full h-screen flex flex-row justify-center">
-          <div className="w-1/3 h-3/4 grid content-center">
+          <div className="md:w-1/4 xl:w-1/3 md:h-1/2 xl:h-3/4 grid content-center">
             <Label />
           </div>
           <div className="w-1/12"></div>
           <div
-            className="w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+            className=" md:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
                           border-8 border-black/50 shadow-card "
           >
             <Contact />
