@@ -7,7 +7,7 @@ const Navbar: React.FC = async () => {
   const data = await getAtuacoes();
 
   const DynamicNavbar = dynamic(() => import("./NavBarContent"), {
-    loading: () => <p>Loading...</p>,
+    loading: () => <p>Loading ...</p>,
   });
 
   if (!data) {
