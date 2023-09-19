@@ -1,4 +1,3 @@
-export interface dropDownMouse {
-  btn: boolean;
-  content: boolean;
+export interface mobileNavbar {
+  open: boolean;
 }

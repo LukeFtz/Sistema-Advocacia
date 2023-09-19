@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { dropDownMouse } from "../../../utilities/layoutTypes";
+import { mobileNavbar } from "../../../utilities/layoutTypes";
 import { autacaoType } from "../../../utilities/types";
 import Image from "next/image";
 import artigoIcone from "public/geral/artigosicon.svg";
@@ -13,6 +13,9 @@ import Menu from "./Menu";
 const API_HOST = "localhost";
 const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
+  const [dropMobileMenu, setDropMobileMenu] = useState<mobileNavbar>({
+    open: false,
+  });
   const [dropAtuacaoMobile, setDropAtuacaoMobile] = useState<boolean>(false);
 
   const [inBtnAtuacao, setInBtnAtucao] = useState<boolean>(false);
@@ -21,6 +24,10 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
   const showAtuacao = () => {
     setInBtnAtucao(true);
     setDropAtuacao(true);
+  };
+  const dropMobileNavbar = () => {
+    const aux: mobileNavbar = dropMobileMenu;
+    setDropMobileMenu({ open: !aux.open });
   };
   const toggleAtuacao = () => {
     setDropAtuacaoMobile((prev) => !prev);
@@ -45,7 +52,7 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
 
   return (
     <div>
-      <div className="hidden md:visible">
+      <div className="w-full hidden md:visible">
         <div className="w-full h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
           <div className="mx-8 my-auto">asdsa</div>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">
@@ -120,82 +127,84 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
           </div>
         )}
       </div>
-      <div className="w-full z-30 md:hidden">
+      <div className="w-full md:hidden visible">
         <div className="w-full flex flex-row justify-between items-center h-20 text-white bg-dark-blue">
           <div className="mx-8">asdsa</div>
-          <div className="me-8">
-            <Menu />
+          <div className="me-8" onClick={dropMobileNavbar}>
+            <Menu {...dropMobileMenu} />
           </div>
         </div>
-        <div className="w-full bg-dark-blue absolute z-30">
-          <div className="bg-gradient-to-r from-transparent to-transparent via-white h-line w-full" />
-          <div className="text-white flex flex-col h-full  gap-1 font-bai_jamjuree pb-8 will-change-scroll relative">
-            <Link
-              href={"#"}
-              className="py-2 ps-5  h-full w-full flex items-center mt-3"
-            >
-              Início
-            </Link>
-            <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+        {dropMobileMenu.open && (
+          <div className="w-full bg-dark-blue absolute z-30">
+            <div className="bg-gradient-to-r from-transparent to-transparent via-white h-line w-full" />
+            <div className="text-white flex flex-col h-full  gap-1 font-bai_jamjuree pb-8 will-change-scroll relative">
+              <Link
+                href={"#"}
+                className="py-2 ps-5  h-full w-full flex items-center mt-3"
+              >
+                Início
+              </Link>
+              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
 
-            <Link
-              href={"#"}
-              onClick={toggleAtuacao}
-              className="py-2 ps-5  h-full w-full flex items-center"
-            >
-              Área de Atuação
-            </Link>
-            <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
-            {dropAtuacaoMobile && (
-              <div className="flex justify-center flex-col h-fit">
-                <Link href={"#"} className="mx-auto my-3">
-                  <Image src={atuacaomobile} alt="atuacao icone" />
-                </Link>
-                {data.map((item) => (
-                  <div className="flex flex-col" key={item.id}>
-                    <Link
-                      href={"#"}
-                      className="flex flex-row gap-4 ms-10 me-10"
-                    >
-                      <div className="my-auto p-1">
-                        <Image
-                          src={item.icone.replace("api", API_HOST)}
-                          width={30}
-                          height={30}
-                          alt={item.nome}
-                        />
-                      </div>
-                      <div className="my-auto">{item.nome}</div>
-                    </Link>
-                    <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
-                  </div>
-                ))}
-              </div>
-            )}
-            <Link
-              href={"#"}
-              className="py-2 ps-5  h-full w-full flex items-center"
-            >
-              Artigos
-            </Link>
-            <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+              <Link
+                href={"#"}
+                onClick={toggleAtuacao}
+                className="py-2 ps-5  h-full w-full flex items-center"
+              >
+                Área de Atuação
+              </Link>
+              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+              {dropAtuacaoMobile && (
+                <div className="flex justify-center flex-col h-fit">
+                  <Link href={"#"} className="mx-auto my-3">
+                    <Image src={atuacaomobile} alt="atuacao icone" />
+                  </Link>
+                  {data.map((item) => (
+                    <div className="flex flex-col" key={item.id}>
+                      <Link
+                        href={"#"}
+                        className="flex flex-row gap-4 ms-10 me-10"
+                      >
+                        <div className="my-auto p-1">
+                          <Image
+                            src={item.icone.replace("api", API_HOST)}
+                            width={30}
+                            height={30}
+                            alt={item.nome}
+                          />
+                        </div>
+                        <div className="my-auto">{item.nome}</div>
+                      </Link>
+                      <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
+                    </div>
+                  ))}
+                </div>
+              )}
+              <Link
+                href={"#"}
+                className="py-2 ps-5  h-full w-full flex items-center"
+              >
+                Artigos
+              </Link>
+              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
 
-            <Link
-              href={"#"}
-              className="py-2 ps-5  h-full w-full flex items-center"
-            >
-              Sobre
-            </Link>
-            <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+              <Link
+                href={"#"}
+                className="py-2 ps-5  h-full w-full flex items-center"
+              >
+                Sobre
+              </Link>
+              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
 
-            <Link
-              href={"#"}
-              className="py-2 ps-5  h-full w-full flex items-center"
-            >
-              Contato
-            </Link>
+              <Link
+                href={"#"}
+                className="py-2 ps-5  h-full w-full flex items-center"
+              >
+                Contato
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
