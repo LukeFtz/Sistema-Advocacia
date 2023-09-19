@@ -1,0 +1,105 @@
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import facebook from "public/svg/social/facebook.svg";
+import instagram from "public/svg/social/instagram.svg";
+import twitter from "public/svg/social/twitter.svg";
+import youtube from "public/svg/social/youtube.svg";
+// import { Container } from './styles';
+
+const Footer: React.FC = () => {
+  return (
+    <div className="bg-custom-blue w-full flex justify-center py-10">
+      <div className="w-3/4 grid grid-cols-3 gap-x-5">
+        <div className="flex flex-col gap-y-6">
+          <div>
+            <p className="font-raleway text-2xl text-white">Endereço</p>
+            <p className="w-10/12 font-raleway text-white ml-6 mt-3">
+              SHS quadra 6 Bloco C, salas 226/227 - Brasil 21 - Asa Sul,
+              Brasília - DF, 70316-109Brasília, Distrito Federal, 70316-109, BR
+            </p>
+          </div>
+          <div>
+            <p className="font-raleway text-2xl text-white">Telefone</p>
+            <p className="w-10/12 font-raleway text-white ml-6 mt-3">
+              (61) 99426-7511
+            </p>
+          </div>
+          <div>
+            <p className="font-raleway text-2xl text-white">Email</p>
+            <p className="w-10/12 font-raleway text-white ml-6 mt-3">
+              faleconosco@nascimentopeixotoadvogados.com.br
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col gap-y-6">
+          <div>
+            <p className="font-raleway text-2xl text-white">Páginas</p>
+          </div>
+          <div className="flex flex-col gap-y-2">
+            <Link href={"#"} className="font-raleway text-white">
+              Início
+            </Link>
+            <Link href={"#"} className="font-raleway text-white">
+              Área de Atuação
+            </Link>
+            <Link href={"#"} className="font-raleway text-white">
+              Artigos
+            </Link>
+            <Link href={"#"} className="font-raleway text-white">
+              Sobre
+            </Link>
+            <Link href={"#"} className="font-raleway text-white">
+              Contato
+            </Link>
+          </div>
+        </div>
+        <div className="flex flex-col gap-y-6">
+          <div>
+            <p className="font-raleway text-2xl text-white">Siga-nos</p>
+          </div>
+          <div className="flex flex-col gap-y-2">
+            <div className="flex flex-row">
+              <Image
+                width={20}
+                height={21}
+                src={facebook}
+                alt="facebook icon"
+              />
+              <a href={"#"} className="font-raleway text-white">
+                Facebook
+              </a>
+            </div>
+            <div className="flex flex-row">
+              <Image width={20} height={21} src={twitter} alt="twitter icon" />
+
+              <a href={"#"} className="font-raleway text-white">
+                Twitter
+              </a>
+            </div>
+            <div className="flex flex-row">
+              <Image
+                width={20}
+                height={21}
+                src={instagram}
+                alt="instagram icon"
+              />
+              <a href={"#"} className="font-raleway text-white">
+                Instagram
+              </a>
+            </div>
+            <div className="flex flex-row ">
+              <Image width={20} height={24} src={youtube} alt="youtube icon" />
+
+              <a href={"#"} className="font-raleway text-white">
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Footer;

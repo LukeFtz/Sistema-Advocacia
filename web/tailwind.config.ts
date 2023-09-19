@@ -21,6 +21,7 @@ const config: Config = {
         "black-opacity": "#00000050",
         "custom-orange": "#8E641A",
         "custom-light-orange": "#E8BB6F",
+        "custom-orange-btn": "#C89E19",
         "custom-blue": "#00091C",
       },
       fontFamily: {
@@ -32,6 +33,8 @@ const config: Config = {
       spacing: {
         half: "40rem",
         negative: "-2rem",
+        "negative-large": "-5rem",
+        positive: "2rem",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
@@ -43,6 +46,7 @@ const config: Config = {
       },
       borderRadius: {
         large: "3rem",
+        extralarge: "10rem",
       },
     },
   },

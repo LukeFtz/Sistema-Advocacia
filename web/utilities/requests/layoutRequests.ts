@@ -20,9 +20,11 @@ export const getAtuacoes = async () => {
 
 export const getFrontPage = async () => {
   try {
+    // add on demand revalidate
     if (process.env.API_HOST && process.env.FRONTPAGE_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.FRONTPAGE_END_POINT
+        process.env.API_HOST + process.env.FRONTPAGE_END_POINT,
+        { cache: "no-cache" }
       );
       const json: frontpage = await response.json();
       return json;

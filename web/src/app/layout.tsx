@@ -2,6 +2,7 @@ import Navbar from "@/components/geral/Navbar";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Footer from "@/components/geral/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,7 +36,7 @@ export default function RootLayout({
           crossOrigin={"anonymous"}
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,6 +65,7 @@ export default function RootLayout({
         <Navbar />
         {/* </div> */}
         {children}
+        <Footer />
       </body>
     </html>
   );

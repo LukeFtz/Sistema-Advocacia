@@ -41,7 +41,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
                 }}
               />
             </div>
-            <div className="font-raleway text-xl font-bold">{item.nome}</div>
+            <h2 className="font-raleway text-xl font-bold">{item.nome}</h2>
             <div className="font-playfair mt-5 underline underline-offset-8 decoration-2 decoration-custom-orange mb-5 ">
               Veja mais
             </div>

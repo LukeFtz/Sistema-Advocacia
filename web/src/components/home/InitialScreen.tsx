@@ -9,6 +9,7 @@ import { data } from "autoprefixer";
 import { frontpage } from "../../../utilities/types";
 import Valores from "./Valores";
 import ConteConosco from "./ConteConosco";
+import Artigos from "./Artigos";
 // import { Container } from './styles';
 
 const InitialScreen: React.FC = async () => {
@@ -63,6 +64,12 @@ const InitialScreen: React.FC = async () => {
         <Atuacoes data={frontdata.atuacao} />
         <Valores />
         <ConteConosco />
+        <p className="text-center font-raleway font-semibold w-1/2 mx-auto">
+          Visamos abordar assuntos que mantenha as pessoas informadas além de
+          manter a clareza dos processos constitucionais para isso temos nossa
+          seção de artigos.
+        </p>
+        <Artigos data={frontdata.artigos} />
       </div>
     </div>
   );

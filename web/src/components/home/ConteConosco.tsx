@@ -8,13 +8,22 @@ import advogados from "public/geral/advogados.png";
 
 const ConteConosco: React.FC = () => {
   return (
-    <div className="w-11/12 grid grid-cols-2 mx-auto mt-20 mb-10">
-      <div className="w-full">
-        <div>
-          <Image src={advogados} alt="advogados" />
+    // <div className="w-11/12 mx-auto mt-20 mb-10 flex flex-row items-end">
+    <div className="w-11/12 grid grid-cols-2 mx-auto mt-20 mb-52  flex items-end justify-center">
+      <div className="w-full bottom-0 mb-negative">
+        <div className="w-full h-full bg-custom-blue ">
+          <div className="w-full h-full bg-white rounded-br-large ml-negative">
+            <div className="w-10/12">
+              <Image src={advogados} alt="advogados" />
+            </div>
+          </div>
+        </div>
+        <div className="w-full ">
+          <div className="w-full h-5 bg-custom-blue rounded-l-large shadow-to-right"></div>
+          {/* <Image src={advogados} alt="advogados" /> */}
         </div>
       </div>
-      <div className="w-full mb-5 h-fit bg-custom-light-orange rounded-r-large rounded-t-large shadow-to-right">
+      <div className="w-full h-fit bg-custom-light-orange rounded-r-large rounded-t-large shadow-to-right">
         <div className="w-full bg-custom-blue rounded-r-large rounded-t-large z-10 mt-5 mb-negative ms-negative shadow-to-right">
           <div className="flex flex-row">
             <div className="m-10">
