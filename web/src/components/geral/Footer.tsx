@@ -9,7 +9,7 @@ import youtube from "public/svg/social/youtube.svg";
 
 const Footer: React.FC = () => {
   return (
-    <div className="bg-custom-blue w-full flex justify-center py-10">
+    <div className="bg-custom-blue w-full flex justify-center py-10 overflow-x-hidden">
       <div className="w-3/4 grid grid-cols-3 gap-x-5">
         <div className="flex flex-col gap-y-6">
           <div>

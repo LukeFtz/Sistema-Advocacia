@@ -2,14 +2,14 @@
 
 function InitialScreenLabel() {
   return (
-    <div className="w-full">
+    <div className="w-full flex justify-center items-center">
       <svg
         //   width={737}
         //   height={398}
         viewBox="0 0 737 398"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute w-1/3 z-0"
+        className="absolute w-11/12 sm:w-1/3 z-0"
       >
         <g filter="url(#prefix__filter0_d_118_12)">
           <path
@@ -55,11 +55,11 @@ function InitialScreenLabel() {
           </filter>
         </defs>
       </svg>
-      <div className="w-full z-10">
-        <h1 className="font-cinzel 2xl:text-6xl lg:text-4xl md:text-3xl leading-relaxed text-white pt-20 text-center">
+      <div className="w-8/12 sm:w-full z-10">
+        <h1 className="font-cinzel text-3xl 2xl:text-6xl lg:text-4xl sm:text-3xl leading-relaxed text-white pt-8 sm:pt-20 text-center">
           Advocacia de Excelência
         </h1>
-        <p className="font-playfair text-center pt-5 text-amber-300 2xl:text-3xl lg:text-xl md:text-lg">
+        <p className="font-playfair text-center pt-5 text-amber-300 text-xl 2xl:text-3xl lg:text-xl sm:text-lg">
           Disponíveis a qualquer tempo!
         </p>
       </div>

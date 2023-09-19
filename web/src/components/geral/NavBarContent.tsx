@@ -51,8 +51,8 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
   }, [inBtnAtuacao, inContentAtuacao]);
 
   return (
-    <div>
-      <div className="w-full hidden md:visible">
+    <div className="w-full">
+      <div className="w-full ">
         <div className="w-full h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
           <div className="mx-8 my-auto">asdsa</div>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">

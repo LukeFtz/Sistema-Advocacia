@@ -4,7 +4,7 @@ import React from "react";
 
 const Reviews: React.FC = () => {
   return (
-    <div className="flex w-1/2 mx-auto flex-col justify-center gap-x-3">
+    <div className="flex w-1/2 mx-auto flex-col justify-center gap-x-3 overflow-x-hidden">
       <p className="font-cinzel text-4xl text-center">Avaliações</p>
       <p className="font-raleway text-xl text-center my-4 text-custom-orange">
         Veja a opinião dos clientes sobre a equipe Nascimento & Peixoto

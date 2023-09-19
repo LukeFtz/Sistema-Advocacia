@@ -53,15 +53,15 @@ const InitialScreen: React.FC = async () => {
   }
 
   return (
-    <div className="w-full">
-      <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
-        <div className="w-full h-screen flex flex-row justify-center">
-          <div className="md:w-1/4 xl:w-1/3 md:h-1/2 xl:h-3/4 grid content-center">
+    <div className="w-full ">
+      <div className="w-full bg-home-bg-mobile sm:bg-home-bg bg-no-repeat bg-fill-width overflow-x-hidden">
+        <div className="w-full h-fit sm:h-screen flex flex-col sm:flex-row justify-center items-center gap-y-6 sm:items-start">
+          <div className="w-full md:w-1/4 xl:w-1/3 h-2/3 sm:h-1/2 xl:h-3/4 grid content-center mt-20 sm:mt-0">
             <Label />
           </div>
-          <div className="w-1/12"></div>
+          <div className="w-0 sm:w-1/12"></div>
           <div
-            className=" md:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+            className="w-11/12 sm:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
                           border-8 border-black/50 shadow-card "
           >
             <Contact />

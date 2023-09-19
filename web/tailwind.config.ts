@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       backgroundImage: {
         "home-bg": "url('../../public/geral/predio.jpg')",
+        "home-bg-mobile": "url('../../public/geral/predioMobile.jpg')",
         // "home-line": "url('../../public/svg/line.png')",
       },
       backgroundSize: {
