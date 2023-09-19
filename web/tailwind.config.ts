@@ -35,6 +35,7 @@ const config: Config = {
         negative: "-2rem",
         "negative-large": "-5rem",
         positive: "2rem",
+        "positive-large": "5rem",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
@@ -46,7 +47,6 @@ const config: Config = {
       },
       borderRadius: {
         large: "3rem",
-        extralarge: "10rem",
       },
     },
   },

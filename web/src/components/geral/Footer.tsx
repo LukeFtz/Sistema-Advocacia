@@ -32,7 +32,7 @@ const Footer: React.FC = () => {
             </p>
           </div>
         </div>
-        <div className="flex flex-col gap-y-6">
+        <div className="flex flex-col gap-y-6 items-center">
           <div>
             <p className="font-raleway text-2xl text-white">Páginas</p>
           </div>
@@ -54,12 +54,12 @@ const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
-        <div className="flex flex-col gap-y-6">
+        <div className="flex flex-col gap-y-6 items-center">
           <div>
             <p className="font-raleway text-2xl text-white">Siga-nos</p>
           </div>
-          <div className="flex flex-col gap-y-2">
-            <div className="flex flex-row">
+          <div className="flex flex-col gap-y-2 ms-5">
+            <div className="flex flex-row gap-x-2">
               <Image
                 width={20}
                 height={21}
@@ -70,14 +70,14 @@ const Footer: React.FC = () => {
                 Facebook
               </a>
             </div>
-            <div className="flex flex-row">
+            <div className="flex flex-row gap-x-2">
               <Image width={20} height={21} src={twitter} alt="twitter icon" />
 
               <a href={"#"} className="font-raleway text-white">
                 Twitter
               </a>
             </div>
-            <div className="flex flex-row">
+            <div className="flex flex-row gap-x-2">
               <Image
                 width={20}
                 height={21}
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
                 Instagram
               </a>
             </div>
-            <div className="flex flex-row ">
+            <div className="flex flex-row gap-x-2 ">
               <Image width={20} height={24} src={youtube} alt="youtube icon" />
 
               <a href={"#"} className="font-raleway text-white">
