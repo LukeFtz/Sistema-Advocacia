@@ -42,6 +42,7 @@ const config: Config = {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
         card_btn: "0 4px 10px rgba(0, 0, 0, 0.5)",
         "to-right": "15px 5px 5px rgba(0, 0, 0, 0.25)",
+        "to-bottom": "0 10px 5px rgba(0, 0, 0, 0.25)",
       },
       width: {
         "blue-tags": "10%",
