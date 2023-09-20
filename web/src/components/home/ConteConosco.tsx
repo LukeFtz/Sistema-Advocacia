@@ -11,8 +11,8 @@ const ConteConosco: React.FC = () => {
     // <div className="w-11/12 mx-auto mt-20 mb-10 flex flex-row items-end">
     <div className="w-11/12 grid grid-cols-2 mx-auto mt-20 mb-52  flex items-end justify-center">
       <div className="w-full bottom-0 mb-negative">
-        <div className="w-full h-full bg-custom-blue ">
-          <div className="w-full h-full bg-white rounded-br-large ml-negative">
+        <div className="w-full h-full bg-custom-blue ml-negative">
+          <div className="w-full h-full bg-white rounded-br-large ">
             <div className="w-10/12">
               <Image src={advogados} alt="advogados" />
             </div>

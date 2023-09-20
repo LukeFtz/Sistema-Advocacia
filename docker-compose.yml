@@ -48,7 +48,7 @@ services:
       - django-postgres
       - next-django
   db-postgress:
-    image: postgres:latest
+    image: postgres:15
     container_name: postgres
     restart: always
     volumes:

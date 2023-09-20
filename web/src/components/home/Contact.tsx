@@ -39,13 +39,13 @@ const Contact: React.FC = () => {
       </div>
       <div className="m-2  xl:m-5">
         <textarea
-          className="w-full xl:text-lg p-2 px-5 rounded-2xl xl:h-52 md:h-40"
+          className="w-full xl:text-lg p-2 px-5 rounded-2xl xl:h-52 sm:h-40 h-32"
           placeholder="menssagem"
         />
       </div>
       <div className="m-2  xl:m-5 flex justify-center">
         <button
-          className="md:w-10/12 ld:w-1/2 xl:w-4/5 text-center p-5 bg-green-600/80 hover:bg-green-600 rounded-xl
+          className="sm:w-10/12 ld:w-1/2 xl:w-4/5 text-center p-5 bg-green-600/80 hover:bg-green-600 rounded-xl
                     font-cinzel text-xl text-white transition-colors hover:cursor-pointer"
         >
           Entar Em Contato

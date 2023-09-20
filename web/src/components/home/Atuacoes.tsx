@@ -7,21 +7,21 @@ import Link from "next/link";
 
 const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
   return (
-    <div className="flex flex-col justify-center w-3/5 mt-20 mx-auto">
+    <div className="flex flex-col justify-center  w-full sm:w-3/5 mt-20 mx-auto">
       <div className="w-full grid grid-cols-4 items-center">
-        <div className="col-span-2">
+        <div className="col-span-4 flex justify-center sm:justify-start sm sm:col-span-2">
           <p className="font-cinzel text-3xl">Áreas de Atuações</p>
         </div>
         {/* <div>&ensp;</div> */}
         {/* <div>&ensp;</div> */}
-        <div className="col-span-2">
-          <p className="font-playfair text-custom-orange text-lg">
+        <div className="col-span-4 sm:col-span-2">
+          <p className="font-playfair text-center sm:text-start text-custom-orange text-lg">
             Um dos melhores escritórios de advocacia do Brasil, mais de 500
             clientes satisfeitos!
           </p>
         </div>
       </div>
-      <div className="w-full grid grid-cols-4 gap-10 mt-20">
+      <div className="w-11/12 sm:w-full mx-auto grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 mt-20">
         {data.atuacao.map((item) => (
           <Link
             href={"#"}

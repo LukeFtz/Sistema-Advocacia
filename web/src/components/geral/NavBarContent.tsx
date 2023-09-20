@@ -52,7 +52,7 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
 
   return (
     <div className="w-full">
-      <div className="w-full ">
+      <div className="w-full invisible absolute sm:relative sm:visible overflow-x-hidden">
         <div className="w-full h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
           <div className="mx-8 my-auto">asdsa</div>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">
@@ -127,7 +127,7 @@ const NavBarContent: React.FC<{ data: autacaoType[] }> = ({ data }) => {
           </div>
         )}
       </div>
-      <div className="w-full md:hidden visible">
+      <div className="w-full sm:hidden z-10 visible">
         <div className="w-full flex flex-row justify-between items-center h-20 text-white bg-dark-blue">
           <div className="mx-8">asdsa</div>
           <div className="me-8" onClick={dropMobileNavbar}>
