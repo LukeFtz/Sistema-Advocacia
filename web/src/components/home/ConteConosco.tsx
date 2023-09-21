@@ -9,7 +9,7 @@ import advogados from "public/geral/advogados.png";
 const ConteConosco: React.FC = () => {
   return (
     // <div className="w-11/12 mx-auto mt-20 mb-10 flex flex-row items-end">
-    <div className="w-11/12 grid grid-cols-1 sm:grid-cols-2 mx-auto mt-20 mb-52  flex items-end justify-center">
+    <div className="w-11/12 grid grid-cols-1 sm:grid-cols-2 mx-auto mt-20 mb-20 sm:mb-52  flex items-end justify-center">
       <div className="w-full bottom-0 mb-negative">
         <div className="w-full h-full sm:bg-custom-blue mb-20 sm:mb-0 sm:ml-negative">
           <div className="w-full h-full bg-white rounded-br-large">

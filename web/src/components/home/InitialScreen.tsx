@@ -41,7 +41,7 @@ const InitialScreen: React.FC = async () => {
           {/* <Atuacoes data={frontdata.atuacao} /> */}
           <Valores />
           <ConteConosco />
-          <p className="text-center font-raleway font-semibold w-1/2 mx-auto">
+          <p className="text-center font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto sm:mb-0">
             Visamos abordar assuntos que mantenha as pessoas informadas além de
             manter a clareza dos processos constitucionais para isso temos nossa
             seção de artigos.
@@ -73,7 +73,7 @@ const InitialScreen: React.FC = async () => {
         <Atuacoes data={frontdata.atuacao} />
         <Valores />
         <ConteConosco />
-        <p className="text-center font-raleway font-semibold w-1/2 mx-auto">
+        <p className="text-center text-base sm:text-xl font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto">
           Visamos abordar assuntos que mantenha as pessoas informadas além de
           manter a clareza dos processos constitucionais para isso temos nossa
           seção de artigos.

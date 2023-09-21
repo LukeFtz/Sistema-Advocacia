@@ -46,6 +46,7 @@ const config: Config = {
       },
       width: {
         "blue-tags": "10%",
+        "mobile-articles": "80vw",
       },
       height: {
         line: "1px",

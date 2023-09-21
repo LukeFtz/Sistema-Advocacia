@@ -8,27 +8,43 @@ import Link from "next/link";
 
 const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
   return (
-    <div className="w-full mt-10">
-      <div className="mb-negative-large ml-56">
-        <Image
-          src={artigos}
-          alt="artigos icone"
-          sizes="100%"
-          style={{
-            width: "10%",
-            height: "auto",
-          }}
-        />
+    <div className="w-full mt-20 sm:mt-10">
+      <div className="mb-negative sm:mb-negative-large ml-10 sm:ml-56">
+        <div className="absolute invisible sm:relative sm:visible">
+          <Image
+            src={artigos}
+            alt="artigos icone"
+            sizes="100%"
+            style={{
+              width: "10%",
+              height: "auto",
+            }}
+          />
+        </div>
+        <div className="visible sm:hidden">
+          <Image
+            src={artigos}
+            alt="artigos icone"
+            sizes="100%"
+            style={{
+              width: "30%",
+              height: "auto",
+            }}
+          />
+        </div>
       </div>
       <div className=" bg-custom-blue pt-32 pb-5 flex justify-center flex-col mb-10">
-        <div className="w-4/6 grid grid-cols-3 gap-x-5 mx-auto">
+        <div
+          className="w-11/12 snap-x snap-proximity overflow-x-scroll sm:overflow-x-visible sm:w-4/6 flex flex-row
+         sm:flex-none sm:grid sm:grid-cols-3 gap-x-5 mx-auto"
+        >
           {data.map((item) => (
             <Link
               href={"#"}
               key={item.id}
-              className="bg-white flex flex-col hover:scale-105 transition-all"
+              className="bg-white flex flex-col sm:hover:scale-105 transition-all snap-always snap-mandator snap-center"
             >
-              <div className="h-60 overflow-y-hidden">
+              <div className="h-60 overflow-y-hidden w-mobile-articles sm:w-full">
                 <Image
                   src={process.env.API_HOST + item.imagem}
                   alt={item.titulo}
@@ -53,8 +69,8 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
             </Link>
           ))}
         </div>
-        <div className="flex justify-center mt-20 items-center gap-x-10">
-          <p className="font-playfair text-white text-lg">
+        <div className="flex flex-col sm:flex-row justify-center mt-20 items-center gap-x-10">
+          <p className="font-playfair text-white text-lg mb-5 sm:mb-0">
             Conheça mais sobre nossos artigos
           </p>
           <Link
