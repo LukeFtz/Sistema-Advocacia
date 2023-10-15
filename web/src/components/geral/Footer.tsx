@@ -10,29 +10,31 @@ import youtube from "public/svg/social/youtube.svg";
 const Footer: React.FC = () => {
   return (
     <div className="bg-custom-blue w-full flex justify-center py-10 overflow-x-hidden">
-      <div className="w-3/4 grid grid-cols-3 gap-x-5">
-        <div className="flex flex-col gap-y-6">
-          <div>
+      <div className="w-11/12 sm:w-3/4 grid grid-cols-5 sm:grid-cols-3 gap-x-5">
+        <div className="flex sm:flex-col flex-wrap gap-y-6 col-span-5 sm:col-span-1 mb-10 sm:mb-0">
+          <div className="w-1/2 sm:w-full">
             <p className="font-raleway text-2xl text-white">Endereço</p>
-            <p className="w-10/12 font-raleway text-white ml-6 mt-3">
+            <p className="w-10/12 font-raleway text-white ml-2 text-sm sm:text-base sm:ml-6 mt-3">
               SHS quadra 6 Bloco C, salas 226/227 - Brasil 21 - Asa Sul,
               Brasília - DF, 70316-109Brasília, Distrito Federal, 70316-109, BR
             </p>
           </div>
-          <div>
+          <div className="w-1/2">
             <p className="font-raleway text-2xl text-white">Telefone</p>
             <p className="w-10/12 font-raleway text-white ml-6 mt-3">
               (61) 99426-7511
             </p>
           </div>
-          <div>
-            <p className="font-raleway text-2xl text-white">Email</p>
-            <p className="w-10/12 font-raleway text-white ml-6 mt-3">
+          <div className="">
+            <p className="font-raleway text-2xl text-white text-center sm:text-start">
+              Email
+            </p>
+            <p className="w-10/12 font-raleway text-white text-sm sm:text-base text-center sm:text-start sm:ml-6 mt-3 ">
               faleconosco@nascimentopeixotoadvogados.com.br
             </p>
           </div>
         </div>
-        <div className="flex flex-col gap-y-6 items-center">
+        <div className="flex flex-col gap-y-6 col-span-2 sm:col-span-1 items-center">
           <div>
             <p className="font-raleway text-2xl text-white">Páginas</p>
           </div>
@@ -54,7 +56,8 @@ const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
-        <div className="flex flex-col gap-y-6 items-center">
+        <div className="sm:hidden"></div>
+        <div className="flex flex-col gap-y-6 col-span-2 sm:col-span-1 items-center">
           <div>
             <p className="font-raleway text-2xl text-white">Siga-nos</p>
           </div>

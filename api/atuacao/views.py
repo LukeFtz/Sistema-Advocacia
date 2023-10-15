@@ -9,13 +9,25 @@ from .models import AreaAtuacao, Diretrizes
 from rest_framework import viewsets
 from rest_framework.views import APIView
 from rest_framework import permissions
-from .serializers import AreaAtuacaoSerializer, DiretrizSerializer
+from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
+                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer)
 from django.http import JsonResponse
 from rest_framework.response import Response
 
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoSerializer
+    pagination_class = None
+    # permission_classes = [permissions.IsAuthenticated]
+
+class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
+    queryset = AreaAtuacao.objects.all().order_by('nome')
+    serializer_class = AreaAtuacaoGeralSerializer
+    pagination_class = None
+    # permission_classes = [permissions.IsAuthenticated]
+class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
+    queryset = AreaAtuacao.objects.all().order_by('nome')
+    serializer_class = AreaAtuacaonNavbarSerializer
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
 

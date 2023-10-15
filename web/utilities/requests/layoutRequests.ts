@@ -1,12 +1,12 @@
-import { autacaoType, frontpage } from "../types";
+import { atuacaoGeral, autacaoNavbar, frontpage } from "../types";
 
-export const getAtuacoes = async () => {
+export const getAtuacoesNavbar = async () => {
   try {
-    if (process.env.API_HOST && process.env.ATUACAO_END_POINT) {
+    if (process.env.API_HOST && process.env.ATUACAO_NAVBAR_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_END_POINT
+        process.env.API_HOST + process.env.ATUACAO_NAVBAR_END_POINT
       );
-      const json: autacaoType[] = await response.json();
+      const json: autacaoNavbar[] = await response.json();
       return json;
     } else {
       console.log("No Server Defined");
@@ -27,6 +27,26 @@ export const getFrontPage = async () => {
         { cache: "no-cache" }
       );
       const json: frontpage = await response.json();
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getAtuacaoList = async () => {
+  try {
+    // add on demand revalidate
+    if (process.env.API_HOST && process.env.ATUACAO_LIST_END_POINT) {
+      const response = await fetch(
+        process.env.API_HOST + process.env.ATUACAO_LIST_END_POINT,
+        { cache: "no-cache" }
+      );
+      const json: atuacaoGeral[] = await response.json();
       return json;
     } else {
       console.log("No Server Defined");

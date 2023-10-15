@@ -24,6 +24,7 @@ const config: Config = {
         "custom-light-orange": "#E8BB6F",
         "custom-orange-btn": "#C89E19",
         "custom-blue": "#00091C",
+        "blue-link": "#23238E",
       },
       fontFamily: {
         bai_jamjuree: ["Bai Jamjuree", "sans-serif"],
@@ -40,6 +41,7 @@ const config: Config = {
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
+        "card-options": "0 0 6px rgba(0, 0, 0, 0.25)",
         card_btn: "0 4px 10px rgba(0, 0, 0, 0.5)",
         "to-right": "15px 5px 5px rgba(0, 0, 0, 0.25)",
         "to-bottom": "0 10px 5px rgba(0, 0, 0, 0.25)",

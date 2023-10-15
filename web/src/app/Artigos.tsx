@@ -1,7 +1,7 @@
 import React from "react";
 import artigos from "public/svg/artigos.svg";
 import Image from "next/image";
-import { artigosFrontPage } from "../../../utilities/types";
+import { artigosFrontPage } from "../../utilities/types";
 import Link from "next/link";
 
 // import { Container } from './styles';

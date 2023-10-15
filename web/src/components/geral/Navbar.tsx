@@ -1,10 +1,10 @@
 // import "server-only";
 import React from "react";
-import { getAtuacoes } from "../../../utilities/requests/layoutRequests";
+import { getAtuacoesNavbar } from "../../../utilities/requests/layoutRequests";
 import dynamic from "next/dynamic";
 
 const Navbar: React.FC = async () => {
-  const data = await getAtuacoes();
+  const data = await getAtuacoesNavbar();
 
   const DynamicNavbar = dynamic(() => import("./NavBarContent"), {
     loading: () => <p>Loading ...</p>,

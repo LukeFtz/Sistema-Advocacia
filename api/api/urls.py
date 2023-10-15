@@ -19,7 +19,9 @@ from django.urls import path, include
 from rest_framework import routers
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, ArtigoFrontViewSet
-from atuacao.views import AreaAtuacaoViewSet,DiretrizViewSet, DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet
+from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
+                           DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet,
+                           AreaAtuacaoGeralViewSet, AreaAtuacaoNavbarViewSet)
 from django.views.decorators.csrf import csrf_protect, csrf_exempt
 from django.conf.urls.static import static
 from django.conf import settings
@@ -36,6 +38,8 @@ artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 # artigos_router.register(r'frontpage', ArtigoFrontViewSet.as_view(), basename='artigo')
 # artigos_router.register(r'artigo/<int:category>/', ArtigoByCategoryViewSet.as_view(), basename='artigo')
 
+atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
+atuacao_router.register(r'navbar', AreaAtuacaoNavbarViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 

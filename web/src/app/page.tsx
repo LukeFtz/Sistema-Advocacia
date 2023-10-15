@@ -1,4 +1,4 @@
-import InitialScreen from "@/components/home/InitialScreen";
+import InitialScreen from "./InitialScreen";
 
 export default function Home() {
   return (

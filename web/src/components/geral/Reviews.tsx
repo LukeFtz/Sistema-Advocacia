@@ -6,22 +6,22 @@ const Reviews: React.FC = () => {
   return (
     <div className="flex w-11/12 sm:w-1/2 mx-auto flex-col justify-center gap-x-3 overflow-x-hidden">
       <p className="font-cinzel text-4xl text-center">Avaliações</p>
-      <p className="font-raleway text-xl text-center my-4 text-custom-orange">
+      <p className="font-raleway text-lg sm:text-xl text-center my-4 text-custom-orange">
         Veja a opinião dos clientes sobre a equipe Nascimento & Peixoto
         Advogados
       </p>
-      <div className="gap-x-4 grid grid-cols-3">
-        <div className="w-full flex justify-center flex-col">
-          <div className="w-36 h-36 rounded-full bg-slate-800 mb-negative-large mx-auto"></div>
-          <div className="shadow-card w-full pt-positive-large">
-            <p className="font-raleway font-semibold text-lg text-center my-3">
+      <div className="gap-x-2 sm:gap-x-4 px-2 grid grid-cols-3">
+        <div className="sm:w-full flex justify-center flex-col">
+          <div className="w-20 h-20 sm:w-36 sm:h-36 rounded-full bg-slate-800 mb-negative sm:mb-negative-large mx-auto"></div>
+          <div className="shadow-card w-full pt-positive sm:pt-positive-large">
+            <p className="font-raleway font-semibold text-sm sm:text-lg text-center my-3">
               Decloans Nuyrandir
             </p>
-            <p className="font-raleway text-center px-3 text-sm mb-4">
+            <p className="font-raleway text-center px-3 text-xs sm:text-sm mb-4">
               “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
               quis varius libero. Phasellus quis tortor vitae orci.”
             </p>
-            <div className="flex justify-center mb-3">
+            <div className="flex justify-center mb-3 w-1/2 mx-auto">
               <svg
                 width="147"
                 height="21"
@@ -74,16 +74,16 @@ const Reviews: React.FC = () => {
           </div>
         </div>
         <div className="w-full flex justify-center flex-col">
-          <div className="w-36 h-36 rounded-full bg-slate-800 mb-negative-large mx-auto"></div>
-          <div className="shadow-card w-full pt-positive-large">
-            <p className="font-raleway font-semibold text-lg text-center my-3">
+          <div className="w-20 h-20 sm:w-36 sm:h-36 rounded-full bg-slate-800 mb-negative sm:mb-negative-large mx-auto"></div>
+          <div className="shadow-card w-full pt-positive sm:pt-positive-large">
+            <p className="font-raleway font-semibold text-sm sm:text-lg text-center my-3">
               Decloans Nuyrandir
             </p>
-            <p className="font-raleway text-center px-3 text-sm mb-4">
+            <p className="font-raleway text-center px-3 text-xs sm:text-sm mb-4">
               “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
               quis varius libero. Phasellus quis tortor vitae orci.”
             </p>
-            <div className="flex justify-center mb-3">
+            <div className="flex justify-center mb-3 w-1/2 mx-auto">
               <svg
                 width="147"
                 height="21"
@@ -136,16 +136,16 @@ const Reviews: React.FC = () => {
           </div>
         </div>
         <div className="w-full flex justify-center flex-col">
-          <div className="w-36 h-36 rounded-full bg-slate-800 mb-negative-large mx-auto"></div>
-          <div className="shadow-card w-full pt-positive-large">
-            <p className="font-raleway font-semibold text-lg text-center my-3">
+          <div className="w-20 h-20 sm:w-36 sm:h-36 rounded-full bg-slate-800 mb-negative sm:mb-negative-large mx-auto"></div>
+          <div className="shadow-card w-full pt-positive sm:pt-positive-large">
+            <p className="font-raleway font-semibold text-sm sm:text-lg text-center my-3">
               Decloans Nuyrandir
             </p>
-            <p className="font-raleway text-center px-3 text-sm mb-4">
+            <p className="font-raleway text-center px-3 text-xs sm:text-sm mb-4">
               “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
               quis varius libero. Phasellus quis tortor vitae orci.”
             </p>
-            <div className="flex justify-center mb-3">
+            <div className="flex justify-center mb-3 w-1/2 mx-auto">
               <svg
                 width="147"
                 height="21"
@@ -198,10 +198,10 @@ const Reviews: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="w-full flex justify-center mt-10 mb-20">
+      <div className="w-1/5 sm:w-1/12 mx-auto flex justify-center mt-10 mb-20">
         <svg
-          width="99"
-          height="18"
+          // width="99"
+          // height="18"
           viewBox="0 0 99 18"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

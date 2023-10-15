@@ -38,6 +38,12 @@ export interface autacaoType {
   };
 }
 
+export interface autacaoNavbar {
+  id: number;
+  nome: string;
+  icone: string;
+}
+
 export interface atuacaoFrontPage {
   count: number;
   atuacao: {
@@ -49,6 +55,12 @@ export interface atuacaoFrontPage {
 export interface artigosFrontPage {
   id: number;
   titulo: string;
+  imagem: string;
+}
+
+export interface atuacaoGeral {
+  id: number;
+  nome: string;
   imagem: string;
 }
 
