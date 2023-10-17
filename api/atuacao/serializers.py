@@ -9,7 +9,7 @@ class AreaAtuacaoSerializer(serializers.ModelSerializer):
         return json.loads(obj.conteudo)
     class Meta:
         model = AreaAtuacao
-        fields = ['id', 'nome', 'imagem', 'icone', 'conteudo']
+        fields = ['id', 'nome', 'imagem', 'imagem_page','icone', 'conteudo']
 
 class AreaAtuacaoGeralSerializer(serializers.ModelSerializer):
     class Meta:

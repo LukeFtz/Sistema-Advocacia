@@ -37,7 +37,32 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
 
-class DiretrizByAtuacaoViewSet(APIView):
+class AtuacaoPageViewSet(APIView):
+    def get(self, request, atuacao=None):
+        model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
+        if (model_category):
+            _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values('id', 'nome',
+                                                                                       'imagem','imagem_page',
+                                                                                       'icone','conteudo').first()
+            list_items = Diretrizes.objects.filter(atuacao=model_category).values('id', 'nome','descricao')
+            _atuacao['conteudo'] = json.loads(_atuacao['conteudo'])
+            _atuacao['imagem'] = 'media/'+_atuacao['imagem']
+            _atuacao['imagem_page'] = 'media/'+_atuacao['imagem_page']
+            # host = os.environ.get('LOCAL_HOST')
+            # for item in list_items:
+            #     item['imagem'] = host+'media/'+item['imagem']#Retirar a tag host retirar em Producao
+            #     item['conteudo'] = json.loads(item['conteudo'])
+
+            data = {}
+            data['diretrizes'] = list_items
+            data['atuacao'] = _atuacao
+
+            # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
+            return Response(data)
+
+        raise NotFound(detail="Error 404, data not found", code=404)
+
+class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
     def get(self, request, atuacao=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
         if (model_category):
@@ -45,7 +70,7 @@ class DiretrizByAtuacaoViewSet(APIView):
             list_items = Diretrizes.objects.filter(atuacao=model_category).values()
             host = os.environ.get('LOCAL_HOST')
             for item in list_items:
-                item['imagem'] = host+'media/'+item['imagem']
+                item['imagem'] = host+'media/'+item['imagem']#Retirar a tag host retirar em Producao
                 item['conteudo'] = json.loads(item['conteudo'])
 
             data = {}

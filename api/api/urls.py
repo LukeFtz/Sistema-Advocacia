@@ -21,7 +21,8 @@ from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, ArtigoFrontViewSet
 from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
                            DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet,
-                           AreaAtuacaoGeralViewSet, AreaAtuacaoNavbarViewSet)
+                           AreaAtuacaoGeralViewSet, AreaAtuacaoNavbarViewSet,
+                           AtuacaoPageViewSet)
 from django.views.decorators.csrf import csrf_protect, csrf_exempt
 from django.conf.urls.static import static
 from django.conf import settings
@@ -53,6 +54,7 @@ urlpatterns = [
 
     path('areaatuacao/', include(atuacao_router.urls)),
     path('areaatuacao/area/<str:atuacao>/', DiretrizByAtuacaoViewSet.as_view()),
+    path('areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('frontpage/', AtuacaoFrontViewSet.as_view())
 
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())

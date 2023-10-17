@@ -68,3 +68,31 @@ export interface frontpage {
   atuacao: atuacaoFrontPage;
   artigos: artigosFrontPage[];
 }
+
+export interface diretrizAtuacaoPage {
+  id: number;
+  nome: string;
+  descricao: string;
+}
+
+export interface AtuacaoMainPageType {
+  id: number;
+  nome: string;
+  imagem: string;
+  imagem_page: string;
+  icone: string;
+  conteudo: {
+    blocks: [
+      {
+        type: "paragraph" | "Header" | "List" | "Checklist" | "Link";
+        data: paragraph | header | list | cheackList | link;
+      }
+    ];
+  };
+}
+
+export interface AtuacaoMainPage {
+  diretrizes: diretrizAtuacaoPage[];
+  atuacao: AtuacaoMainPageType;
+  detail?: string;
+}
