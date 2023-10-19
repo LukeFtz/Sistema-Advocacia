@@ -30,7 +30,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
           >
             <div className="mt-5 flex justify-center">
               <Image
-                src={process.env.API_HOST_CLIENT + item.icone}
+                src={process.env.API_HOST_CLIENT + item.icone} //Check Host Side
                 alt={item.nome}
                 width={100}
                 height={100}

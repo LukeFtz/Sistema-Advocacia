@@ -48,6 +48,7 @@ class AtuacaoPageViewSet(APIView):
             _atuacao['conteudo'] = json.loads(_atuacao['conteudo'])
             _atuacao['imagem'] = 'media/'+_atuacao['imagem']
             _atuacao['imagem_page'] = 'media/'+_atuacao['imagem_page']
+            _atuacao['icone'] = 'media/'+_atuacao['icone']
             # host = os.environ.get('LOCAL_HOST')
             # for item in list_items:
             #     item['imagem'] = host+'media/'+item['imagem']#Retirar a tag host retirar em Producao

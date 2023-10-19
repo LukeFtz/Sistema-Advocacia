@@ -66,9 +66,9 @@ export const getAtuacaoList = async () => {
 export const getAtuacaoMainPage = async (atuacao: string) => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ATUACAO_MAIN_POINT) {
+    if (process.env.API_HOST && process.env.ATUACAO_MAIN_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_MAIN_POINT + atuacao,
+        process.env.API_HOST + process.env.ATUACAO_MAIN_END_POINT + atuacao,
         { cache: "no-cache" }
       );
       const json: AtuacaoMainPage = await response.json();

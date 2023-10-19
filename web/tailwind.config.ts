@@ -31,6 +31,7 @@ const config: Config = {
         raleway: ["Raleway", "sans-serif"],
         cinzel: ["Cinzel", "serif"],
         playfair: ["Playfair Display", "serif"],
+        bebas_neue: ["Bebas Neue", "sans-serif"],
       },
       spacing: {
         half: "40rem",

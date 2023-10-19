@@ -1,6 +1,7 @@
 import React from "react";
 import { getAtuacaoMainPage } from "../../../../utilities/requests/layoutRequests";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,
@@ -8,7 +9,39 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   const data = await getAtuacaoMainPage(params.atuacao);
   if (!data) notFound();
 
-  return <div>{data.atuacao.nome}</div>;
+  return (
+    <div className="w-full">
+      {process.env.API_HOST_SERVER && process.env.API_HOST_CLIENT ? (
+        <div className="w-full h-96 overflow-y-hidden">
+          <div className="absolute w-full h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
+            <Image
+              src={process.env.API_HOST_CLIENT + data.atuacao.icone} //Check Host Side
+              width={134}
+              height={134}
+              alt={"Icone " + data.atuacao.nome}
+            />
+            <h1 className="font-bebas_neue text-5xl mt-5">
+              {data.atuacao.nome}
+            </h1>
+          </div>
+          <Image
+            src={process.env.API_HOST_SERVER + data.atuacao.imagem}
+            width={1732}
+            height={550}
+            alt={"Image de capa" + data.atuacao.nome}
+            sizes="100vw"
+            // Make the image display full width
+            style={{
+              width: "100%",
+              height: "auto",
+            }}
+          />
+        </div>
+      ) : (
+        <div>{data.atuacao.nome}</div>
+      )}
+    </div>
+  );
 };
 
 export default Atuacao;
