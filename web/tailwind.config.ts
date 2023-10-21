@@ -32,6 +32,8 @@ const config: Config = {
         cinzel: ["Cinzel", "serif"],
         playfair: ["Playfair Display", "serif"],
         bebas_neue: ["Bebas Neue", "sans-serif"],
+        noto_sans: ["Noto Sans", "sans-serif"],
+        noto_sans_display: ["Noto Sans Display", "sans-serif"],
       },
       spacing: {
         half: "40rem",

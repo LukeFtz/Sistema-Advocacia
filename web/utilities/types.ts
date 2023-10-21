@@ -1,42 +1,36 @@
-interface paragraph {
+export interface paragraph {
   text: string;
 }
 
-interface header {
+export interface header {
   text: string;
   level: number;
 }
 
-interface list {
+export interface list {
   style: "ordered" | "unordered";
   items: string[];
 }
 
-interface cheackList {
+export interface cheackList {
   items: {
     text: string;
     checked: boolean;
   }[];
 }
 
-interface link {
+export interface link {
   link: string;
 }
 
-export interface autacaoType {
-  id: number;
-  nome: string;
-  imagem: string;
-  icone: string;
-  conteudo: {
-    blocks: [
-      {
-        type: "paragraph" | "Header" | "List" | "Checklist" | "Link";
-        data: paragraph | header | list | cheackList | link;
-      }
-    ];
-  };
-}
+export type dataContent = {
+  text?: string;
+  level?: number;
+  style?: "ordered" | "unordered";
+  items?: string[];
+  checked?: boolean;
+  link?: string;
+};
 
 export interface autacaoNavbar {
   id: number;
@@ -85,7 +79,7 @@ export interface AtuacaoMainPageType {
     blocks: [
       {
         type: "paragraph" | "Header" | "List" | "Checklist" | "Link";
-        data: paragraph | header | list | cheackList | link;
+        data: dataContent;
       }
     ];
   };
