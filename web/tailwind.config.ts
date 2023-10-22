@@ -56,6 +56,7 @@ const config: Config = {
       },
       height: {
         line: "1px",
+        "90h": "90vh",
       },
       borderRadius: {
         large: "3rem",

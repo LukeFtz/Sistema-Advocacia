@@ -67,6 +67,13 @@ export interface diretrizAtuacaoPage {
   descricao: string;
 }
 
+export interface diretrizAtuacaoPageClient {
+  id: number;
+  nome: string;
+  descricao: string;
+  hover: boolean;
+}
+
 export interface AtuacaoMainPageType {
   id: number;
   nome: string;

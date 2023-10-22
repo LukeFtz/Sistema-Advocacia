@@ -5,11 +5,17 @@ import Image from "next/image";
 import RenderParagraph from "../../../components/text/RenderParagraph";
 import RenderHeader from "../../../components/text/RenderHeader";
 import RenderCheackList from "../../../components/text/RenderCheackList";
+// import ListDiretrizes from "./ListDiretrizes";
+import dynamic from "next/dynamic";
+import Contact from "@/components/geral/Contact";
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,
 }) => {
   const data = await getAtuacaoMainPage(params.atuacao);
+  const ListDiretrizes = dynamic(() => import("./ListDiretrizes"), {
+    loading: () => <p>Loading ...</p>,
+  });
   if (!data) notFound();
 
   return (
@@ -62,6 +68,37 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                 }
                 return <div key={index} />;
               })}
+              <div className="w-11/12 flex mx-auto flex-col">
+                <div className="text-center text-2xl font-raleway my-10">
+                  Atuamos nas segintes diretrizes
+                </div>
+                <ListDiretrizes data={data.diretrizes} />
+              </div>
+            </div>
+          </div>
+          <div className="my-10 h-90h w-screen overflow-y-hidden flex justify-end items-center">
+            {/* <div className="absolute w-screen h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
+              <Contact />
+            </div> */}
+            <div className="w-screen h-90h overflow-y-hidden absolute">
+              <Image
+                src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
+                width={1797}
+                height={944}
+                alt={"Image de fundo pra contato" + data.atuacao.nome}
+                sizes="100vw"
+                // Make the image display full width
+                style={{
+                  width: "100%",
+                  height: "auto",
+                }}
+              />
+            </div>
+            <div
+              className="w-4/12 h-fit flex flex-col justify-center items-center backdrop-blur-sm backdrop-brightness-110 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+                          border-8 border-black/50 shadow-card me-32"
+            >
+              <Contact />
             </div>
           </div>
         </div>
