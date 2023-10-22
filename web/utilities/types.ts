@@ -13,10 +13,8 @@ export interface list {
 }
 
 export interface cheackList {
-  items: {
-    text: string;
-    checked: boolean;
-  }[];
+  text: string;
+  checked: boolean;
 }
 
 export interface link {
@@ -27,7 +25,7 @@ export type dataContent = {
   text?: string;
   level?: number;
   style?: "ordered" | "unordered";
-  items?: string[];
+  items?: cheackList[];
   checked?: boolean;
   link?: string;
 };

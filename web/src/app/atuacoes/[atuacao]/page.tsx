@@ -2,8 +2,9 @@ import React from "react";
 import { getAtuacaoMainPage } from "../../../../utilities/requests/layoutRequests";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import RenderContent from "./RenderContent";
-import { paragraph } from "../../../../utilities/types";
+import RenderParagraph from "../../../components/text/RenderParagraph";
+import RenderHeader from "../../../components/text/RenderHeader";
+import RenderCheackList from "../../../components/text/RenderCheackList";
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,
@@ -43,9 +44,21 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
           <div className="w-full flex justify-center">
             <div className="w-3/4">
               {data.atuacao.conteudo.blocks.map((item, index) => {
+                if (
+                  item.type === "Header" &&
+                  item.data.text &&
+                  item.data.level
+                ) {
+                  // return <div key={index}>a</div>;
+                  return <RenderHeader key={index} data={item.data} />;
+                }
                 if (item.type === "paragraph" && item.data.text) {
                   // return <div key={index}>a</div>;
-                  return <RenderContent key={index} data={item.data} />;
+                  return <RenderParagraph key={index} data={item.data} />;
+                }
+                if (item.type === "Checklist" && item.data.items) {
+                  // return <div key={index}>a</div>;
+                  return <RenderCheackList key={index} data={item.data} />;
                 }
                 return <div key={index} />;
               })}

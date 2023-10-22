@@ -4,17 +4,13 @@ services:
     build: 
       context: ./web
       dockerfile: Dockerfile
+    image: next-app
     container_name: next-app
     environment:
       NODE_ENV: development
       API_HOST: ${API_HOST}
     env_file:
       - .env
-    # environment:
-    #   API_HOST: http://localhost:8000/
-    # volumes:
-    #   - ./web/src:/app/src
-    #   - ./web/public:/app/public
     x-develop:
       watch:
         - action: sync
@@ -31,6 +27,7 @@ services:
       - next-django    
   api:
     build: ./api
+    image: django-app
     container_name: django
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
