@@ -5,17 +5,18 @@ import Image from "next/image";
 import RenderParagraph from "../../../components/text/RenderParagraph";
 import RenderHeader from "../../../components/text/RenderHeader";
 import RenderCheackList from "../../../components/text/RenderCheackList";
-// import ListDiretrizes from "./ListDiretrizes";
+import ListDiretrizes from "./ListDiretrizes";
 import dynamic from "next/dynamic";
 import Contact from "@/components/geral/Contact";
+import ListAtuacoes from "./ListAtuacoes";
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,
 }) => {
   const data = await getAtuacaoMainPage(params.atuacao);
-  const ListDiretrizes = dynamic(() => import("./ListDiretrizes"), {
-    loading: () => <p>Loading ...</p>,
-  });
+  // const ListDiretrizes = dynamic(() => import("./ListDiretrizes"), {
+  //   loading: () => <p>Loading ...</p>,
+  // });
   if (!data) notFound();
 
   return (
@@ -48,7 +49,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
             />
           </div>
           <div className="w-full flex justify-center">
-            <div className="w-3/4">
+            <div className="w-3/5">
               {data.atuacao.conteudo.blocks.map((item, index) => {
                 if (
                   item.type === "Header" &&
@@ -76,7 +77,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </div>
             </div>
           </div>
-          <div className="my-10 h-90h w-screen overflow-y-hidden flex justify-end items-center">
+          <div className="mt-10 mb-20 h-90h w-screen overflow-y-hidden flex justify-end items-center">
             {/* <div className="absolute w-screen h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
               <Contact />
             </div> */}
@@ -100,6 +101,9 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
             >
               <Contact />
             </div>
+          </div>
+          <div className="w-3/5 mx-auto">
+            <ListAtuacoes data={data.list} />
           </div>
         </div>
       ) : (

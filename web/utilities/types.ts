@@ -90,8 +90,16 @@ export interface AtuacaoMainPageType {
   };
 }
 
+export interface atuacaoPageList {
+  id: number;
+  nome: string;
+  posicao: number;
+  icone: string;
+}
+
 export interface AtuacaoMainPage {
   diretrizes: diretrizAtuacaoPage[];
   atuacao: AtuacaoMainPageType;
+  list: atuacaoPageList[];
   detail?: string;
 }

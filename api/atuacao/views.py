@@ -40,6 +40,7 @@ class DiretrizViewSet(viewsets.ModelViewSet):
 class AtuacaoPageViewSet(APIView):
     def get(self, request, atuacao=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
+        areaAtuacaoList = AreaAtuacao.objects.filter(home=True).order_by('posicao').values('id','nome', 'posicao','icone')
         if (model_category):
             _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values('id', 'nome',
                                                                                        'imagem','imagem_page',
@@ -49,14 +50,14 @@ class AtuacaoPageViewSet(APIView):
             _atuacao['imagem'] = 'media/'+_atuacao['imagem']
             _atuacao['imagem_page'] = 'media/'+_atuacao['imagem_page']
             _atuacao['icone'] = 'media/'+_atuacao['icone']
-            # host = os.environ.get('LOCAL_HOST')
-            # for item in list_items:
-            #     item['imagem'] = host+'media/'+item['imagem']#Retirar a tag host retirar em Producao
-            #     item['conteudo'] = json.loads(item['conteudo'])
+
+            for item in areaAtuacaoList:
+                item['icone'] = 'media/'+item['icone']
 
             data = {}
             data['diretrizes'] = list_items
             data['atuacao'] = _atuacao
+            data['list'] = areaAtuacaoList
 
             # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
             return Response(data)

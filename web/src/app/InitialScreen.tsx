@@ -1,7 +1,7 @@
 import React from "react";
 // import InitialScreenLabel from "./InitialScreenLabel";
 import dynamic from "next/dynamic";
-import Contact from "./Contact";
+import Contact from "../components/geral/Contact";
 import National from "./National";
 import Atuacoes from "./Atuacoes";
 import { getFrontPage } from "../../utilities/requests/layoutRequests";
