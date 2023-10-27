@@ -12,15 +12,15 @@ const ListAtuacoes: React.FC<{ data: atuacaoPageList[] }> = ({ data }) => {
       <p className="text-center text-2xl font-raleway mb-5">
         Veja outras Áreas
       </p>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {data.map((item, index) => {
           if (index <= 8) {
             return (
               <div
                 key={item.id}
                 className="flex justify-start flex-col 
-                hover:bg-custom-orange py-3 px-2 hover:text-white transition-colors
-                hover:cursor-pointer"
+                 sm:hover:bg-custom-orange py-3 px-2  sm:hover:text-white transition-colors
+                 sm:hover:cursor-pointer"
               >
                 <div className="flex justify-center">
                   {process.env.API_HOST_CLIENT && (
@@ -31,7 +31,7 @@ const ListAtuacoes: React.FC<{ data: atuacaoPageList[] }> = ({ data }) => {
                       height={100}
                       sizes="100%"
                       style={{
-                        width: "15%",
+                        width: "30%",
                         height: "auto",
                       }}
                     />

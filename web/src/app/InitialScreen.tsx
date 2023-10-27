@@ -19,15 +19,17 @@ const InitialScreen: React.FC = async () => {
 
   const frontdata: frontpage | null = await getFrontPage();
 
+  // This is fallback Div
+
   if (!frontdata) {
     return (
       <div className="w-full">
         <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
-          <div className="w-full h-screen flex flex-row justify-center">
-            <div className="w-1/3 h-3/4 grid content-center">
+          <div className="w-full h-screen flex flex-col sm:flex-row justify-center">
+            <div className="w-1/3 sm:h-3/4 grid justify-center">
               <Label />
             </div>
-            <div className="w-1/12"></div>
+            <div className="sm:w-1/12"></div>
             <div
               className="w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
                           border-8 border-black/50 shadow-card "
@@ -38,7 +40,6 @@ const InitialScreen: React.FC = async () => {
           <div className="">
             <National />
           </div>
-          {/* <Atuacoes data={frontdata.atuacao} /> */}
           <Valores />
           <ConteConosco />
           <p className="text-center font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto sm:mb-0">
@@ -46,7 +47,6 @@ const InitialScreen: React.FC = async () => {
             manter a clareza dos processos constitucionais para isso temos nossa
             seção de artigos.
           </p>
-          {/* <Artigos data={frontdata.artigos} /> */}
         </div>
       </div>
     );
@@ -55,8 +55,8 @@ const InitialScreen: React.FC = async () => {
   return (
     <div className="w-full ">
       <div className="w-full bg-home-bg-mobile sm:bg-home-bg bg-no-repeat bg-fill-width overflow-x-hidden">
-        <div className="w-full h-fit sm:h-screen flex flex-col sm:flex-row justify-center items-center gap-y-6 sm:items-start lg:items-center">
-          <div className="w-full md:w-1/4 xl:w-1/3 h-2/3 sm:h-1/2 xl:h-3/4 grid content-center mt-20 sm:mt-0">
+        <div className="w-full mt-20 h-fit flex flex-col sm:flex-row justify-start sm:justify-center items-center gap-y-6 sm:items-start lg:items-center">
+          <div className="w-full md:w-1/4 xl:w-1/3 h-20 sm:h-1/2 xl:h-3/4 grid content-center mt-20 sm:mt-0">
             <Label />
           </div>
           <div className="w-0 sm:w-1/12"></div>
@@ -72,7 +72,9 @@ const InitialScreen: React.FC = async () => {
         </div>
         <Atuacoes data={frontdata.atuacao} />
         <Valores />
-        <ConteConosco />
+        <div>
+          <ConteConosco />
+        </div>
         <p className="text-center text-base sm:text-xl font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto">
           Visamos abordar assuntos que mantenha as pessoas informadas além de
           manter a clareza dos processos constitucionais para isso temos nossa

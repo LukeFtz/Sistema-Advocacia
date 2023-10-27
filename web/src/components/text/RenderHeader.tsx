@@ -10,7 +10,7 @@ const RenderHeader: React.FC<{ data: dataContent }> = ({ data }) => {
     );
   if (data.level === 3)
     return (
-      <h2 className="font-noto_sans_display text-custom-orange text-2xl my-8">
+      <h2 className="text-center sm:text-start font-noto_sans_display text-custom-orange text-lg sm:text-2xl my-8">
         {data.text}
       </h2>
     );

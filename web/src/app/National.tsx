@@ -6,7 +6,7 @@ import Image from "next/image";
 function National() {
   return (
     <div className="w-full">
-      <div className="absolute z-10 text-white flex w-full h-2/5 sm:h-1/2 justify-end items-center">
+      {/* <div className="absolute z-10 text-white flex w-full h-2/5 sm:h-1/2 justify-end items-center">
         <div className="w-full sm:w-1/2 px-5 mt-10 lg:mt-0 2xl:mt-5">
           <p className="text-center text-sm md:text-lg xl:text-2xl font-raleway sm:mt-5">
             Atuamos em todo território Nacional
@@ -17,7 +17,7 @@ function National() {
             qualquer lugar do país com total facilidade.
           </p>
         </div>
-      </div>
+      </div> */}
 
       <div className="invisible absolute sm:relative sm:visible">
         <Image

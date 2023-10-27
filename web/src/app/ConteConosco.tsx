@@ -9,18 +9,17 @@ import advogados from "public/geral/advogados.png";
 const ConteConosco: React.FC = () => {
   return (
     // <div className="w-11/12 mx-auto mt-20 mb-10 flex flex-row items-end">
-    <div className="w-11/12 grid grid-cols-1 sm:grid-cols-2 mx-auto mt-20 mb-20 sm:mb-52  flex items-end justify-center">
+    <div className="w-11/12 pb-5 grid grid-cols-1 sm:grid-cols-2 mx-auto mt-20 mb-20 sm:mb-52  flex items-end justify-center">
       <div className="w-full bottom-0 mb-negative">
         <div className="w-full h-full sm:bg-custom-blue mb-20 sm:mb-0 sm:ml-negative">
           <div className="w-full h-full bg-white rounded-br-large">
-            <div className="w-10/12">
+            <div className="w-10/12 ove">
               <Image src={advogados} alt="advogados" />
             </div>
           </div>
         </div>
-        <div className="absolute invisible sm:visible sm:relative w-full ">
+        <div className="absolute invisible sm:visible sm:relative sm:w-full">
           <div className="w-full h-5 bg-custom-blue rounded-l-large shadow-to-right"></div>
-          {/* <Image src={advogados} alt="advogados" /> */}
         </div>
       </div>
       <div
@@ -31,7 +30,6 @@ const ConteConosco: React.FC = () => {
           className="w-full bg-custom-blue rounded-t-3xl rounded-b-3xl sm:rounded-r-large 
         sm:rounded-t-large z-10 mt-negative-large mb-10 sm:mt-5 sm:mb-negative sm:ms-negative shadow-to-bottom sm:shadow-to-right"
         >
-          {/* <div className="flex flex-row"> */}
           <div className="flex grid grid-cols-6">
             <div className="ms-10 mt-5 col-span-2 sm:col-span-1">
               <Image src={verified} alt="selo de verificacao" />

@@ -34,12 +34,12 @@ const ListDiretrizes: React.FC<{ data: diretrizAtuacaoPage[] }> = ({
   };
 
   return (
-    <div className="grid grid-flow-row grid-cols-2 gap-5">
+    <div className="grid grid-flow-row grid-cols-2 gap-2 sm:gap-5">
       {layoutData.map((item, index) => (
         <div
           key={item.id}
-          className="shadow-card-options p-2 flex justify-between flex-col
-          hover:scale-105 transition-transform hover:cursor-pointer"
+          className="shadow-card-options p-1 sm:p-2 flex justify-between flex-col
+          sm:hover:scale-105 transition-transform hover:cursor-pointer"
           onMouseEnter={() => addingHover(index)}
           onMouseLeave={() => removingHover(index)}
         >

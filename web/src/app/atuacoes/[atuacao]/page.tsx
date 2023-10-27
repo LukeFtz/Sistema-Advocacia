@@ -23,15 +23,17 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
     <div className="w-full">
       {process.env.API_HOST_SERVER && process.env.API_HOST_CLIENT ? (
         <div className="w-full">
-          <div className="w-full h-96 overflow-y-hidden ">
-            <div className="absolute w-full h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
-              <Image
-                src={process.env.API_HOST_CLIENT + data.atuacao.icone} //Check Host Side
-                width={134}
-                height={134}
-                alt={"Icone " + data.atuacao.nome}
-              />
-              <h1 className="font-bebas_neue text-5xl mt-5">
+          <div className="w-full h-56 sm:h-96 overflow-y-hidden ">
+            <div className="absolute w-full h-56 sm:h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
+              <div className="w-20 sm:w-full flex justify-center">
+                <Image
+                  src={process.env.API_HOST_CLIENT + data.atuacao.icone} //Check Host Side
+                  width={134}
+                  height={134}
+                  alt={"Icone " + data.atuacao.nome}
+                />
+              </div>
+              <h1 className="font-bebas_neue text-4xl sm:text-5xl mt-5">
                 {data.atuacao.nome}
               </h1>
             </div>
@@ -41,7 +43,6 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               height={550}
               alt={"Image de capa" + data.atuacao.nome}
               sizes="100vw"
-              // Make the image display full width
               style={{
                 width: "100%",
                 height: "auto",
@@ -49,7 +50,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
             />
           </div>
           <div className="w-full flex justify-center">
-            <div className="w-3/5">
+            <div className="w-11/12 sm:w-3/5">
               {data.atuacao.conteudo.blocks.map((item, index) => {
                 if (
                   item.type === "Header" &&
@@ -69,7 +70,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                 }
                 return <div key={index} />;
               })}
-              <div className="w-11/12 flex mx-auto flex-col">
+              <div className="w-full sm:w-11/12 flex mx-auto flex-col">
                 <div className="text-center text-2xl font-raleway my-10">
                   Atuamos nas segintes diretrizes
                 </div>
@@ -77,32 +78,45 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </div>
             </div>
           </div>
-          <div className="mt-10 mb-20 h-90h w-screen overflow-y-hidden flex justify-end items-center">
-            {/* <div className="absolute w-screen h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
-              <Contact />
-            </div> */}
-            <div className="w-screen h-90h overflow-y-hidden absolute">
-              <Image
-                src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
-                width={1797}
-                height={944}
-                alt={"Image de fundo pra contato" + data.atuacao.nome}
-                sizes="100vw"
-                // Make the image display full width
-                style={{
-                  width: "100%",
-                  height: "auto",
-                }}
-              />
+          <div className="mt-10 mb-20 h-screen sm:h-90h w-screen overflow-y-hidden flex justify-center sm:justify-end items-center">
+            <div className="w-screen h-screen sm:h-90h overflow-y-hidden absolute">
+              <div className="invisible absolute sm:visible sm:relative">
+                <Image
+                  src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
+                  width={1797}
+                  height={944}
+                  alt={"Image de fundo pra contato" + data.atuacao.nome}
+                  sizes="100vw"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
+                />
+              </div>
+              <div className="visible relative sm:hidden h-screen">
+                <Image
+                  src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
+                  width={852}
+                  height={393}
+                  alt={"Image de fundo pra contato" + data.atuacao.nome}
+                  sizes="100vh"
+                  style={{
+                    width: "auto",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </div>
             </div>
             <div
-              className="w-4/12 h-fit flex flex-col justify-center items-center backdrop-blur-sm backdrop-brightness-110 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
-                          border-8 border-black/50 shadow-card me-32"
+              className="w-11/12 sm:w-4/12 h-fit flex flex-col justify-center items-center backdrop-blur-sm 
+              backdrop-brightness-110 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+              border-8 border-black/50 shadow-card sm:me-32"
             >
               <Contact />
             </div>
           </div>
-          <div className="w-3/5 mx-auto">
+          <div className="w-full sm:w-3/5 mx-auto">
             <ListAtuacoes data={data.list} />
           </div>
         </div>

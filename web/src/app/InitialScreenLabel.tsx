@@ -2,7 +2,7 @@
 
 function InitialScreenLabel() {
   return (
-    <div className="w-full flex justify-center items-center">
+    <div className="w-full h-60 sm:h-fit flex justify-center items-start sm:items-center">
       <svg
         //   width={737}
         //   height={398}
@@ -55,7 +55,7 @@ function InitialScreenLabel() {
           </filter>
         </defs>
       </svg>
-      <div className="w-8/12 sm:w-full z-10">
+      <div className="w-8/12 w-full sm:w-full z-10">
         <h1 className="font-cinzel text-3xl 2xl:text-6xl lg:text-4xl sm:text-3xl leading-relaxed text-white pt-8 sm:pt-20 text-center">
           Advocacia de Excelência
         </h1>
