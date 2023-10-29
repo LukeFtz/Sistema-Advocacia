@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
-    'django_editorjs',
+    'django_editorjs_fields',
     'usuarios',
     'artigos',
     'atuacao'

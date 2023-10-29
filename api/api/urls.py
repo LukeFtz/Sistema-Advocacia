@@ -55,7 +55,9 @@ urlpatterns = [
     path('areaatuacao/', include(atuacao_router.urls)),
     path('areaatuacao/area/<str:atuacao>/', DiretrizByAtuacaoViewSet.as_view()),
     path('areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
-    path('frontpage/', AtuacaoFrontViewSet.as_view())
+    path('frontpage/', AtuacaoFrontViewSet.as_view()),
+
+    path('editorjs/', include('django_editorjs_fields.urls')),
 
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
