@@ -37,7 +37,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
 
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap"
           rel="stylesheet"
         />
 

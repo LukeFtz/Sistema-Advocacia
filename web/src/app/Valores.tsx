@@ -13,73 +13,77 @@ import comunicacao from "public/svg/valores/comunicacao.svg";
 const Valores: React.FC = () => {
   return (
     <div className="w-11/12 sm:w-9/12 mx-auto">
-      <div className="invisible absolute sm:static sm:visible grid sm:grid-cols-2 gap-x-10 gap-y-10   mt-20">
-        <div className="grid grid-cols-6 flex items-center">
-          <Image
-            src={valores}
-            className="absolute w-blue-tags"
-            alt="valores icone"
-          />
-          <div className=""></div>
-          <div className="col-span-4 sm:col-span-5 me-0 mt-3 font-raleway z-10">
+      <div
+        className="invisible absolute sm:relative sm:visible grid 
+        sm:grid-cols-2 gap-x-10 gap-y-5 mt-20 sm:mt-5 xl:mt-20"
+      >
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+              Valores
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base sm:text-xs xl:text-base">
             Sempre estaremos pautados por nossas diretrizes de conduta que
             garantem a excelência do nosso serviço.
           </div>
         </div>
 
-        <div className="grid grid-cols-6 flex items-center">
-          <Image
-            src={compromisso}
-            className="absolute w-blue-tags"
-            alt="compromisso icone"
-          />
-          <div></div>
-          <div className="col-span-5 mt-6 font-raleway">
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+              Compromisso
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base sm:text-xs xl:text-base">
             Estamos empenhados em sua causa com todos os nossos esforços, nos
             comprometendo a trazer sempre que possível o melhor resultado.
           </div>
         </div>
-        <div className="grid grid-cols-6 flex items-center mt-10">
-          <Image
-            src={clareza}
-            className="absolute w-blue-tags"
-            alt="clareza icone"
-          />
-          <div className=""></div>
-          <div className="col-span-5 me-0 mt-3 font-raleway z-10">
+
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+              Clareza
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base sm:text-xs xl:text-base">
             A fim de incluir o cliente em sua demanda buscamos sempre transmitir
             todas as informações pertinentes ao caso, o fazendo de maneira clara
             e simples a fim de facilitarmos a compreensão.
           </div>
         </div>
 
-        <div className="grid grid-cols-6 flex items-center mt-10">
-          <Image
-            src={respeito}
-            className="absolute w-blue-tags"
-            alt="respeito icone"
-          />
-          <div></div>
-          <div className="col-span-5 mt-6 font-raleway">
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+              Respeito
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base sm:text-xs xl:text-base">
             Prezamos pelo respeito aos valores e pretensões de nossos clientes,
             buscando sempre o alinhamento de nossa atuação com as intenções de
             nossos jurisdicionados.
           </div>
         </div>
-      </div>
 
-      <div className="invisible absolute sm:static sm:visible w-1/2 grid grid-cols-6 mx-auto items-center mt-10">
-        <Image
-          src={comunicacao}
-          className="absolute w-blue-tags"
-          alt="comunicação icone"
-        />
-        <div></div>
-        <div className="col-span-5 mt-6 font-raleway">
-          Para que nada fique para trás e possamos seguir na busca pelos anseios
-          de nossos clientes, a comunicação é primordial, por isso mantemos
-          todos os nossos canais abertos a fim de incentivarmos o dialogo e o
-          saneamento de dúvidas.
+        <div className="col-span-2 w-1/2 mx-auto flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+              Comunicação
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base sm:text-xs xl:text-base">
+            Para que nada fique para trás e possamos seguir na busca pelos
+            anseios de nossos clientes, a comunicação é primordial, por isso
+            mantemos todos os nossos canais abertos a fim de incentivarmos o
+            dialogo e o saneamento de dúvidas.
+          </div>
         </div>
       </div>
 

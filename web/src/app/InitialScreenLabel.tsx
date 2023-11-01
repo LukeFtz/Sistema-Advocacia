@@ -55,11 +55,11 @@ function InitialScreenLabel() {
           </filter>
         </defs>
       </svg>
-      <div className="w-8/12 w-full sm:w-full z-10">
-        <h1 className="font-cinzel text-3xl 2xl:text-6xl lg:text-4xl sm:text-3xl leading-relaxed text-white pt-8 sm:pt-20 text-center">
+      <div className="w-8/12 sm:w-full z-10">
+        <h1 className="font-cinzel text-3xl sm:text-xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-relaxed text-white pt-8 sm:pt-20 text-center">
           Advocacia de Excelência
         </h1>
-        <p className="font-playfair text-center pt-5 text-amber-300 text-xl 2xl:text-3xl lg:text-xl sm:text-lg">
+        <p className="font-playfair text-xl sm:text-base lg:text-xl xl:text-2xl 2xl:text-3xl text-center pt-5 text-amber-300">
           Disponíveis a qualquer tempo!
         </p>
       </div>

@@ -53,12 +53,14 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
   return (
     <div className="w-full">
       <div className="w-full invisible absolute sm:static sm:visible overflow-x-hidden">
-        <div className="w-full h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
-          <div className="mx-8 my-auto">asdsa</div>
+        <div className="w-full h-20 sm:h-14 lg:h-16 xl:h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
+          <div className="mx-8 my-auto text-base sm:text-sm lg:text-base">
+            asdsa
+          </div>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">
             <Link
               href={"#"}
-              className="px-6 hover:bg-blue-900 h-full flex items-center"
+              className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Início
             </Link>
@@ -67,26 +69,26 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
               id="id_btn_areaatuacao"
               onMouseOver={showAtuacao}
               onMouseLeave={btnOutAtuacao}
-              className="px-6 hover:bg-blue-900 h-full flex items-center"
+              className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Área de Atuação
             </Link>
 
             <Link
               href={"#"}
-              className="px-6 hover:bg-blue-900 h-full flex items-center"
+              className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Artigos
             </Link>
             <Link
               href={"#"}
-              className="px-6 hover:bg-blue-900 h-full flex items-center"
+              className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Sobre
             </Link>
             <Link
               href={"#"}
-              className="px-6 hover:bg-blue-900 h-full flex items-center"
+              className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Contato
             </Link>
@@ -96,19 +98,27 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
         {dropAtuacao && (
           <div
             id="id_areaatuacao_dropdown"
-            className="w-full bg-drop-gray py-10 absolute z-50"
+            className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-50"
             onMouseOver={mouseInAtuacaoContent}
             onMouseLeave={mouseOutAtuacaoContent}
           >
-            <div className="w-9/12 h-full mx-auto grid grid-flow-row grid-cols-4">
-              <div className="col-span-3 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
+            <div className="w-9/12 sm:w-9/12 lg:w-8/12 xl:lg:w-7/12 h-full mx-auto grid grid-flow-row grid-cols-4">
+              <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
                 {data.map((item) => (
                   <Link
                     href={"#"}
-                    className="flex flex-row gap-4 hover:bg-slate-400 transition-colors"
+                    className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
                     key={item.id}
                   >
-                    <div className="my-auto p-1">
+                    <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
+                      <Image
+                        src={item.icone.replace("api", API_HOST)}
+                        width={30}
+                        height={30}
+                        alt={item.nome}
+                      />
+                    </div>
+                    <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
                       <Image
                         src={item.icone.replace("api", API_HOST)}
                         width={40}
@@ -116,12 +126,11 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
                         alt={item.nome}
                       />
                     </div>
-                    <div className="my-auto">{item.nome}</div>
+                    <div className="my-auto text-base sm:text-sm lg:text-base">
+                      {item.nome}
+                    </div>
                   </Link>
                 ))}
-              </div>
-              <div className="my-auto">
-                <Image src={atuacao} alt="Artigo icone" />
               </div>
             </div>
           </div>
@@ -153,12 +162,9 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
               >
                 Área de Atuação
               </Link>
-              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+              <div className="ms-5 bg-gradient-to-r from-white to-transparen h-line w-full" />
               {dropAtuacaoMobile && (
                 <div className="flex justify-center flex-col h-fit">
-                  <Link href={"#"} className="mx-auto my-3">
-                    <Image src={atuacaomobile} alt="atuacao icone" />
-                  </Link>
                   {data.map((item) => (
                     <div className="flex flex-col" key={item.id}>
                       <Link

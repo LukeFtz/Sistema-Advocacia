@@ -10,12 +10,14 @@ import { frontpage } from "../../utilities/types";
 import Valores from "./Valores";
 import ConteConosco from "./ConteConosco";
 import Artigos from "./Artigos";
+import Label from "./InitialScreenLabel";
+
 // import { Container } from './styles';
 
 const InitialScreen: React.FC = async () => {
-  const Label = dynamic(() => import("./InitialScreenLabel"), {
-    loading: () => <p>Loading...</p>,
-  });
+  // const Label = dynamic(() => import("./InitialScreenLabel"), {
+  //   loading: () => <p>Loading...</p>,
+  // });
 
   const frontdata: frontpage | null = await getFrontPage();
 
@@ -25,13 +27,13 @@ const InitialScreen: React.FC = async () => {
     return (
       <div className="w-full">
         <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
-          <div className="w-full h-screen flex flex-col sm:flex-row justify-center">
-            <div className="w-1/3 sm:h-3/4 grid justify-center">
+          <div className="w-full h-screen flex flex-col sm:flex-row justify-center sm:justify-start lg:justify-center">
+            <div className="w-1/3 sm:h-3/4 grid  content-center ">
               <Label />
             </div>
             <div className="sm:w-1/12"></div>
             <div
-              className="w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
+              className="w-1/3 sm:w-1/4 xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
                           border-8 border-black/50 shadow-card "
             >
               <Contact />
@@ -55,8 +57,14 @@ const InitialScreen: React.FC = async () => {
   return (
     <div className="w-full ">
       <div className="w-full bg-home-bg-mobile sm:bg-home-bg bg-no-repeat bg-fill-width overflow-x-hidden">
-        <div className="w-full mt-20 h-fit flex flex-col sm:flex-row justify-start sm:justify-center items-center gap-y-6 sm:items-start lg:items-center">
-          <div className="w-full md:w-1/4 xl:w-1/3 h-20 sm:h-1/2 xl:h-3/4 grid content-center mt-20 sm:mt-0">
+        <div
+          className="w-full mt-20 sm:mt-1 lg:mt-0 h-fit xl:h-screen flex flex-col sm:flex-row 
+          justify-start sm:justify-center items-center gap-y-6 sm:items-start lg:items-center"
+        >
+          <div
+            className="w-full sm:w-1/4 md:w-1/4 xl:w-1/3 h-20 sm:h-1/2 xl:h-3/4 grid content-center
+            mt-20 sm:my-auto"
+          >
             <Label />
           </div>
           <div className="w-0 sm:w-1/12"></div>
