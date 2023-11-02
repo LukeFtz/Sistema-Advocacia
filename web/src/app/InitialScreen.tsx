@@ -83,7 +83,10 @@ const InitialScreen: React.FC = async () => {
         <div>
           <ConteConosco />
         </div>
-        <p className="text-center text-base sm:text-xl font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto">
+        <p
+          className="text-center text-base xl:text-xl font-raleway font-semibold
+            w-11/12 mt-10 sm:mt-0 sm:w-9/12 sm: xl:sm:w-1/2 mx-auto"
+        >
           Visamos abordar assuntos que mantenha as pessoas informadas além de
           manter a clareza dos processos constitucionais para isso temos nossa
           seção de artigos.

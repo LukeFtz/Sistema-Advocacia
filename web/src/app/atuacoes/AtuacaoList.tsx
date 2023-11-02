@@ -18,8 +18,10 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
           </div>
         </div>
         <div className="basis-3/4 text-center sm:ms-5">
-          <h1 className="font-raleway text-4xl">Áreas Atuações</h1>
-          <p className="font-raleway mt-5 ">
+          <h1 className="font-raleway text-4xl sm:text-2xl lg:text-3xl xl:text-4xl">
+            Áreas Atuações
+          </h1>
+          <p className="font-raleway mt-5 sm:text-sm xl:text-base">
             Dedicamos esta seção para explicar melhor o que fazemos, Selecione
             uma de nossas atuações para enteder melhor sobre ela.
           </p>
@@ -34,7 +36,7 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
             key={item.id}
             className="shadow-card-options flex flex-col items-center sm:hover:scale-105 transition hover:cursor-pointer"
           >
-            <div className="w-full h-24 sm:h-60 overflow-y-hidden">
+            <div className="w-full h-24 sm:h-32 lg:h-40 xl:h-60 overflow-y-hidden">
               <Image
                 src={item.imagem}
                 alt={"imagem " + item.nome}

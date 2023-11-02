@@ -9,14 +9,13 @@ import ListDiretrizes from "./ListDiretrizes";
 import dynamic from "next/dynamic";
 import Contact from "@/components/geral/Contact";
 import ListAtuacoes from "./ListAtuacoes";
+import RenderImage from "@/components/text/RenderImage";
+import RenderLink from "@/components/text/RenderLink";
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,
 }) => {
   const data = await getAtuacaoMainPage(params.atuacao);
-  // const ListDiretrizes = dynamic(() => import("./ListDiretrizes"), {
-  //   loading: () => <p>Loading ...</p>,
-  // });
   if (!data) notFound();
 
   return (
@@ -25,12 +24,17 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
         <div className="w-full">
           <div className="w-full h-56 sm:h-96 overflow-y-hidden ">
             <div className="absolute w-full h-56 sm:h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
-              <div className="w-20 sm:w-full flex justify-center">
+              <div className="w-20 sm:w-28 flex justify-center">
                 <Image
                   src={process.env.API_HOST_CLIENT + data.atuacao.icone} //Check Host Side
                   width={134}
                   height={134}
                   alt={"Icone " + data.atuacao.nome}
+                  sizes="100vw"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
                 />
               </div>
               <h1 className="font-bebas_neue text-4xl sm:text-5xl mt-5">
@@ -57,18 +61,25 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                   item.data.text &&
                   item.data.level
                 ) {
-                  // return <div key={index}>a</div>;
-                  return <RenderHeader key={index} data={item.data} />;
+                  return <RenderHeader key={item.data.id} data={item.data} />;
                 }
                 if (item.type === "paragraph" && item.data.text) {
-                  // return <div key={index}>a</div>;
-                  return <RenderParagraph key={index} data={item.data} />;
+                  return (
+                    <RenderParagraph key={item.data.id} data={item.data} />
+                  );
                 }
                 if (item.type === "Checklist" && item.data.items) {
-                  // return <div key={index}>a</div>;
-                  return <RenderCheackList key={index} data={item.data} />;
+                  return (
+                    <RenderCheackList key={item.data.id} data={item.data} />
+                  );
                 }
-                return <div key={index} />;
+                if (item.type === "Image" && item.data.file) {
+                  return <RenderImage key={item.data.id} data={item.data} />;
+                }
+                if (item.type === "LinkTool" && item.data.file) {
+                  return <RenderLink key={item.data.id} data={item.data} />;
+                }
+                return <div key={item.data.id} />;
               })}
               <div className="w-full sm:w-11/12 flex mx-auto flex-col">
                 <div className="text-center text-2xl font-raleway my-10">

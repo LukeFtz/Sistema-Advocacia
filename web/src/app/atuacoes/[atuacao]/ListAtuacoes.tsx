@@ -51,8 +51,6 @@ const ListAtuacoes: React.FC<{ data: atuacaoPageList[] }> = ({ data }) => {
           Veja Mais
           <div className="ms-3 w-4">
             <svg
-              //   width="35"
-              //   height="29"
               viewBox="0 0 35 29"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"

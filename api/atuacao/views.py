@@ -46,20 +46,19 @@ class AtuacaoPageViewSet(APIView):
                                                                                        'imagem','imagem_page',
                                                                                        'icone','conteudo').first()
             list_items = Diretrizes.objects.filter(atuacao=model_category).values('id', 'nome','descricao')
-            _atuacao['conteudo'] = json.loads(_atuacao['conteudo'])
-            _atuacao['imagem'] = 'media/'+_atuacao['imagem']
-            _atuacao['imagem_page'] = 'media/'+_atuacao['imagem_page']
-            _atuacao['icone'] = 'media/'+_atuacao['icone']
+            _atuacao['conteudo'] = _atuacao['conteudo']
+            _atuacao['imagem'] = '/media/'+_atuacao['imagem']
+            _atuacao['imagem_page'] = '/media/'+_atuacao['imagem_page']
+            _atuacao['icone'] = '/media/'+_atuacao['icone']
 
             for item in areaAtuacaoList:
-                item['icone'] = 'media/'+item['icone']
+                item['icone'] = '/media/'+item['icone']
 
             data = {}
             data['diretrizes'] = list_items
             data['atuacao'] = _atuacao
             data['list'] = areaAtuacaoList
 
-            # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
             return Response(data)
 
         raise NotFound(detail="Error 404, data not found", code=404)
@@ -89,7 +88,7 @@ class AtuacaoFrontViewSet(APIView):
         # host = os.environ.get('LOCAL_HOST')
 
         for item in atuacao:
-            item['icone'] ='media/' + item['icone']
+            item['icone'] ='/media/' + item['icone']
             # item['conteudo'] = json.loads(item['conteudo'])
 
         count = AreaAtuacao.objects.all().count()-8
@@ -101,7 +100,7 @@ class AtuacaoFrontViewSet(APIView):
         data = Artigo.objects.all().values('id','titulo','imagem').order_by('id').reverse()[:3]
 
         for item in data:
-            item['imagem'] ='media/' + item['imagem']
+            item['imagem'] ='/media/' + item['imagem']
 
         response={}
         response['atuacao']=front_data

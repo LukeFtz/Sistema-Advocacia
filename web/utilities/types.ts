@@ -17,17 +17,35 @@ export interface cheackList {
   checked: boolean;
 }
 
+export interface image {
+  file: {
+    url: string;
+  };
+  caption: string;
+}
+
 export interface link {
   link: string;
+  meta: {
+    title: string;
+  };
 }
 
 export type dataContent = {
+  id: string;
   text?: string;
   level?: number;
   style?: "ordered" | "unordered";
   items?: cheackList[];
   checked?: boolean;
   link?: string;
+  meta?: {
+    title: string;
+  };
+  file?: {
+    url: string;
+  };
+  caption?: string;
 };
 
 export interface autacaoNavbar {
@@ -83,7 +101,13 @@ export interface AtuacaoMainPageType {
   conteudo: {
     blocks: [
       {
-        type: "paragraph" | "Header" | "List" | "Checklist" | "Link";
+        type:
+          | "paragraph"
+          | "Header"
+          | "List"
+          | "Checklist"
+          | "LinkTool"
+          | "Image";
         data: dataContent;
       }
     ];
