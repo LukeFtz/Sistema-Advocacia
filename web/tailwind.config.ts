@@ -41,8 +41,10 @@ const config: Config = {
         half: "40rem",
         negative: "-2rem",
         "negative-large": "-5rem",
+        "negative-mob": "-3rem",
         positive: "2rem",
-        "positive-large": "5rem",
+        "12/100": "12%",
+        "10/100": "10%",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",

@@ -18,8 +18,8 @@ const Valores: React.FC = () => {
         sm:grid-cols-2 gap-x-10 gap-y-5 mt-20 sm:mt-5 xl:mt-20"
       >
         <div className="flex items-start">
-          <div className="basis-1/6 h-full bg-invert rounded-xl">
-            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+          <div className="basis-1/6 lg:basis-12/100 xl:basis-10/100 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg xl:text-xl ms-3 xl:ms-5 mt-2">
               Valores
             </div>
             <div className="backdrop-invert h-full w-full rounded-xl"></div>
@@ -31,8 +31,8 @@ const Valores: React.FC = () => {
         </div>
 
         <div className="flex items-start">
-          <div className="basis-1/6 h-full bg-invert rounded-xl">
-            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+          <div className="basis-1/6 lg:basis-12/100 xl:basis-10/100 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg xl:text-xl ms-3 xl:ms-5 mt-2">
               Compromisso
             </div>
             <div className="backdrop-invert h-full w-full rounded-xl"></div>
@@ -44,8 +44,8 @@ const Valores: React.FC = () => {
         </div>
 
         <div className="flex items-start">
-          <div className="basis-1/6 h-full bg-invert rounded-xl">
-            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+          <div className="basis-1/6 lg:basis-12/100 xl:basis-10/100 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg xl:text-xl ms-3 xl:ms-5 mt-2">
               Clareza
             </div>
             <div className="backdrop-invert h-full w-full rounded-xl"></div>
@@ -58,8 +58,8 @@ const Valores: React.FC = () => {
         </div>
 
         <div className="flex items-start">
-          <div className="basis-1/6 h-full bg-invert rounded-xl">
-            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+          <div className="basis-1/6 lg:basis-12/100 xl:basis-10/100 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg xl:text-xl ms-3 xl:ms-5 mt-2">
               Respeito
             </div>
             <div className="backdrop-invert h-full w-full rounded-xl"></div>
@@ -72,8 +72,8 @@ const Valores: React.FC = () => {
         </div>
 
         <div className="col-span-2 w-1/2 mx-auto flex items-start">
-          <div className="basis-1/6 h-full bg-invert rounded-xl">
-            <div className="absolute font-cinzel font-semibold text-lg ms-3 mt-2">
+          <div className="basis-1/6 lg:basis-12/100 xl:basis-10/100 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel font-semibold text-lg xl:text-xl ms-3 xl:ms-5 mt-2">
               Comunicação
             </div>
             <div className="backdrop-invert h-full w-full rounded-xl"></div>
@@ -89,69 +89,72 @@ const Valores: React.FC = () => {
 
       {/* MOBILE */}
 
-      <div className="visible sm:hidden  flex flex-col gap-y-10 mt-20">
-        <div className="grid grid-cols-9 flex items-center">
-          <Image
-            src={valoresmobile}
-            className="absolute w-1/2 mt-negative-large"
-            alt="valores icone"
-          />
-          <div className="col-span-2"></div>
-          <div className="col-span-7 mt-3 font-raleway z-10">
+      <div
+        className="visible sm:hidden gap-y-10 mt-20 visible grid 
+        grid-cols-1"
+      >
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel text-xl ms-4 mt-2">
+              Valores
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base">
             Sempre estaremos pautados por nossas diretrizes de conduta que
             garantem a excelência do nosso serviço.
           </div>
         </div>
 
-        <div className="grid grid-cols-9 flex items-center mt-10">
-          <div className="col-span-7 mt-3 font-raleway z-10 text-end">
+        <div className="flex items-start">
+          <div className="basis-10/12 me-3 mt-10 mb-3 font-raleway text-base text-end">
             A fim de incluir o cliente em sua demanda buscamos sempre transmitir
             todas as informações pertinentes ao caso, o fazendo de maneira clara
             e simples a fim de facilitarmos a compreensão.
           </div>
-          <Image
-            src={clarezamobile}
-            className="absolute right-5 w-1/2 mt-negative-large"
-            alt="clareza icone"
-          />
-          <div className="col-span-2"></div>
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel text-xl ms-negative-mob mt-2 text-end">
+              Clareza
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-9 flex items-center mt-10">
-          <Image
-            src={compromissomobile}
-            className="absolute w-1/2 mt-negative-large"
-            alt="compromisso icone"
-          />
-          <div className="col-span-2"></div>
-          <div className="col-span-7 mt-3 font-raleway z-10">
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel text-xl ms-4 mt-2">
+              Compromisso
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base">
             Estamos empenhados em sua causa com todos os nossos esforços, nos
             comprometendo a trazer sempre que possível o melhor resultado.
           </div>
         </div>
 
-        <div className="grid grid-cols-9 flex items-center mt-10">
-          <div className="col-span-7 mt-3 font-raleway z-10 text-end">
+        <div className="flex items-start">
+          <div className="basis-10/12 me-3 mt-10 mb-3 font-raleway text-base text-end">
             Prezamos pelo respeito aos valores e pretensões de nossos clientes,
             buscando sempre o alinhamento de nossa atuação com as intenções de
             nossos jurisdicionados.
           </div>
-          <Image
-            src={respeitomobile}
-            className="absolute right-5 w-1/2 mt-negative-large"
-            alt="respeito icone"
-          />
-          <div className="col-span-2"></div>
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel text-xl ms-negative-mob mt-2 text-end">
+              Respeito
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-9 flex items-center mt-10">
-          <Image
-            src={comunicacao}
-            className="absolute w-1/2 mt-negative-large"
-            alt="comunicação icone"
-          />
-          <div className="col-span-2"></div>
-          <div className="col-span-7 mt-3 font-raleway z-10">
+        <div className="flex items-start">
+          <div className="basis-1/6 h-full bg-invert rounded-xl">
+            <div className="absolute font-cinzel text-xl ms-4 mt-2">
+              Comunicação
+            </div>
+            <div className="backdrop-invert h-full w-full rounded-xl"></div>
+          </div>
+          <div className="basis-10/12 ms-3 mt-10 mb-3 font-raleway text-base ">
             Para que nada fique para trás e possamos seguir na busca pelos
             anseios de nossos clientes, a comunicação é primordial, por isso
             mantemos todos os nossos canais abertos a fim de incentivarmos o
