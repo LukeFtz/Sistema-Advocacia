@@ -1,4 +1,9 @@
-import { diretrizAtuacaoPage, diretrizAtuacaoPageClient } from "./../types";
+import {
+  atuacaoGeral,
+  atuacaoGeralClient,
+  diretrizAtuacaoPage,
+  diretrizAtuacaoPageClient,
+} from "./../types";
 
 export const returnDiretrizCursor = (data: diretrizAtuacaoPage[]) => {
   const prevData = data;
@@ -8,6 +13,22 @@ export const returnDiretrizCursor = (data: diretrizAtuacaoPage[]) => {
       id: item.id,
       nome: item.nome,
       descricao: item.descricao,
+      hover: false,
+    };
+    updatedData.push(aux);
+  });
+  return updatedData;
+};
+
+export const returnAtuacaoCursor = (data: atuacaoGeral[]) => {
+  const prevData = data;
+  let updatedData = [] as atuacaoGeralClient[];
+  prevData.map((item) => {
+    const aux: atuacaoGeralClient = {
+      id: item.id,
+      nome: item.nome,
+      icone: item.icone,
+      imagem: item.imagem,
       hover: false,
     };
     updatedData.push(aux);

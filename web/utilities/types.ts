@@ -56,11 +56,7 @@ export interface autacaoNavbar {
 
 export interface atuacaoFrontPage {
   count: number;
-  atuacao: {
-    id: number;
-    nome: string;
-    icone: string;
-  }[];
+  atuacao: atuacaoGeral[];
 }
 export interface artigosFrontPage {
   id: number;
@@ -72,6 +68,14 @@ export interface atuacaoGeral {
   id: number;
   nome: string;
   imagem: string;
+  icone: string;
+}
+export interface atuacaoGeralClient {
+  id: number;
+  nome: string;
+  icone: string;
+  imagem: string;
+  hover: boolean;
 }
 
 export interface frontpage {
@@ -112,6 +116,12 @@ export interface AtuacaoMainPageType {
       }
     ];
   };
+}
+
+export interface textClean {
+  type: "TEXT" | "PARAGRAPH" | "BOLD" | "LINK" | "ITALIC";
+  content: string;
+  href: string | null;
 }
 
 export interface atuacaoPageList {

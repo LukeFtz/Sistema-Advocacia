@@ -1,14 +1,37 @@
-import React from "react";
-import { atuacaoGeral } from "../../../utilities/types";
+"use client";
+import React, { useState } from "react";
+import { atuacaoGeral, atuacaoGeralClient } from "../../../utilities/types";
 import Image from "next/image";
 import atuacao from "public/svg/atuacao.svg";
 import horizontalline from "public/svg/horizontalline.svg";
+import { returnAtuacaoCursor } from "../../../utilities/functions/client";
 
 // import { Container } from './styles';
 
 const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
   atuacaoList,
 }) => {
+  const auxData = returnAtuacaoCursor(atuacaoList);
+  const [layoutData, setLayoutData] = useState<atuacaoGeralClient[]>(auxData);
+
+  const addingHover = (index: number) => {
+    let auxData = [...layoutData];
+    auxData.map((item) => {
+      if (item.hover === true) {
+        item.hover = false;
+      }
+    });
+    auxData[index] = { ...auxData[index], hover: true };
+    setLayoutData(auxData);
+  };
+
+  const removingHover = (index: number) => {
+    let auxData = [...layoutData];
+    auxData[index] = { ...auxData[index], hover: false };
+    console.log(auxData);
+    setLayoutData(auxData);
+  };
+
   return (
     <div className="w-11/12 sm:w-3/5 flex justify-center flex-col">
       <div className="w-full flex flex-col sm:flex-row items-center mt-10">
@@ -31,10 +54,12 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
         <Image src={horizontalline} alt="Artigo icone" className="w-full" />
       </div>
       <div className="grid grid-cols-2 gap-2 sm:gap-5">
-        {atuacaoList.map((item) => (
+        {layoutData.map((item, index) => (
           <div
             key={item.id}
             className="shadow-card-options flex flex-col items-center sm:hover:scale-105 transition hover:cursor-pointer"
+            onMouseEnter={() => addingHover(index)}
+            onMouseLeave={() => removingHover(index)}
           >
             <div className="w-full h-24 sm:h-32 lg:h-40 xl:h-60 overflow-y-hidden">
               <Image
@@ -52,8 +77,14 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
             <h2 className="font-raleway font-bold text-center sm:text-lg mb-2 sm:mb-5">
               {item.nome}
             </h2>
-            <div className="font-raleway border-b-2 mb-5 text-sm text-base border-custom-orange px-5">
-              Veja Mais
+            <div
+              className={
+                item.hover
+                  ? "w-full py-3 text-center mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-custom-orange text-white "
+                  : "w-full py-3 text-center mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-white text-black transition-colors"
+              }
+            >
+              Veja mais
             </div>
           </div>
         ))}

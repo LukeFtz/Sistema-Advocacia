@@ -51,14 +51,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@600&family=Noto+Sans:wght@300;400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@600&family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className={inter.className}>
-        {/* <div className="z-50"> */}
         <Navbar />
-        {/* </div> */}
         {children}
         <Reviews />
         <Footer />

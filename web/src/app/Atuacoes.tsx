@@ -1,11 +1,34 @@
-import React from "react";
-import { atuacaoFrontPage } from "../../utilities/types";
+"use client";
+
+import React, { useState } from "react";
+import { atuacaoFrontPage, atuacaoGeralClient } from "../../utilities/types";
 import Image from "next/image";
 import Link from "next/link";
+import { returnAtuacaoCursor } from "../../utilities/functions/client";
 
 // import { Container } from './styles';
-
 const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
+  const auxData = returnAtuacaoCursor(data.atuacao);
+  const [layoutData, setLayoutData] = useState<atuacaoGeralClient[]>(auxData);
+
+  const addingHover = (index: number) => {
+    let auxData = [...layoutData];
+    auxData.map((item) => {
+      if (item.hover === true) {
+        item.hover = false;
+      }
+    });
+    auxData[index] = { ...auxData[index], hover: true };
+    setLayoutData(auxData);
+  };
+
+  const removingHover = (index: number) => {
+    let auxData = [...layoutData];
+    auxData[index] = { ...auxData[index], hover: false };
+    console.log(auxData);
+    setLayoutData(auxData);
+  };
+
   return (
     <div className="flex flex-col justify-center w-full sm:w-3/4 xl:w-3/5 mt-20 mx-auto">
       <div className="w-full grid grid-cols-4 items-center">
@@ -25,11 +48,13 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
         </div>
       </div>
       <div className="w-11/12 sm:w-full mx-auto grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-3 xl:gap-10 mt-20">
-        {data.atuacao.map((item) => (
+        {layoutData.map((item, index) => (
           <Link
             href={"#"}
             key={item.id}
             className="shadow-card text-center rounded-lg p-5 hover:scale-105 transition-all flex flex-col justify-between"
+            onMouseEnter={() => addingHover(index)}
+            onMouseLeave={() => removingHover(index)}
           >
             <div>
               <div className="mt-5 sm:mt-0 xl:mt-5 flex justify-center">
@@ -50,8 +75,11 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
               </h2>
             </div>
             <div
-              className="font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline 
-              underline-offset-8 decoration-2 decoration-custom-orange mb-5 "
+              className={
+                item.hover
+                  ? "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-custom-orange text-white "
+                  : "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-white text-black transition-colors"
+              }
             >
               Veja mais
             </div>
