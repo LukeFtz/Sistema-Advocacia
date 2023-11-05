@@ -1,8 +1,9 @@
 import {
   AtuacaoMainPage,
   atuacaoGeral,
-  autacaoNavbar,
+  iconItems,
   frontpage,
+  DiretrizMainPage,
 } from "../types";
 
 export const getAtuacoesNavbar = async () => {
@@ -11,7 +12,7 @@ export const getAtuacoesNavbar = async () => {
       const response = await fetch(
         process.env.API_HOST + process.env.ATUACAO_NAVBAR_END_POINT
       );
-      const json: autacaoNavbar[] = await response.json();
+      const json: iconItems[] = await response.json();
       return json;
     } else {
       console.log("No Server Defined");
@@ -29,7 +30,7 @@ export const getFrontPage = async () => {
     if (process.env.API_HOST && process.env.FRONTPAGE_END_POINT) {
       const response = await fetch(
         process.env.API_HOST + process.env.FRONTPAGE_END_POINT,
-        { cache: "no-cache" }
+        { cache: "no-cache" } // Re check before production
       );
       const json: frontpage = await response.json();
       return json;
@@ -49,7 +50,7 @@ export const getAtuacaoList = async () => {
     if (process.env.API_HOST && process.env.ATUACAO_LIST_END_POINT) {
       const response = await fetch(
         process.env.API_HOST + process.env.ATUACAO_LIST_END_POINT,
-        { cache: "no-cache" }
+        { cache: "no-cache" } // Re check before production
       );
       const json: atuacaoGeral[] = await response.json();
       return json;
@@ -69,9 +70,37 @@ export const getAtuacaoMainPage = async (atuacao: string) => {
     if (process.env.API_HOST && process.env.ATUACAO_MAIN_END_POINT) {
       const response = await fetch(
         process.env.API_HOST + process.env.ATUACAO_MAIN_END_POINT + atuacao,
-        { cache: "no-cache" }
+        { cache: "no-cache" } // Re check before production
       );
       const json: AtuacaoMainPage = await response.json();
+      if (json.detail) return null;
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getDiretrizMainPage = async (
+  atuacao: string,
+  diretriz: string
+) => {
+  try {
+    // add on demand revalidate
+    if (process.env.API_HOST && process.env.DIRETRIZ_MAIN_END_POINT) {
+      const response = await fetch(
+        process.env.API_HOST +
+          process.env.DIRETRIZ_MAIN_END_POINT +
+          atuacao +
+          "/" +
+          diretriz,
+        { cache: "no-cache" } // Re check before production
+      );
+      const json: DiretrizMainPage = await response.json();
       if (json.detail) return null;
       return json;
     } else {

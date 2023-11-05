@@ -26,25 +26,37 @@ const InitialScreen: React.FC = async () => {
   if (!frontdata) {
     return (
       <div className="w-full">
-        <div className="w-screen bg-home-bg bg-no-repeat bg-fill-width">
-          <div className="w-full h-screen flex flex-col sm:flex-row justify-center sm:justify-start lg:justify-center">
-            <div className="w-1/3 sm:h-3/4 grid  content-center ">
+        <div className="w-full bg-home-bg-mobile sm:bg-home-bg bg-no-repeat bg-fill-width overflow-x-hidden">
+          <div
+            className="w-full mt-20 sm:mt-1 lg:mt-0 h-fit xl:h-screen flex flex-col sm:flex-row 
+          justify-start sm:justify-center items-center gap-y-6 sm:items-start lg:items-center"
+          >
+            <div
+              className="w-full sm:w-1/4 md:w-1/4 xl:w-1/3 h-20 sm:h-1/2 xl:h-3/4 grid content-center
+            mt-20 sm:my-auto"
+            >
               <Label />
             </div>
-            <div className="sm:w-1/12"></div>
+            <div className="w-0 sm:w-1/12"></div>
             <div
-              className="w-1/3 sm:w-1/4 xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
-                          border-8 border-black/50 shadow-card "
+              className="w-11/12 sm:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125
+                 mb-5 mt-5 rounded-2xl 
+                 border-8 border-black/50 shadow-card flex items-center"
             >
-              <Contact />
+              <Contact background={true} />
             </div>
           </div>
           <div className="">
             <National />
           </div>
           <Valores />
-          <ConteConosco />
-          <p className="text-center font-raleway font-semibold w-11/12 sm:w-1/2 mx-auto sm:mb-0">
+          <div>
+            <ConteConosco />
+          </div>
+          <p
+            className="text-center text-base xl:text-xl font-raleway font-semibold
+            w-11/12 mt-10 sm:mt-0 sm:w-9/12 sm: xl:sm:w-1/2 mx-auto"
+          >
             Visamos abordar assuntos que mantenha as pessoas informadas além de
             manter a clareza dos processos constitucionais para isso temos nossa
             seção de artigos.
@@ -72,7 +84,7 @@ const InitialScreen: React.FC = async () => {
             className="w-11/12 sm:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
                           border-8 border-black/50 shadow-card flex items-center"
           >
-            <Contact />
+            <Contact background={true} />
           </div>
         </div>
         <div className="">

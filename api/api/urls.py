@@ -53,7 +53,7 @@ urlpatterns = [
     path('artigos/frontpage/', ArtigoFrontViewSet.as_view()),
 
     path('areaatuacao/', include(atuacao_router.urls)),
-    path('areaatuacao/area/<str:atuacao>/', DiretrizByAtuacaoViewSet.as_view()),
+    path('areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
     path('areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('frontpage/', AtuacaoFrontViewSet.as_view()),
 

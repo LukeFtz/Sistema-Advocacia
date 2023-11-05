@@ -1,12 +1,12 @@
 import React from "react";
-import { atuacaoPageList } from "../../../../utilities/types";
+import { iconItems } from "../../../../utilities/types";
 import { data } from "autoprefixer";
 import Image from "next/image";
 import Link from "next/link";
 
 // import { Container } from './styles';
 
-const ListAtuacoes: React.FC<{ data: atuacaoPageList[] }> = ({ data }) => {
+const ListAtuacoes: React.FC<{ data: iconItems[] }> = ({ data }) => {
   return (
     <div className="mb-10 flex flex-col items-center">
       <p className="text-center text-2xl font-raleway mb-5">

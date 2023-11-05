@@ -6,7 +6,6 @@ import RenderParagraph from "../../../components/text/RenderParagraph";
 import RenderHeader from "../../../components/text/RenderHeader";
 import RenderCheackList from "../../../components/text/RenderCheackList";
 import ListDiretrizes from "./ListDiretrizes";
-import dynamic from "next/dynamic";
 import Contact from "@/components/geral/Contact";
 import ListAtuacoes from "./ListAtuacoes";
 import RenderImage from "@/components/text/RenderImage";
@@ -74,7 +73,13 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                   );
                 }
                 if (item.type === "Image" && item.data.file) {
-                  return <RenderImage key={item.data.id} data={item.data} />;
+                  return (
+                    <RenderImage
+                      key={item.data.id}
+                      data={item.data}
+                      client={false}
+                    />
+                  );
                 }
                 <div>{item.type}</div>;
                 if (item.type === "LinkTool" && item.data.file) {
@@ -125,7 +130,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               backdrop-brightness-110 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
               border-8 border-black/50 shadow-card sm:me-32"
             >
-              <Contact />
+              <Contact background={true} />
             </div>
           </div>
           <div className="w-full sm:w-3/5 mx-auto">

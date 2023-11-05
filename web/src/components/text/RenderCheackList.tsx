@@ -6,7 +6,7 @@ import Image from "next/image";
 
 // import { Container } from './styles';
 
-const RenderHeader: React.FC<{ data: dataContent }> = ({ data }) => {
+const RenderCheckList: React.FC<{ data: dataContent }> = ({ data }) => {
   return (
     <div className="w-full flex justify-center">
       <div className="w-3/4">
@@ -31,4 +31,4 @@ const RenderHeader: React.FC<{ data: dataContent }> = ({ data }) => {
   );
 };
 
-export default RenderHeader;
+export default RenderCheckList;

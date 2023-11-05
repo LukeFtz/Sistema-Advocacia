@@ -47,8 +47,7 @@ export type dataContent = {
   };
   caption?: string;
 };
-
-export interface autacaoNavbar {
+export interface iconItems {
   id: number;
   nome: string;
   icone: string;
@@ -124,16 +123,42 @@ export interface textClean {
   href: string | null;
 }
 
-export interface atuacaoPageList {
-  id: number;
-  nome: string;
-  posicao: number;
-  icone: string;
-}
-
 export interface AtuacaoMainPage {
   diretrizes: diretrizAtuacaoPage[];
   atuacao: AtuacaoMainPageType;
-  list: atuacaoPageList[];
+  list: iconItems[];
+  detail?: string;
+}
+
+export interface items {
+  id: number;
+  nome: string;
+}
+
+export interface diretrizMainContentType {
+  id: number;
+  nome: string;
+  imagem: string;
+  descricao: string;
+  conteudo: {
+    blocks: [
+      {
+        type:
+          | "paragraph"
+          | "Header"
+          | "List"
+          | "Checklist"
+          | "LinkTool"
+          | "Image";
+        data: dataContent;
+      }
+    ];
+  };
+}
+
+export interface DiretrizMainPage {
+  diretrizesList: items[];
+  diretriz: diretrizMainContentType;
+  list: iconItems[];
   detail?: string;
 }

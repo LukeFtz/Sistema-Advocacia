@@ -64,20 +64,25 @@ class AtuacaoPageViewSet(APIView):
         raise NotFound(detail="Error 404, data not found", code=404)
 
 class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
-    def get(self, request, atuacao=None):
+    def get(self, request, atuacao=None, diretriz=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
-        if (model_category):
-            _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values().first()
-            list_items = Diretrizes.objects.filter(atuacao=model_category).values()
-            host = os.environ.get('LOCAL_HOST')
-            for item in list_items:
-                item['imagem'] = host+'media/'+item['imagem']#Retirar a tag host retirar em Producao
-                item['conteudo'] = json.loads(item['conteudo'])
+        diretriz = Diretrizes.objects.filter(nome=diretriz).first()
+        areaAtuacaoList = AreaAtuacao.objects.filter(home=True).order_by('posicao').values('id', 'nome','icone')
+        if (diretriz and model_category):
+            _diretriz = Diretrizes.objects.filter(nome=diretriz).values('id', 'nome',
+                                                                        'imagem', 'descricao', 'conteudo').first()
+            _diretriz['conteudo'] = _diretriz['conteudo']
+            _diretriz['imagem'] = '/media/' + _diretriz['imagem']
+            diretrizList = Diretrizes.objects.filter(atuacao=model_category).order_by('nome').values('id', 'nome')
+
+            for item in areaAtuacaoList:
+                item['icone'] = '/media/'+item['icone']
 
             data = {}
-            data[_atuacao['nome']] = list_items
+            data['diretrizesList'] = diretrizList
+            data['diretriz'] = _diretriz
+            data['list'] = areaAtuacaoList
 
-            # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
             return Response(data)
 
         raise NotFound(detail="Error 404, data not found", code=404)
@@ -105,8 +110,6 @@ class AtuacaoFrontViewSet(APIView):
         response={}
         response['atuacao']=front_data
         response['artigos']=data
-
-
 
         return Response(response)
         # return Response(front_data)

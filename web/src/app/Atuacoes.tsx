@@ -70,15 +70,22 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
                   }}
                 />
               </div>
-              <h2 className="font-raleway text-xl sm:text-sm lg:text-base xl:text-xl font-bold">
+              {/* <h2 className="font-raleway text-xl sm:text-sm lg:text-base xl:text-xl font-bold"> */}
+              <h2
+                className={
+                  item.hover
+                    ? "font-raleway text-custom-orange text-xl sm:text-sm lg:text-base xl:text-xl font-bold transition-colors"
+                    : "font-raleway text-xl sm:text-sm lg:text-base xl:text-xl font-bold transition-colors"
+                }
+              >
                 {item.nome}
               </h2>
             </div>
             <div
               className={
                 item.hover
-                  ? "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-custom-orange text-white "
-                  : "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange bg-white text-black transition-colors"
+                  ? "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base underline underline-offset-4 decoration-custom-orange text-custom-orange "
+                  : "w-full sm:w-3/4 mx-auto font-playfair mt-5 sm:mt-3 xl:mt-5 sm:text-xs lg:text-base  text-black transition-colors"
               }
             >
               Veja mais

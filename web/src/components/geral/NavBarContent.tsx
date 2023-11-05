@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { mobileNavbar } from "../../../utilities/layoutTypes";
-import { autacaoNavbar } from "../../../utilities/types";
+import { iconItems } from "../../../utilities/types";
 import Image from "next/image";
 import atuacao from "public/svg/atuacao.svg";
 import atuacaomobile from "public/svg/atuacaomobile.svg";
@@ -10,8 +10,8 @@ import Menu from "./Menu";
 // import { API_HOST } from "../../../utilities/constants";
 
 // import { Container } from './styles';
-const API_HOST = "localhost";
-const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
+// const API_HOST = "localhost";
+const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
   const [dropMobileMenu, setDropMobileMenu] = useState<mobileNavbar>({
     open: false,
@@ -112,7 +112,10 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
                   >
                     <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
                       <Image
-                        src={item.icone.replace("api", API_HOST)}
+                        src={item.icone.replace(
+                          "http://api:8000",
+                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + ""
+                        )}
                         width={30}
                         height={30}
                         alt={item.nome}
@@ -120,7 +123,10 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
                     </div>
                     <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
                       <Image
-                        src={item.icone.replace("api", API_HOST)}
+                        src={item.icone.replace(
+                          "http://api:8000",
+                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + ""
+                        )}
                         width={40}
                         height={40}
                         alt={item.nome}
@@ -173,7 +179,10 @@ const NavBarContent: React.FC<{ data: autacaoNavbar[] }> = ({ data }) => {
                       >
                         <div className="my-auto p-1">
                           <Image
-                            src={item.icone.replace("api", API_HOST)}
+                            src={item.icone.replace(
+                              "http://api:8000",
+                              process.env.NEXT_PUBLIC_API_HOST_CLIENT + ""
+                            )}
                             width={30}
                             height={30}
                             alt={item.nome}
