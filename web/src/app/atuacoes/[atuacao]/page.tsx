@@ -73,13 +73,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                   );
                 }
                 if (item.type === "Image" && item.data.file) {
-                  return (
-                    <RenderImage
-                      key={item.data.id}
-                      data={item.data}
-                      client={false}
-                    />
-                  );
+                  return <RenderImage key={item.data.id} data={item.data} />;
                 }
                 <div>{item.type}</div>;
                 if (item.type === "LinkTool" && item.data.file) {
