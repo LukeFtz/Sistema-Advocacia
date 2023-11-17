@@ -10,14 +10,11 @@ const RenderParagraph: React.FC<{ data: dataContent }> = ({ data }) => {
     textClean = clearText(data.text);
   }
   return (
-    <div>
+    <div className="text-justify">
       {textClean.map((item, _index) => {
         if (item.type === "TEXT") {
           return (
-            <p
-              className="indent-8 text-justify font-noto_sans my-2"
-              key={_index}
-            >
+            <p className={"text-justify font-noto_sans my-2"} key={_index}>
               {item.content}
             </p>
           );

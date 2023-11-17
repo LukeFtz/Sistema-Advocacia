@@ -42,7 +42,7 @@ const Diretriz: React.FC<{
           </h2>
         </div>
         <div className="w-full sm:w-3/4 grid grid-cols-8  mt-2">
-          <div className="w-11/12 sm:col-span-5">
+          <div className="w-11/12 col-span-8 mx-auto sm:col-span-5">
             {data.diretriz.conteudo.blocks.map((item, index) => {
               if (item.type === "Header" && item.data.text && item.data.level) {
                 return <RenderHeader key={item.data.id} data={item.data} />;
@@ -62,7 +62,7 @@ const Diretriz: React.FC<{
               return <div key={item.data.id} />;
             })}
           </div>
-          <div className="col-span-3">
+          <div className="col-span-8 mx-1 sm:col-span-3">
             <div className="h-full">
               <div className="sticky top-10">
                 <Contact background={false} />
@@ -75,7 +75,7 @@ const Diretriz: React.FC<{
             <h4 className="font-cinzel font-semibold text-custom-orange text-2xl mt-5">
               Veja outras diretrizes
             </h4>
-            <div className="grid grid-cols-2 my-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 my-5">
               {data.diretrizesList.map((item) => (
                 <div
                   key={item.id}
