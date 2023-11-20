@@ -33,23 +33,20 @@ class ArtigoByCategoryViewSet(APIView):
 
         raise NotFound(detail="Error 404, data not found", code=404)
 
+
 class ArtigoFrontViewSet(APIView):
     def get(self, request):
-        categories = list(Categoria.objects.all().order_by('nome'))
-        front_data = {}
+        categories = Categoria.objects.all().order_by('nome')
+        responseData=[]
         for category in categories:
-            data = category.__dict__
-            untreated=Artigo.objects.filter(categoria=category).values().order_by('id').reverse()[:3]
-            new_data = []
-            for item in untreated:
-                newcontent = copy.deepcopy(item)
-                newcontent['conteudo'] = json.loads(item['conteudo'])
-                new_data.append(newcontent)
-            front_data[data['nome']] = new_data
-
-        return Response(front_data)
-
-
+            front_data = {}
+            toList = Artigo.objects.filter(categoria=category).values('id', 'titulo','imagem').order_by('id').reverse()[:3]
+            getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
+            front_data['name'] = category.nome
+            front_data['icon'] = '/media/' + getIcon['icone']
+            front_data['data'] = toList
+            responseData.append(front_data)
+        return Response(responseData)
 class upload_image_view(viewsets.ViewSet):
     def create(self, request):
         f= request.FILES['image']
