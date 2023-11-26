@@ -60,9 +60,14 @@ const config: Config = {
       height: {
         line: "1px",
         "90h": "90vh",
+        "50h": "50vh",
+        "20h": "20vh",
       },
       borderRadius: {
         large: "3rem",
+      },
+      scale: {
+        "102": "1.02",
       },
     },
   },

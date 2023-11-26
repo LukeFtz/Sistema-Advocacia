@@ -162,3 +162,13 @@ export interface DiretrizMainPage {
   list: iconItems[];
   detail?: string;
 }
+
+export interface artigoGeneral {
+  name: string;
+  icon: string;
+  data: {
+    id: number;
+    titulo: string;
+    imagem: string;
+  }[];
+}

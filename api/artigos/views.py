@@ -44,6 +44,8 @@ class ArtigoFrontViewSet(APIView):
             getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
             front_data['name'] = category.nome
             front_data['icon'] = '/media/' + getIcon['icone']
+            for  index,artigo in enumerate(toList):
+                toList[index]['imagem'] = '/media/' + artigo['imagem']
             front_data['data'] = toList
             responseData.append(front_data)
         return Response(responseData)
