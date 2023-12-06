@@ -5,6 +5,7 @@ import {
   frontpage,
   DiretrizMainPage,
   artigoGeneral,
+  artigosCategoryPage,
 } from "../types";
 
 export const getAtuacoesNavbar = async () => {
@@ -123,6 +124,30 @@ export const getArtigosGeneralList = async () => {
         { cache: "no-cache" } // Re check before production
       );
       const json: artigoGeneral[] = await response.json();
+
+      if (!json) return null;
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getArtigosCategoryList = async (category: string) => {
+  try {
+    // add on demand revalidate
+    if (process.env.API_HOST && process.env.ARTIGOS_BY_CATEGORY_END_POINT) {
+      const response = await fetch(
+        process.env.API_HOST +
+          process.env.ARTIGOS_BY_CATEGORY_END_POINT +
+          category,
+        { cache: "no-cache" } // Re check before production
+      );
+      const json: artigosCategoryPage[] = await response.json();
       console.log(json);
       if (!json) return null;
       return json;

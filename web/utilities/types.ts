@@ -172,3 +172,13 @@ export interface artigoGeneral {
     imagem: string;
   }[];
 }
+
+export interface artigosCategoryPage {
+  id: number;
+  titulo: string;
+  categoria: {
+    id: number;
+    nome: string;
+    icone: string;
+  }[];
+}
