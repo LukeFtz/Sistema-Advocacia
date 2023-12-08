@@ -27,9 +27,17 @@ class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
         model_category = Categoria.objects.filter(nome=category).first()
         if (model_category):
-            list_items = Artigo.objects.filter(categoria=model_category).order_by('id').reverse()
-            serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
-            return Response(serializer.data)
+            data={}
+            list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
+            # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
+            # return Response(serializer.data)
+            for item in list_items:
+                item['imagem'] = '/media/'+item['imagem']
+            icon=Categoria.objects.filter(nome=category).values('icone').first()
+            data['data']=list_items
+            data['category']=category
+            data['icon']='/media/'+icon['icone']
+            return Response(data)
 
         raise NotFound(detail="Error 404, data not found", code=404)
 

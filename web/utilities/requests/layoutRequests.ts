@@ -147,7 +147,7 @@ export const getArtigosCategoryList = async (category: string) => {
           category,
         { cache: "no-cache" } // Re check before production
       );
-      const json: artigosCategoryPage[] = await response.json();
+      const json: artigosCategoryPage = await response.json();
       console.log(json);
       if (!json) return null;
       return json;

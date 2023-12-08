@@ -174,11 +174,11 @@ export interface artigoGeneral {
 }
 
 export interface artigosCategoryPage {
-  id: number;
-  titulo: string;
-  categoria: {
+  data: {
     id: number;
-    nome: string;
-    icone: string;
+    titulo: string;
+    imagem: string;
   }[];
+  category: string;
+  icon: string;
 }

@@ -62,6 +62,7 @@ const config: Config = {
         "90h": "90vh",
         "50h": "50vh",
         "20h": "20vh",
+        "128": "32rem",
       },
       borderRadius: {
         large: "3rem",
