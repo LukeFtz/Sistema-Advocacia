@@ -47,9 +47,26 @@ const Page: React.FC<{ params: { categoria: string } }> = async ({
           </h2>
           <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
         </div>
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-3 my-5 gap-3">
           {data.data.map((item) => (
-            <div key={item.id}>{item.titulo}</div>
+            <div
+              key={item.id}
+              className="flex justify-center shadow-card-options"
+            >
+              <div className="h-56 overflow-y-hidden">
+                <Image
+                  src={process.env.API_HOST + item.imagem}
+                  alt={"Imagem " + item.titulo}
+                  width={100}
+                  height={100}
+                  sizes="100vw"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
+                />
+              </div>
+            </div>
           ))}
         </div>
       </div>
