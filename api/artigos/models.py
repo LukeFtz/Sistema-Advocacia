@@ -49,3 +49,26 @@ class Artigo(models.Model):
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
       def __str__(self):
           return self.titulo
+
+class ArtigosList:
+    def __init__(self,id,titulo,imagem):
+        self.id=id
+        self.titulo=titulo
+        self.imagem=imagem
+    @property
+    def getId(self):
+        return self.id
+    @property
+    def getTitulo(self):
+        return self.titulo
+    @property
+    def getImagem(self):
+        return self.imagem
+
+class ArtigosGeneralPage:
+    # def __init__(self,categoria,icone,artigos):
+    def __init__(self,categoria,icone,artigos,paginacao):
+        self.categoria=categoria
+        self.icone=icone
+        self.artigos=artigos
+        self.paginacao=paginacao

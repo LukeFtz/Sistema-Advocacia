@@ -1,6 +1,7 @@
+from rest_framework.fields import DictField, IntegerField
 from rest_framework.utils import json
 
-from .models import Categoria, Artigo
+from .models import Categoria, Artigo, ArtigosGeneralPage
 from rest_framework import serializers
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
@@ -15,13 +16,23 @@ class CategoriaSerializer(serializers.ModelSerializer):
 #         fields = ['id', 'titulo', 'categoria','imagem']
 
 class ArtigoSerializer(serializers.ModelSerializer):
-# class ArtigoSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     titulo = serializers.CharField(max_length=200)
-    categoria = serializers.CharField(max_length=80)
     imagem = serializers.CharField(max_length=500)
-
     class Meta:
         model = Artigo
-        fields = ['id', 'titulo','categoria','imagem']
+        fields = ['id', 'titulo','imagem']
+
+class PaginationField(DictField):
+    prev = IntegerField()
+    next = IntegerField()
+    current = IntegerField()
+class ArtigoGeneralSerializer(serializers.Serializer):
+    categoria = serializers.CharField(max_length=80)
+    icone = serializers.CharField(max_length=200)
+    artigos = serializers.JSONField()
+    paginacao = serializers.JSONField()
+    # class Meta:
+    #     model = ArtigosGeneralPage
+    #     fields = ['categoria', 'icone','artigos','paginacao']
 

@@ -4,11 +4,12 @@ import json
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 
-from .models import Categoria, Artigo
+from api.pagination import PaginationClass
+from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage
 from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
 from rest_framework import permissions
-from .serializers import CategoriaSerializer, ArtigoSerializer
+from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
 from django.core.files.storage import FileSystemStorage
 from django.http import JsonResponse
@@ -24,57 +25,46 @@ class ArtigoViewSet(viewsets.ModelViewSet):
     queryset = Artigo.objects.all().order_by('id').reverse()
     serializer_class = ArtigoSerializer
     # permission_classes = [permissions.IsAuthenticated]
-class Test:
-    def __init__(self,id,titulo,imagem,categoria):
-        self.id=id
-        self.titulo=titulo
-        self.imagem=imagem
-        self.categoria=categoria
-class YourPagination(pagination.PageNumberPagination):
-
-    def get_paginated_response(self, data):
-        return Response({
-            'links': {
-               'next': self.get_next_link(),
-               'previous': self.get_previous_link()
-            },
-            'count': self.page.paginator.count,
-            'total_pages': self.page.paginator.num_pages,
-            'results': data
-        })
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
         model_category = Categoria.objects.filter(nome=category).first()
-        # pagination_class = defaultPaginationClass
-        PAGE_SIZE = 10
-        if (model_category):
-            data={}
-            list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
-            # serializer = ArtigoSerializer(list_items, many=True, context={'request': request})
-            # return Response(serializer.data)
-            aux=[]
-            # aux=list_items
-            # aux['categoria']=category
-            for item in list_items:
-                item['imagem'] = '/media/'+item['imagem']
-                aux.append(Test(item['id'], item['titulo'], item['imagem'], category))
-            query_set = aux
-            paginator = Paginator(query_set, 2)
-            icon=Categoria.objects.filter(nome=category).values('icone').first()
-            data['data']=list_items
-            data['category']=category
-            data['icon']='/media/'+icon['icone']
-            words_in_book = paginator.page(1)
-            serializer = ArtigoSerializer(words_in_book, many=True)
-            aux_test={}
-            aux_test['data']=serializer.data
-            aux_test['count']=paginator.count
-            # return paginator.get_paginated_response(serializer.data)
-            return Response(aux_test)
-            # return Response(serializer.data)
-            # return Response(data)
-
+        try:
+            requested_page=request.query_params['page']
+            PAGE_SIZE = 16
+            if (model_category):
+                list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
+                aux_data=[]
+                for item in list_items:
+                    item['imagem'] = '/media/'+item['imagem']
+                    aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
+                query_set = aux_data
+                paginator = Paginator(query_set, PAGE_SIZE)
+                icon=Categoria.objects.filter(nome=category).values('icone').first()
+                _icon='/media/'+icon['icone']
+                page_data = paginator.page(requested_page)
+                articles_serializer = ArtigoSerializer(page_data, many=True).data
+                aux_pagination={}
+                paginator_obj=paginator.page(requested_page)
+                if paginator_obj.has_previous():
+                    aux_pagination['prev']=paginator_obj.previous_page_number()
+                else:
+                    aux_pagination['prev'] = None
+                if paginator_obj.has_next():
+                    aux_pagination['next']=paginator_obj.next_page_number()
+                else:
+                    aux_pagination['next'] = None
+                aux_pagination['current']=requested_page
+                _pagination=PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']).getDict
+                articles_dict=[]
+                for item in articles_serializer:
+                    _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
+                    articles_dict.append(_item)
+                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination)
+                general_serializer = ArtigoGeneralSerializer(generalpage).data
+                return Response(general_serializer)
+        except:
+            return Response({'response':None})
         raise NotFound(detail="Error 404, data not found", code=404)
 
 
