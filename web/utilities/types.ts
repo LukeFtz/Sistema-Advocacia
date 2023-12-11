@@ -31,6 +31,15 @@ export interface link {
   };
 }
 
+export interface pagination {
+  paginacao: {
+    prev: null;
+    next: null;
+    current: string;
+    range: number | string[];
+  };
+}
+
 export type dataContent = {
   id: string;
   text?: string;
@@ -173,12 +182,20 @@ export interface artigoGeneral {
   }[];
 }
 
-export interface artigosCategoryPage {
-  data: {
+export interface artigosCategoryPage extends pagination {
+  categoria: string;
+  icone: string;
+  artigos: {
     id: number;
     titulo: string;
     imagem: string;
   }[];
-  category: string;
-  icon: string;
+}
+
+export interface paginationComponent extends pagination {
+  prevPage: boolean;
+  nextPage: boolean;
+  currentPage: number;
+  setPrevPage: (prevPage: boolean) => void;
+  setNextPage: (nextPage: boolean) => void;
 }

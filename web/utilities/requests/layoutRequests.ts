@@ -137,14 +137,28 @@ export const getArtigosGeneralList = async () => {
   }
 };
 
-export const getArtigosCategoryList = async (category: string) => {
+export const getArtigosCategoryList = async (
+  category: string,
+  page?: string
+) => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ARTIGOS_BY_CATEGORY_END_POINT) {
-      const response = await fetch(
+    if (
+      process.env.API_HOST &&
+      process.env.ARTIGOS_BY_CATEGORY_END_POINT &&
+      process.env.ARTIGOS_BY_CATEGORY_PARAMS
+    ) {
+      let url =
         process.env.API_HOST +
-          process.env.ARTIGOS_BY_CATEGORY_END_POINT +
-          category,
+        process.env.ARTIGOS_BY_CATEGORY_END_POINT +
+        category;
+      if (page) {
+        url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + page;
+      } else {
+        url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + 1;
+      }
+      const response = await fetch(
+        url,
         { cache: "no-cache" } // Re check before production
       );
       const json: artigosCategoryPage = await response.json();

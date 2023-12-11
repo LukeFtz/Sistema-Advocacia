@@ -26,6 +26,7 @@ const config: Config = {
         "custom-blue": "#00091C",
         "blue-link": "#23238E",
         "text-blue": "#165579",
+        disable: "#B6B6B6",
         invert: "#fff6e3",
       },
       fontFamily: {

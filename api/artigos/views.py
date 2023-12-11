@@ -55,7 +55,9 @@ class ArtigoByCategoryViewSet(APIView):
                 else:
                     aux_pagination['next'] = None
                 aux_pagination['current']=requested_page
-                _pagination=PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']).getDict
+                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
+                _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
+                                             ,aux_pagination['range']).getDict)
                 articles_dict=[]
                 for item in articles_serializer:
                     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
@@ -63,7 +65,8 @@ class ArtigoByCategoryViewSet(APIView):
                 generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination)
                 general_serializer = ArtigoGeneralSerializer(generalpage).data
                 return Response(general_serializer)
-        except:
+        except Exception as e:
+            print(e)
             return Response({'response':None})
         raise NotFound(detail="Error 404, data not found", code=404)
 
