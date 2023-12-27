@@ -139,7 +139,7 @@ export const getArtigosGeneralList = async () => {
 
 export const getArtigosCategoryList = async (
   category: string,
-  page?: string
+  page: string
 ) => {
   try {
     // add on demand revalidate
@@ -152,11 +152,8 @@ export const getArtigosCategoryList = async (
         process.env.API_HOST +
         process.env.ARTIGOS_BY_CATEGORY_END_POINT +
         category;
-      if (page) {
-        url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + page;
-      } else {
-        url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + 1;
-      }
+      url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + page;
+
       const response = await fetch(
         url,
         { cache: "no-cache" } // Re check before production

@@ -194,9 +194,5 @@ export interface artigosCategoryPage extends pagination {
 
 // Review this attribute
 export interface paginationComponent extends pagination {
-  prevPage: boolean;
-  nextPage: boolean;
-  currentPage: number;
-  setPrevPage: (prevPage: boolean) => void;
-  setNextPage: (nextPage: boolean) => void;
+  path: string;
 }

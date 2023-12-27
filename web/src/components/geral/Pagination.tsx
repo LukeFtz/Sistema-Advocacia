@@ -1,15 +1,20 @@
+"use client";
 import React from "react";
-import { pagination } from "../../../utilities/types";
+import { pagination, paginationComponent } from "../../../utilities/types";
 import Button from "./Button";
+import Link from "next/link";
 
-// import { Container } from './styles';
-
-const Pagination: React.FC<pagination> = ({ paginacao }) => {
+const Pagination: React.FC<paginationComponent> = ({ paginacao, path }) => {
   return (
     <div className="w-full flex justify-center">
-      <div className="w-28">
-        <Button able={false} text="Anterior" />
-      </div>
+      <Link
+        href={path + (Number.parseInt(paginacao.current) - 1)}
+        className={paginacao.prev ? "w-28" : "w-28 pointer-events-none"}
+        aria-disabled={!paginacao.prev}
+        tabIndex={paginacao.prev ? undefined : -1}
+      >
+        <Button able={paginacao.prev ? true : false} text="Anterior" />
+      </Link>
       <div className="gap-x-3 flex items-center mx-3">
         {typeof paginacao.range !== "number" &&
           paginacao.range.map((item) => (
@@ -25,12 +30,13 @@ const Pagination: React.FC<pagination> = ({ paginacao }) => {
               )}
               {Number.parseInt(item) !== Number.parseInt(paginacao.current) &&
                 item !== "…" && (
-                  <div
+                  <Link
                     className="h-8 w-8 flex justify-center items-center rounded-full
                  hover:bg-custom-orange-btn hover:cursor-pointer hover:text-white transition-colors"
+                    href={path + item}
                   >
                     {item}
-                  </div>
+                  </Link>
                 )}
               {item === "…" && (
                 <div className="h-8 w-8 flex justify-center items-center rounded-full">
@@ -40,9 +46,14 @@ const Pagination: React.FC<pagination> = ({ paginacao }) => {
             </div>
           ))}
       </div>
-      <div className="w-28">
-        <Button able={true} text="Próximo" />
-      </div>
+      <Link
+        href={path + (Number.parseInt(paginacao.current) + 1)}
+        className={paginacao.next ? "w-28" : "w-28 pointer-events-none"}
+        aria-disabled={!paginacao.next}
+        tabIndex={paginacao.next ? undefined : -1}
+      >
+        <Button able={paginacao.next ? true : false} text="Próximo" />
+      </Link>
     </div>
   );
 };

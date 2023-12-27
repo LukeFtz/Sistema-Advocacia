@@ -1,19 +1,21 @@
 import React from "react";
 import { getArtigosCategoryList } from "../../../../utilities/requests/layoutRequests";
 import Image from "next/image";
-import Pagination from "@/components/geral/Pagination";
+import Pagination from "../../../components/geral/Pagination";
 
 const Page: React.FC<{ params: { categoria: string[] } }> = async ({
   params,
 }) => {
-  console.log(params.categoria[0]);
-  console.log("***");
-  console.log(params.categoria);
-  const data = await getArtigosCategoryList(params.categoria[0]);
+  let page: string = "";
+  if (params.categoria[1]) {
+    page = params.categoria[1];
+  } else {
+    page = "1";
+  }
+  const data = await getArtigosCategoryList(params.categoria[0], page);
   if (!data) return <div />;
   return (
     <div className="w-full">
-      <div>{params.categoria[0]}</div>
       <h2 className="w-full font-raleway text-center text-3xl my-5">Artigos</h2>
       <div className="w-20 h-20 mx-auto">
         <Image
@@ -78,7 +80,10 @@ const Page: React.FC<{ params: { categoria: string[] } }> = async ({
           })}
         </div>
         <div className="py-5">
-          <Pagination paginacao={data.paginacao} />
+          <Pagination
+            paginacao={data.paginacao}
+            path={"/artigos/" + params.categoria[0] + "/"}
+          />
         </div>
       </div>
     </div>
