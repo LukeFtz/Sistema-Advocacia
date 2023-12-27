@@ -3,20 +3,17 @@ import { getArtigosCategoryList } from "../../../../utilities/requests/layoutReq
 import Image from "next/image";
 import Pagination from "@/components/geral/Pagination";
 
-const Page: React.FC<{ params: { categoria: string } }> = async ({
+const Page: React.FC<{ params: { categoria: string[] } }> = async ({
   params,
 }) => {
-  const data = await getArtigosCategoryList(params.categoria);
+  console.log(params.categoria[0]);
+  console.log("***");
+  console.log(params.categoria);
+  const data = await getArtigosCategoryList(params.categoria[0]);
   if (!data) return <div />;
-  const currentPage = parseInt(data.paginacao.current);
-  const prevPage = data.paginacao.prev ? true : false;
-  const nextPage = data.paginacao.next ? true : false;
-  const setPrevPage = (prevPage: boolean) => {};
-  const setNextPage = (nextPage: boolean) => {};
-  // setPrevPage
-  // setNextPage
   return (
     <div className="w-full">
+      <div>{params.categoria[0]}</div>
       <h2 className="w-full font-raleway text-center text-3xl my-5">Artigos</h2>
       <div className="w-20 h-20 mx-auto">
         <Image
@@ -80,15 +77,8 @@ const Page: React.FC<{ params: { categoria: string } }> = async ({
             }
           })}
         </div>
-        <div>
-          <Pagination
-            currentPage={currentPage}
-            prevPage={prevPage}
-            nextPage={nextPage}
-            setPrevPage={setPrevPage}
-            setNextPage={setNextPage}
-            paginacao={data.paginacao}
-          />
+        <div className="py-5">
+          <Pagination paginacao={data.paginacao} />
         </div>
       </div>
     </div>

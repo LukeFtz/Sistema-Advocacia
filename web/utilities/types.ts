@@ -192,6 +192,7 @@ export interface artigosCategoryPage extends pagination {
   }[];
 }
 
+// Review this attribute
 export interface paginationComponent extends pagination {
   prevPage: boolean;
   nextPage: boolean;

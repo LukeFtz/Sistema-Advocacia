@@ -31,7 +31,7 @@ class ArtigoByCategoryViewSet(APIView):
         model_category = Categoria.objects.filter(nome=category).first()
         try:
             requested_page=request.query_params['page']
-            PAGE_SIZE = 16
+            PAGE_SIZE = 2
             if (model_category):
                 list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
                 aux_data=[]
@@ -55,7 +55,7 @@ class ArtigoByCategoryViewSet(APIView):
                 else:
                     aux_pagination['next'] = None
                 aux_pagination['current']=requested_page
-                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
+                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=2)
                 _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
                                              ,aux_pagination['range']).getDict)
                 articles_dict=[]
