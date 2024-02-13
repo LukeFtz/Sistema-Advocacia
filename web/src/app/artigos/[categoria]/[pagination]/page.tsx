@@ -1,19 +1,19 @@
 import React from "react";
-import { getArtigosCategoryList } from "../../../../utilities/requests/layoutRequests";
+import { getArtigosCategoryList } from "../../../../../utilities/requests/layoutRequests";
 import Image from "next/image";
-import Pagination from "../../../components/geral/Pagination";
+import Pagination from "../../../../components/geral/Pagination";
 import cafe from "public/geral/cafe.png";
 
-const Page: React.FC<{ params: { categoria: string[] } }> = async ({
-  params,
-}) => {
+const Page: React.FC<{
+  params: { categoria: string; pagination: string };
+}> = async ({ params }) => {
   let page: string = "";
-  if (params.categoria[1]) {
-    page = params.categoria[1];
+  if (params.pagination) {
+    page = params.pagination;
   } else {
     page = "1";
   }
-  const data = await getArtigosCategoryList(params.categoria[0], page);
+  const data = await getArtigosCategoryList(params.categoria, page);
   if (!data) return <div />;
   return (
     <div className="w-full">
