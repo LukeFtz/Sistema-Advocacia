@@ -31,7 +31,7 @@ class ArtigoByCategoryViewSet(APIView):
         model_category = Categoria.objects.filter(nome=category).first()
         try:
             requested_page=request.query_params['page']
-            PAGE_SIZE = 2
+            PAGE_SIZE = 4
             if (model_category):
                 list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
                 aux_data=[]

@@ -2,6 +2,7 @@ import React from "react";
 import { getArtigosCategoryList } from "../../../../utilities/requests/layoutRequests";
 import Image from "next/image";
 import Pagination from "../../../components/geral/Pagination";
+import cafe from "public/geral/cafe.png";
 
 const Page: React.FC<{ params: { categoria: string[] } }> = async ({
   params,
@@ -59,7 +60,7 @@ const Page: React.FC<{ params: { categoria: string[] } }> = async ({
               return (
                 <div
                   key={item.id}
-                  className="flex justify-center shadow-card-options"
+                  className="flex flex-col justify-center shadow-card-options"
                 >
                   <div className="h-56 overflow-y-hidden">
                     <Image
@@ -74,6 +75,12 @@ const Page: React.FC<{ params: { categoria: string[] } }> = async ({
                       }}
                     />
                   </div>
+                  <h2 className="font-playfair text-xl text-center mt-3">
+                    {item.titulo}
+                  </h2>
+                  <p className="font-raleway text-center mt-5 pb-3">
+                    Leia Sobre
+                  </p>
                 </div>
               );
             }
@@ -84,6 +91,16 @@ const Page: React.FC<{ params: { categoria: string[] } }> = async ({
             paginacao={data.paginacao}
             path={"/artigos/" + params.categoria[0] + "/"}
           />
+        </div>
+        <div className="grid grid-cols-2">
+          <div className="w-full">
+            <Image
+              src={cafe}
+              alt="Image de café com jornais"
+              width={572}
+              height={572}
+            />
+          </div>
         </div>
       </div>
     </div>
