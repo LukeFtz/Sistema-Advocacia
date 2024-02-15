@@ -72,3 +72,19 @@ class ArtigosGeneralPage:
         self.icone=icone
         self.artigos=artigos
         self.paginacao=paginacao
+
+class ArtigoMainPage:
+    def __init__(self,titulo,descricao,imagem,descricao_imagem,fonte_imagem,conteudo,autor,categorias):
+        self.titulo = titulo
+        self.descricao = descricao
+        self.imagem = imagem
+        self.descricao_imagem = descricao_imagem
+        self.fonte_imagem = fonte_imagem
+        self.conteudo = conteudo
+        self.autor = autor
+        self.categorias = categorias
+
+    @property
+    def getDict(self):
+        data={'descricao':self.descricao}
+        return data

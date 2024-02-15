@@ -18,7 +18,8 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 from usuarios import views
-from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, ArtigoFrontViewSet
+from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, \
+    ArtigoFrontViewSet, ArtigoContentViewSet
 from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
                            DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet,
                            AreaAtuacaoGeralViewSet, AreaAtuacaoNavbarViewSet,
@@ -50,6 +51,7 @@ urlpatterns = [
 
     path('artigos/', include(artigos_router.urls)),
     path('artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
+    path('artigos/<str:artigo>', ArtigoContentViewSet.as_view()),
     path('artigos/frontpage/', ArtigoFrontViewSet.as_view()),
 
     path('areaatuacao/', include(atuacao_router.urls)),

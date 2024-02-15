@@ -1,15 +1,16 @@
 import copy
 import json
 
+from django.contrib.auth.models import User
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 
 from api.pagination import PaginationClass
-from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage
+from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage
 from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
 from rest_framework import permissions
-from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer
+from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
 from django.core.files.storage import FileSystemStorage
 from django.http import JsonResponse
@@ -70,6 +71,26 @@ class ArtigoByCategoryViewSet(APIView):
             return Response({'response':None})
         raise NotFound(detail="Error 404, data not found", code=404)
 
+class ArtigoContentViewSet(APIView):
+    def get(self, request,artigo=None):
+        try:
+            model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
+            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','fonte_imagem','descricao_imagem',
+                                                                    'fonte_imagem','descricao','autor','imagem').first()
+            autor = User.objects.get(pk=model_article['autor'])
+            for item in model_category:
+                item['icone']='/media/'+item['icone']
+            article=ArtigoMainPage(titulo=model_article['titulo'],descricao=model_article['descricao'],
+                                   imagem='/media/'+model_article['imagem'],descricao_imagem=model_article['descricao_imagem'],
+                                   fonte_imagem=model_article['fonte_imagem'], conteudo=model_article['conteudo'],
+                                   autor=autor.first_name+" "+autor.last_name,categorias=model_category)
+            article_serializer = ArtigoMainSerializer(article).data
+            return Response(article_serializer)
+        except Exception as e:
+            print(e)
+            return Response({'response':None})
+        raise NotFound(detail="Error 404, data not found", code=404)
+
 
 class ArtigoFrontViewSet(APIView):
     def get(self, request):
@@ -86,6 +107,9 @@ class ArtigoFrontViewSet(APIView):
             front_data['data'] = toList
             responseData.append(front_data)
         return Response(responseData)
+
+
+
 class upload_image_view(viewsets.ViewSet):
     def create(self, request):
         f= request.FILES['image']
