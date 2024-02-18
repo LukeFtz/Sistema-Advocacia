@@ -1,5 +1,5 @@
 import React from "react";
-import { artigoGeneral } from "../../../utilities/types";
+import { artigoGeneral } from "@/utilities/types";
 import Image from "next/image";
 import horizontalline from "public/svg/horizontalline.svg";
 

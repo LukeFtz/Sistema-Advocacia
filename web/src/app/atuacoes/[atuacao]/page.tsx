@@ -1,10 +1,10 @@
 import React from "react";
-import { getAtuacaoMainPage } from "../../../../utilities/requests/layoutRequests";
+import { getAtuacaoMainPage } from "@/utilities/requests/layoutRequests";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import RenderParagraph from "../../../components/text/RenderParagraph";
-import RenderHeader from "../../../components/text/RenderHeader";
-import RenderCheackList from "../../../components/text/RenderCheackList";
+import RenderParagraph from "@/components/text/RenderParagraph";
+import RenderHeader from "@/components/text/RenderHeader";
+import RenderCheackList from "@/components/text/RenderCheackList";
 import ListDiretrizes from "./ListDiretrizes";
 import Contact from "@/components/geral/Contact";
 import ListAtuacoes from "./ListAtuacoes";

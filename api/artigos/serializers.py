@@ -33,6 +33,7 @@ class ArtigoGeneralSerializer(serializers.Serializer):
     icone = serializers.CharField(max_length=200)
     artigos = serializers.JSONField()
     paginacao = serializers.JSONField()
+    categoryList = serializers.JSONField()
 
 
 class ArtigoMainSerializer(serializers.Serializer):

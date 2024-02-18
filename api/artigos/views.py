@@ -30,8 +30,11 @@ class ArtigoViewSet(viewsets.ModelViewSet):
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
         model_category = Categoria.objects.filter(nome=category).first()
+        model_category_list = Categoria.objects.order_by('?').values('nome', 'icone')[:8]
         try:
             requested_page=request.query_params['page']
+            for item in model_category_list:
+                item['icone']='/media/'+item['icone']
             PAGE_SIZE = 4
             if (model_category):
                 list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
@@ -63,7 +66,7 @@ class ArtigoByCategoryViewSet(APIView):
                 for item in articles_serializer:
                     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
                     articles_dict.append(_item)
-                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination)
+                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
                 general_serializer = ArtigoGeneralSerializer(generalpage).data
                 return Response(general_serializer)
         except Exception as e:

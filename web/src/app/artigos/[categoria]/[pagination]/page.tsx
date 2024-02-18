@@ -3,6 +3,7 @@ import { getArtigosCategoryList } from "../../../../../utilities/requests/layout
 import Image from "next/image";
 import Pagination from "../../../../components/geral/Pagination";
 import cafe from "public/geral/cafe.png";
+import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 
 const Page: React.FC<{
   params: { categoria: string; pagination: string };
@@ -92,16 +93,7 @@ const Page: React.FC<{
             path={"/artigos/" + params.categoria[0] + "/"}
           />
         </div>
-        <div className="grid grid-cols-2">
-          <div className="w-full">
-            <Image
-              src={cafe}
-              alt="Image de café com jornais"
-              width={572}
-              height={572}
-            />
-          </div>
-        </div>
+        <ArticleCategoryList data={data.categoryList} />
       </div>
     </div>
   );

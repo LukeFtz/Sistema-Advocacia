@@ -6,6 +6,7 @@ import {
   DiretrizMainPage,
   artigoGeneral,
   artigosCategoryPage,
+  articlePage,
 } from "../types";
 
 export const getAtuacoesNavbar = async () => {
@@ -160,6 +161,30 @@ export const getArtigosCategoryList = async (
       );
       const json: artigosCategoryPage = await response.json();
 
+      if (!json) return null;
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getArticlesMainPage = async (article: string) => {
+  try {
+    console.log("teste");
+    // add on demand revalidate
+    if (process.env.API_HOST && process.env.ARTIGOS_MAIN_PAGE_END_POINT) {
+      const response = await fetch(
+        process.env.API_HOST +
+          process.env.ARTIGOS_MAIN_PAGE_END_POINT +
+          article,
+        { cache: "no-cache" } // Re check before production
+      );
+      const json: articlePage = await response.json();
       if (!json) return null;
       return json;
     } else {

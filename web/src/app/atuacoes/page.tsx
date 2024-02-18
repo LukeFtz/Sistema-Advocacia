@@ -1,5 +1,5 @@
 import React from "react";
-import { getAtuacaoList } from "../../../utilities/requests/layoutRequests";
+import { getAtuacaoList } from "@/utilities/requests/layoutRequests";
 import AtuacaoList from "./AtuacaoList";
 
 // import { Container } from './styles';

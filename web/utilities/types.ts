@@ -184,6 +184,7 @@ export interface artigoGeneral {
 
 export interface artigosCategoryPage extends pagination {
   categoria: string;
+  categoryList: categoryList[];
   icone: string;
   artigos: {
     id: number;
@@ -195,4 +196,33 @@ export interface artigosCategoryPage extends pagination {
 // Review this attribute
 export interface paginationComponent extends pagination {
   path: string;
+}
+
+export interface categoryList {
+  nome: string;
+  icone: string;
+}
+
+export interface articlePage {
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  descricao_imagem: string;
+  fonte_imagem: string;
+  conteudo: {
+    blocks: [
+      {
+        type:
+          | "paragraph"
+          | "Header"
+          | "List"
+          | "Checklist"
+          | "LinkTool"
+          | "Image";
+        data: dataContent;
+      }
+    ];
+  };
+  autor: string;
+  categorias: categoryList[];
 }

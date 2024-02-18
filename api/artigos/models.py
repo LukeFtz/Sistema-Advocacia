@@ -67,11 +67,12 @@ class ArtigosList:
 
 class ArtigosGeneralPage:
     # def __init__(self,categoria,icone,artigos):
-    def __init__(self,categoria,icone,artigos,paginacao):
+    def __init__(self,categoria,icone,artigos,paginacao,categoryList):
         self.categoria=categoria
         self.icone=icone
         self.artigos=artigos
         self.paginacao=paginacao
+        self.categoryList=categoryList
 
 class ArtigoMainPage:
     def __init__(self,titulo,descricao,imagem,descricao_imagem,fonte_imagem,conteudo,autor,categorias):

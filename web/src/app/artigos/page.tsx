@@ -1,5 +1,5 @@
 import React from "react";
-import { getArtigosGeneralList } from "../../../utilities/requests/layoutRequests";
+import { getArtigosGeneralList } from "@/utilities/requests/layoutRequests";
 import artigos from "public/svg/articles.svg";
 import Image from "next/image";
 import ArtigosList from "./ArtigosList";
