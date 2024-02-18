@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const Pagination: React.FC<paginationComponent> = ({ paginacao, path }) => {
   return (
-    <div className="w-full flex justify-center">
+    <div className="w-11/12 mx-auto sm:w-full flex justify-center">
       <Link
         href={path + (Number.parseInt(paginacao.current) - 1)}
         className={paginacao.prev ? "w-28" : "w-28 pointer-events-none"}
@@ -15,7 +15,7 @@ const Pagination: React.FC<paginationComponent> = ({ paginacao, path }) => {
       >
         <Button able={paginacao.prev ? true : false} text="Anterior" />
       </Link>
-      <div className="gap-x-3 flex items-center mx-3">
+      <div className="gap-x-1 sm:gap-x-3 flex items-center mx-1 sm:mx-3">
         {typeof paginacao.range !== "number" &&
           paginacao.range.map((item) => (
             <div key={item}>

@@ -15,7 +15,7 @@ const Page: React.FC<{
   if (!data) return <div />;
   return (
     <div className="">
-      <div className="w-8/12 h-64 mx-auto sm:h-fit overflow-y-hidden mt-5">
+      <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:mt-5">
         <Image
           src={process.env.API_HOST_SERVER + data.imagem}
           width={1732}
@@ -28,16 +28,18 @@ const Page: React.FC<{
           }}
         />
       </div>
-      <div className="w-8/12 mx-auto text-center">
+      <div className="w-11/12 sm:w-8/12 mx-auto text-center">
         <h1 className="font-raleway font-bold text-custom-orange text-center my-5 text-3xl">
           {data.titulo}
         </h1>
-        <h2 className="font-raleway text-lg text-center mb-8">
+        <h2 className="font-raleway text-lg text-center mb-3 sm:mb-8">
           {data.descricao}
         </h2>
-        <p className="font-raleway text-end font-semibold mb-8">{data.autor}</p>
+        <p className="font-raleway text-end font-semibold mb-2 sm:mb-8">
+          {data.autor}
+        </p>
       </div>
-      <div className="w-8/12 col-span-8 mx-auto sm:col-span-5">
+      <div className="w-11/12 sm:w-8/12 col-span-8 mx-auto sm:col-span-5">
         {data.conteudo.blocks.map((item, index) => {
           if (item.type === "Header" && item.data.text && item.data.level) {
             return <RenderHeader key={item.data.id} data={item.data} />;
@@ -57,7 +59,7 @@ const Page: React.FC<{
           return <div key={item.data.id} />;
         })}
       </div>
-      <div className="w-7/12 mx-auto">
+      <div className="w-11/12 sm:w-7/12 mx-auto mb-5 ">
         <ArticleCategoryList data={data.categorias} />
       </div>
     </div>

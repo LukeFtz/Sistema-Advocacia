@@ -4,13 +4,8 @@ import Link from "next/link";
 import { mobileNavbar } from "../../../utilities/layoutTypes";
 import { iconItems } from "../../../utilities/types";
 import Image from "next/image";
-import atuacao from "public/svg/atuacao.svg";
-import atuacaomobile from "public/svg/atuacaomobile.svg";
 import Menu from "./Menu";
-// import { API_HOST } from "../../../utilities/constants";
 
-// import { Container } from './styles';
-// const API_HOST = "localhost";
 const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
   const [dropMobileMenu, setDropMobileMenu] = useState<mobileNavbar>({
@@ -54,18 +49,21 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
     <div className="w-full">
       <div className="w-full invisible absolute sm:static sm:visible overflow-x-hidden">
         <div className="w-full h-20 sm:h-14 lg:h-16 xl:h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
-          <div className="mx-8 my-auto text-base sm:text-sm lg:text-base">
+          <Link
+            href="/"
+            className="mx-8 my-auto text-base sm:text-sm lg:text-base"
+          >
             asdsa
-          </div>
+          </Link>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">
             <Link
-              href={"#"}
+              href="/"
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Início
             </Link>
             <Link
-              href={"#"}
+              href={"/atuacoes"}
               id="id_btn_areaatuacao"
               onMouseOver={showAtuacao}
               onMouseLeave={btnOutAtuacao}
@@ -75,7 +73,7 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
             </Link>
 
             <Link
-              href={"#"}
+              href={"/artigos"}
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Artigos
@@ -106,7 +104,7 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
               <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
                 {data.map((item) => (
                   <Link
-                    href={"#"}
+                    href={"/atuacoes/" + item.nome}
                     className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
                     key={item.id}
                   >
@@ -144,7 +142,9 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
       </div>
       <div className="w-full sm:hidden z-10">
         <div className="w-full flex flex-row justify-between items-center h-20 text-white bg-dark-blue">
-          <div className="mx-8">asdsa</div>
+          <Link href={"/"} className="mx-8">
+            asdsa
+          </Link>
           <div className="me-8" onClick={dropMobileNavbar}>
             <Menu {...dropMobileMenu} />
           </div>
@@ -154,7 +154,7 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
             <div className="bg-gradient-to-r from-transparent to-transparent via-white h-line w-full" />
             <div className="text-white flex flex-col h-full  gap-1 font-bai_jamjuree pb-8 will-change-scroll relative">
               <Link
-                href={"#"}
+                href={"/"}
                 className="py-2 ps-5  h-full w-full flex items-center mt-3"
               >
                 Início
@@ -174,8 +174,12 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
                   {data.map((item) => (
                     <div className="flex flex-col" key={item.id}>
                       <Link
-                        href={"#"}
+                        href={"/atuacoes/" + item.nome}
                         className="flex flex-row gap-4 ms-10 me-10"
+                        onClick={() => {
+                          toggleAtuacao();
+                          dropMobileNavbar();
+                        }}
                       >
                         <div className="my-auto p-1">
                           <Image

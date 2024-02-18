@@ -8,15 +8,15 @@ const Button: React.FC<buttonComponentType> = ({ able, text }) => {
     <div
       className={
         able
-          ? "w-full bg-custom-orange-btn hover:bg-custom-orange hover:cursor-pointer transition-colors"
-          : "w-full bg-disable"
+          ? "w-full px-2 bg-custom-orange-btn text-center hover:bg-custom-orange hover:cursor-pointer transition-colors"
+          : "w-full px-2 bg-disable text-center"
       }
     >
       <div
         className={
           able
-            ? "py-3 text-center hover:text-white"
-            : "py-3 text-white text-center"
+            ? "py-3 px-2 text-center hover:text-white"
+            : "py-3 px-2 text-white text-center"
         }
       >
         {text}

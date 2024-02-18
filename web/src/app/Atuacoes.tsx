@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { returnAtuacaoCursor } from "../../utilities/functions/client";
 
-// import { Container } from './styles';
 const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
   const auxData = returnAtuacaoCursor(data.atuacao);
   const [layoutData, setLayoutData] = useState<atuacaoGeralClient[]>(auxData);
@@ -50,7 +49,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
       <div className="w-11/12 sm:w-full mx-auto grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-3 xl:gap-10 mt-20">
         {layoutData.map((item, index) => (
           <Link
-            href={"#"}
+            href={"/atuacoes/" + item.nome}
             key={item.id}
             className="shadow-card text-center rounded-lg p-5 hover:scale-105 transition-all flex flex-col justify-between"
             onMouseEnter={() => addingHover(index)}
@@ -70,7 +69,6 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
                   }}
                 />
               </div>
-              {/* <h2 className="font-raleway text-xl sm:text-sm lg:text-base xl:text-xl font-bold"> */}
               <h2
                 className={
                   item.hover
@@ -93,7 +91,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
           </Link>
         ))}
       </div>
-      <Link href={"#"} className="m-10 mx-auto">
+      <Link href={"/atuacoes"} className="m-10 mx-auto">
         <div
           className="flex flex-row items-center shadow-card_btn 
           w-fit py-2 xl:py-5 px-5 xl:px-10 font-playfair rounded-lg text-xl xl:text-3xl text-custom-orange hover:scale-105 transition-all"

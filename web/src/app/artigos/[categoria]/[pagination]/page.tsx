@@ -2,7 +2,6 @@ import React from "react";
 import { getArtigosCategoryList } from "../../../../../utilities/requests/layoutRequests";
 import Image from "next/image";
 import Pagination from "../../../../components/geral/Pagination";
-import cafe from "public/geral/cafe.png";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 
 const Page: React.FC<{
@@ -35,9 +34,9 @@ const Page: React.FC<{
       <h2 className="w-full font-raleway text-center text-3xl my-5">
         {data.categoria}
       </h2>
-      <div className="w-3/5 mx-auto">
-        <div className="shadow-card-options">
-          <div className="h-128  overflow-y-hidden">
+      <div className="w-11/12 sm:w-3/5 mx-auto">
+        <div className="shadow-card-options hover:scale-102 transition-transform">
+          <div className="h-50h sm:h-128 overflow-y-hidden">
             <Image
               src={process.env.API_HOST + data.artigos[0].imagem}
               alt={"Imagem " + data.artigos[0].titulo}
@@ -55,15 +54,15 @@ const Page: React.FC<{
           </h2>
           <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
         </div>
-        <div className="grid grid-cols-3 my-5 gap-3">
+        <div className="flex flex-col sm:flex-none sm:grid sm:grid-cols-3 my-5 gap-3">
           {data.artigos.map((item, index) => {
             if (index !== 0) {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-center shadow-card-options"
+                  className="flex sm:flex-col justify-center shadow-card-options hover:scale-102 transition-transform"
                 >
-                  <div className="h-56 overflow-y-hidden">
+                  <div className="w-2/5 sm:w-full h-30 sm:h-56 overflow-y-hidden">
                     <Image
                       src={process.env.API_HOST + item.imagem}
                       alt={"Imagem " + item.titulo}
@@ -76,12 +75,14 @@ const Page: React.FC<{
                       }}
                     />
                   </div>
-                  <h2 className="font-playfair text-xl text-center mt-3">
-                    {item.titulo}
-                  </h2>
-                  <p className="font-raleway text-center mt-5 pb-3">
-                    Leia Sobre
-                  </p>
+                  <div className="w-3/5 sm:w-full flex flex-col justify-around">
+                    <h2 className="font-playfair text-xl text-center mt-3">
+                      {item.titulo}
+                    </h2>
+                    <p className="font-raleway text-center mt-5 pb-3">
+                      Leia Sobre
+                    </p>
+                  </div>
                 </div>
               );
             }
@@ -90,10 +91,12 @@ const Page: React.FC<{
         <div className="py-5">
           <Pagination
             paginacao={data.paginacao}
-            path={"/artigos/" + params.categoria[0] + "/"}
+            path={"/artigos/" + params.categoria + "/"}
           />
         </div>
-        <ArticleCategoryList data={data.categoryList} />
+        <div className="mb-5">
+          <ArticleCategoryList data={data.categoryList} />
+        </div>
       </div>
     </div>
   );

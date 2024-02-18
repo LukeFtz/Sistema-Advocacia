@@ -29,7 +29,7 @@ const ArtigosGeneral: React.FC = async () => {
           </div>
         </div>
       </div>
-      <div className="w-11/12 sm:w-3/4">
+      <div className="w-full sm:w-3/4">
         <ArtigosList data={data} />
       </div>
     </div>
