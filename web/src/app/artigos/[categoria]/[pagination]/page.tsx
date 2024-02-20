@@ -36,7 +36,7 @@ const Page: React.FC<{
       </h2>
       <div className="w-11/12 sm:w-3/5 mx-auto">
         <div className="shadow-card-options hover:scale-102 transition-transform">
-          <div className="h-50h sm:h-128 overflow-y-hidden">
+          <div className="h-30h sm:h-128 overflow-y-hidden">
             <Image
               src={process.env.API_HOST + data.artigos[0].imagem}
               alt={"Imagem " + data.artigos[0].titulo}

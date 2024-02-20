@@ -13,7 +13,7 @@ class Categoria(models.Model):
 
 
 class Artigo(models.Model):
-      titulo = models.CharField(max_length=200)
+      titulo = models.CharField(max_length=200,unique=True)
       descricao = models.CharField(max_length=300)
       imagem = models.ImageField(upload_to='artigos/')
       descricao_imagem = models.CharField(max_length=150, verbose_name="Descrição da Imagem")#Remove this atribute

@@ -85,7 +85,10 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                 <div className="text-center text-2xl font-raleway my-10">
                   Atuamos nas segintes diretrizes
                 </div>
-                <ListDiretrizes data={data.diretrizes} />
+                <ListDiretrizes
+                  data={data.diretrizes}
+                  atuacao={params.atuacao}
+                />
               </div>
             </div>
           </div>

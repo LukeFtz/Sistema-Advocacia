@@ -16,11 +16,12 @@ const ListAtuacoes: React.FC<{ data: iconItems[] }> = ({ data }) => {
         {data.map((item, index) => {
           if (index <= 8) {
             return (
-              <div
+              <Link
+                href={"/atuacoes/" + item.nome}
                 key={item.id}
                 className="flex justify-start flex-col 
                  sm:hover:bg-custom-orange py-3 px-2  sm:hover:text-white transition-colors
-                 sm:hover:cursor-pointer"
+                 "
               >
                 <div className="flex justify-center">
                   {process.env.API_HOST_CLIENT && (
@@ -38,12 +39,12 @@ const ListAtuacoes: React.FC<{ data: iconItems[] }> = ({ data }) => {
                   )}
                 </div>
                 <p className="text-center">{item.nome}</p>
-              </div>
+              </Link>
             );
           }
         })}
       </div>
-      <Link href={"#"} className="m-5 mx-auto">
+      <Link href={"/atuacoes"} className="m-5 mx-auto">
         <div
           className="flex flex-row items-center shadow-card_btn w-fit py-2 px-5 font-playfair 
         rounded-lg text-xl text-custom-orange hover:scale-105 transition-all"

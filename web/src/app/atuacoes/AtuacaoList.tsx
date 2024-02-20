@@ -5,8 +5,7 @@ import Image from "next/image";
 import atuacao from "public/svg/atuacao.svg";
 import horizontalline from "public/svg/horizontalline.svg";
 import { returnAtuacaoCursor } from "../../../utilities/functions/client";
-
-// import { Container } from './styles';
+import Link from "next/link";
 
 const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
   atuacaoList,
@@ -55,9 +54,10 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
       </div>
       <div className="grid grid-cols-2 gap-2 sm:gap-5">
         {layoutData.map((item, index) => (
-          <div
+          <Link
+            href={"/atuacoes/" + item.nome}
             key={item.id}
-            className="shadow-card-options flex flex-col items-center sm:hover:scale-105 transition hover:cursor-pointer"
+            className="shadow-card-options flex flex-col items-center sm:hover:scale-105 transition"
             onMouseEnter={() => addingHover(index)}
             onMouseLeave={() => removingHover(index)}
           >
@@ -86,7 +86,7 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
             >
               Veja mais
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="mx-auto w-10/12 my-5 sm:my-16">

@@ -9,6 +9,8 @@ import RenderImage from "@/components/text/RenderImage";
 import RenderLink from "@/components/text/RenderLink";
 import RenderCheackList from "@/components/text/RenderCheackList";
 import Contact from "@/components/geral/Contact";
+import Atuacao from "../page";
+import Link from "next/link";
 
 const Diretriz: React.FC<{
   params: { atuacao: string; diretriz: string };
@@ -77,12 +79,13 @@ const Diretriz: React.FC<{
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 my-5">
               {data.diretrizesList.map((item) => (
-                <div
+                <Link
+                  href={"/atuacoes/" + params.atuacao + "/" + item.nome}
                   key={item.id}
                   className="font-raleway font-bold text-center my-2 hover:text-custom-orange hover:cursor-pointer transition-colors"
                 >
                   {item.nome}
-                </div>
+                </Link>
               ))}
             </div>
           </div>

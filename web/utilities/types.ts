@@ -97,6 +97,11 @@ export interface diretrizAtuacaoPage {
   descricao: string;
 }
 
+export interface diretrizAtuacaoListComponent {
+  atuacao: string;
+  data: diretrizAtuacaoPage[];
+}
+
 export interface diretrizAtuacaoPageClient {
   id: number;
   nome: string;
@@ -180,6 +185,11 @@ export interface artigoGeneral {
     titulo: string;
     imagem: string;
   }[];
+}
+
+export interface artigoGeneralComponent {
+  data: artigoGeneral[];
+  artigos: string;
 }
 
 export interface artigosCategoryPage extends pagination {
