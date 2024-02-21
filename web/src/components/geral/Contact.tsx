@@ -1,10 +1,75 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import mailIcon from "public/svg/mail.svg";
 import Image from "next/image";
-
-// import { Container } from './styles';
+import { redirect } from "next/navigation";
+import { RedirectType } from "next/dist/client/components/redirect";
 
 const Contact: React.FC<{ background: boolean }> = ({ background }) => {
+  const [name, setName] = useState<string>("");
+  const [number, setNumber] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [msg, setMsg] = useState<string>("");
+
+  const updateName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const nameStr = e.currentTarget.value;
+    setName(nameStr);
+  };
+
+  const updateNumber = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.currentTarget.value;
+    // @ts-expect-error
+    if (!isNaN(value.replace(" ", "").replace("-", ""))) {
+      if (value.replace(" ", "").length === 3 && !value.includes(" ")) {
+        const startValue = value.slice(0, 2);
+        const endValue = value.slice(2);
+        value = startValue + " " + endValue;
+      }
+      if (
+        value.replace(" ", "").replace("-", "").length === 9 &&
+        value.charAt(8) !== "-"
+      ) {
+        const startValue = value.slice(0, 8);
+        const endValue = value.slice(8);
+        value = startValue + "-" + endValue;
+      }
+      setNumber(value);
+    }
+  };
+
+  const updateEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const emailStr = e.currentTarget.value;
+    setEmail(emailStr);
+  };
+
+  const updateMsg = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const msgStr = e.currentTarget.value;
+    setMsg(msgStr);
+  };
+
+  const sendWhatsappMsg = () => {
+    // console.log("*");
+    if (
+      name.length > 0 &&
+      number.length === 13 &&
+      email.length > 0 &&
+      email.includes("@") &&
+      email.includes(".") &&
+      msg.length > 10
+    ) {
+      const text =
+        "Me chamo " +
+        name +
+        ", numero: " +
+        number +
+        ", email: " +
+        email +
+        ". " +
+        msg;
+      window.open("https://wa.me/5561999562266?text=" + text, "_blank");
+    }
+  };
+
   if (background) {
     return (
       <div className="w-full p-2 xl:p-5">
@@ -22,28 +87,45 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
           <input
             className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
             placeholder="Nome Completo"
+            value={name}
+            onChange={(e) => updateName(e)}
+            required
           />
         </div>
         <div className="m-2">
           <input
             className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
             placeholder="Numero: (xx) xxxxxx-xxxx"
+            type="tel"
+            value={number}
+            pattern="[0-9]{2}-[0-9]{5}-[0-9]{4}"
+            maxLength={13}
+            onChange={(e) => updateNumber(e)}
+            required
           />
         </div>
         <div className="m-2  ">
           <input
             className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
             placeholder="Email: exemplo@exemplo.com"
+            type="email"
+            value={email}
+            onChange={(e) => updateEmail(e)}
+            required
           />
         </div>
         <div className="m-2 ">
           <textarea
             className="w-full  py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base h-32 sm:h-24 lg:h-32 xl:h-40"
             placeholder="menssagem"
+            value={msg}
+            onChange={(e) => updateMsg(e)}
+            required
           />
         </div>
         <div className="m-2 flex justify-center">
           <button
+            onClick={sendWhatsappMsg}
             className="sm:w-9/12 lg:w-1/2 xl:w-4/5 text-center p-3 bg-green-600/80 hover:bg-green-600 rounded-xl
                       font-cinzel text-xl sm:text-base xl:text-xl text-white transition-colors hover:cursor-pointer"
           >
@@ -71,24 +153,40 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
         <input
           className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
           placeholder="Nome Completo"
+          value={name}
+          onChange={(e) => updateName(e)}
+          required
         />
       </div>
       <div className="m-2">
         <input
           className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
           placeholder="Numero: (xx) xxxxxx-xxxx"
+          type="tel"
+          value={number}
+          pattern="[0-9]{2}-[0-9]{5}-[0-9]{4}"
+          maxLength={13}
+          onChange={(e) => updateNumber(e)}
+          required
         />
       </div>
       <div className="m-2  ">
         <input
           className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base"
           placeholder="Email: exemplo@exemplo.com"
+          type="email"
+          value={email}
+          onChange={(e) => updateEmail(e)}
+          required
         />
       </div>
       <div className="m-2 ">
         <textarea
           className="w-full  py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base h-32 sm:h-24 lg:h-32 xl:h-40"
           placeholder="menssagem"
+          value={msg}
+          onChange={(e) => updateMsg(e)}
+          required
         />
       </div>
       <div className="m-2 flex justify-center">
@@ -99,7 +197,6 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
           Entar Em Contato
         </button>
       </div>
-      {/* </div> */}
     </div>
   );
 };
