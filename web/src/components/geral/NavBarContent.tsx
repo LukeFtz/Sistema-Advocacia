@@ -3,18 +3,24 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { mobileNavbar } from "../../../utilities/layoutTypes";
 import { iconItems } from "../../../utilities/types";
+import logo from "public/svg/logo.svg";
 import Image from "next/image";
 import Menu from "./Menu";
 
 const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
+  const [dropArtigos, setDropArtigos] = useState<boolean>(false);
   const [dropMobileMenu, setDropMobileMenu] = useState<mobileNavbar>({
     open: false,
   });
   const [dropAtuacaoMobile, setDropAtuacaoMobile] = useState<boolean>(false);
-
   const [inBtnAtuacao, setInBtnAtucao] = useState<boolean>(false);
   const [inContentAtuacao, setInContentAtucao] = useState<boolean>(false);
+
+  const [inContentArtigos, setInContentArtigos] = useState<boolean>(false);
+
+  const [dropArtigosMobile, setDropArtigosMobile] = useState<boolean>(false);
+  const [inBtnArtigos, setInBtnArtigos] = useState<boolean>(false);
 
   const showAtuacao = () => {
     setInBtnAtucao(true);
@@ -30,13 +36,29 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
   const mouseInAtuacaoContent = () => {
     setInContentAtucao(true);
   };
-
   const btnOutAtuacao = () => {
     setInBtnAtucao(false);
   };
-
   const mouseOutAtuacaoContent = () => {
     setInContentAtucao(false);
+  };
+
+  const showArtigos = () => {
+    setInBtnArtigos(true);
+    setDropArtigos(true);
+  };
+
+  const toggleArtigos = () => {
+    setDropAtuacaoMobile((prev) => !prev);
+  };
+  const mouseInArtigosContent = () => {
+    setInContentArtigos(true);
+  };
+  const btnOutArtigos = () => {
+    setInBtnArtigos(false);
+  };
+  const mouseOutArtigosContent = () => {
+    setInContentArtigos(false);
   };
 
   useEffect(() => {
@@ -45,15 +67,18 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
     }
   }, [inBtnAtuacao, inContentAtuacao]);
 
+  useEffect(() => {
+    if (!inBtnArtigos && !inContentArtigos) {
+      setDropArtigos(false);
+    }
+  }, [inBtnArtigos, inContentArtigos]);
+
   return (
     <div className="w-full">
       <div className="w-full invisible absolute sm:static sm:visible overflow-x-hidden">
         <div className="w-full h-20 sm:h-14 lg:h-16 xl:h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
-          <Link
-            href="/"
-            className="mx-8 my-auto text-base sm:text-sm lg:text-base"
-          >
-            asdsa
+          <Link href="/" className="mx-8 my-auto w-24">
+            <Image src={logo} alt="Logo" />
           </Link>
           <div className="text-white flex flex-row h-full col-span-4 mx-auto gap-1 my-auto font-bai_jamjuree">
             <Link
@@ -71,9 +96,10 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
             >
               Área de Atuação
             </Link>
-
             <Link
               href={"/artigos"}
+              onMouseOver={showArtigos}
+              onMouseLeave={btnOutArtigos}
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Artigos
@@ -93,6 +119,7 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
           </div>
           <div className=""></div>
         </div>
+        {/* **************************** Atuacao ******************************** */}
         {dropAtuacao && (
           <div
             id="id_areaatuacao_dropdown"
@@ -139,11 +166,61 @@ const NavBarContent: React.FC<{ data: iconItems[] }> = ({ data }) => {
             </div>
           </div>
         )}
+        {/* **************************** Artigos ******************************** */}
+        {dropArtigos && (
+          <div
+            id="id_areaatuacao_dropdown"
+            // className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-50"
+            className="w-full bg-black py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-50"
+            onMouseOver={mouseInArtigosContent}
+            onMouseLeave={mouseOutArtigosContent}
+          >
+            <div className="w-9/12 sm:w-9/12 lg:w-8/12 xl:lg:w-7/12 h-full mx-auto grid grid-flow-row grid-cols-4">
+              <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
+                {data.map((item) => (
+                  <Link
+                    href={"/atuacoes/" + item.nome}
+                    className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
+                    key={item.id}
+                  >
+                    <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
+                      <Image
+                        src={item.icone.replace(
+                          "http://api:8000",
+                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + ""
+                        )}
+                        width={30}
+                        height={30}
+                        alt={item.nome}
+                      />
+                    </div>
+                    <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
+                      <Image
+                        src={item.icone.replace(
+                          "http://api:8000",
+                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + ""
+                        )}
+                        width={40}
+                        height={40}
+                        alt={item.nome}
+                      />
+                    </div>
+                    <div className="my-auto text-base sm:text-sm lg:text-base">
+                      {item.nome}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* ################################# Mobile ######################################## */}
       <div className="w-full sm:hidden z-10">
         <div className="w-full flex flex-row justify-between items-center h-20 text-white bg-dark-blue">
-          <Link href={"/"} className="mx-8">
-            asdsa
+          <Link href="/" className="mx-5 my-auto w-20">
+            <Image src={logo} alt="Logo" />
           </Link>
           <div className="me-8" onClick={dropMobileNavbar}>
             <Menu {...dropMobileMenu} />

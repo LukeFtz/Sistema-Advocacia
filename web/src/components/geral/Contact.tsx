@@ -1,15 +1,18 @@
 "use client";
-import React, { useState } from "react";
-import mailIcon from "public/svg/mail.svg";
+import React, { useEffect, useState } from "react";
+import whatsapp from "public/svg/whatsapp.svg";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { RedirectType } from "next/dist/client/components/redirect";
+import { CONTACT } from "@/utilities/constants";
 
 const Contact: React.FC<{ background: boolean }> = ({ background }) => {
   const [name, setName] = useState<string>("");
   const [number, setNumber] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [msg, setMsg] = useState<string>("");
+  const [whatsappMsg, setWhatsappMsg] = useState<string>("");
+  const [allowMsg, setAllowMsg] = useState<boolean>(false);
 
   const updateName = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nameStr = e.currentTarget.value;
@@ -55,27 +58,36 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
       email.length > 0 &&
       email.includes("@") &&
       email.includes(".") &&
-      msg.length > 10
+      msg.length > 0
     ) {
       const text =
         "Me chamo " +
         name +
-        ", numero: " +
+        ", número: " +
         number +
-        ", email: " +
+        ", e-mail: " +
         email +
         ". " +
         msg;
-      window.open("https://wa.me/5561999562266?text=" + text, "_blank");
+      setWhatsappMsg(text);
+      setAllowMsg(true);
+      // window.open("https://wa.me/5561999562266?text=" + text, "_blank");
+    } else {
+      setAllowMsg(false);
+      setWhatsappMsg("");
     }
   };
+
+  useEffect(() => {
+    sendWhatsappMsg();
+  }, [name, number, email, msg]);
 
   if (background) {
     return (
       <div className="w-full p-2 xl:p-5">
         <div className="flex flex-row justify-center mt-5 sm:mt-2 lg:mt-5">
           <div className="basis-12 lg:basis-1/5 my-auto flex justify-center">
-            <Image src={mailIcon} alt="e-mail icone" />
+            <Image src={whatsapp} alt="whatsapp icone" />
           </div>
           <div className="basis-9/12">
             <p className="font-playfair text-white text-xl lg:text-2xl 2xl:text-3xl text-center">
@@ -123,14 +135,26 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
             required
           />
         </div>
-        <div className="m-2 flex justify-center">
-          <button
+        <div className="m-2 flex justify-center bg-transparent">
+          <a
+            href={`https://wa.me/${CONTACT}?text=` + whatsappMsg}
+            target="_blank"
+            onClick={sendWhatsappMsg}
+            className={
+              allowMsg
+                ? "sm:w-9/12 lg:w-1/2 xl:w-4/5 text-center p-3 px-5 bg-green-600/80 hover:bg-green-600 rounded-xl font-cinzel  xl:text-xl text-white transition-colors hover:cursor-pointer"
+                : "pointer-events-none sm:w-9/12 lg:w-1/2 xl:w-4/5 text-center p-3 px-5 bg-black/70 rounded-xl font-cinzel sm:text-base xl:text-xl text-white transition-colors hover:cursor-pointer"
+            }
+          >
+            Entar Em Contato
+          </a>
+          {/* <button
             onClick={sendWhatsappMsg}
             className="sm:w-9/12 lg:w-1/2 xl:w-4/5 text-center p-3 bg-green-600/80 hover:bg-green-600 rounded-xl
                       font-cinzel text-xl sm:text-base xl:text-xl text-white transition-colors hover:cursor-pointer"
           >
             Entar Em Contato
-          </button>
+          </button> */}
         </div>
         {/* </div> */}
       </div>
@@ -141,7 +165,7 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
     <div className="w-full p-2 xl:p-5 bg-gray-700 rounded-2xl">
       <div className="flex flex-row justify-center mt-5 sm:mt-2 lg:mt-5">
         <div className="basis-12 lg:basis-1/5 my-auto flex justify-center">
-          <Image src={mailIcon} alt="e-mail icone" />
+          <Image src={whatsapp} alt="whatsapp icone" />
         </div>
         <div className="basis-9/12">
           <p className="font-playfair text-white text-xl lg:text-2xl 2xl:text-3xl text-center">
