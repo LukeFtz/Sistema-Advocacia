@@ -25,6 +25,7 @@ class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     serializer_class = AreaAtuacaoGeralSerializer
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
+
 class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaonNavbarSerializer

@@ -31,6 +31,7 @@ class DiretrizSerializer(serializers.ModelSerializer):
     conteudo = serializers.SerializerMethodField()
     def get_conteudo(self,obj):
         return json.loads(obj.conteudo)
+
     class Meta:
         model = Diretrizes
         fields = ['id', 'nome', 'atuacao', 'descricao', 'imagem', 'conteudo']

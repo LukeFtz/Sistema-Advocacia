@@ -1,10 +1,10 @@
 "use client";
 import React, { useState } from "react";
-import { atuacaoGeral, atuacaoGeralClient } from "../../../utilities/types";
+import { atuacaoGeral, atuacaoGeralClient } from "@/utilities/types";
 import Image from "next/image";
 import atuacao from "public/svg/atuacao.svg";
 import horizontalline from "public/svg/horizontalline.svg";
-import { returnAtuacaoCursor } from "../../../utilities/functions/client";
+import { returnAtuacaoCursor } from "@/utilities/functions/client";
 import Link from "next/link";
 
 const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({

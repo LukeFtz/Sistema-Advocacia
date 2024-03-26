@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
+
+from geral.views import NavbarViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet
@@ -31,6 +33,7 @@ from django.conf import settings
 router = routers.DefaultRouter()
 artigos_router = routers.DefaultRouter()
 atuacao_router = routers.DefaultRouter()
+geral_router = routers.DefaultRouter()
 
 router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
@@ -39,9 +42,9 @@ artigos_router.register(r'categorias', CategoriaViewSet)
 artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 # artigos_router.register(r'frontpage', ArtigoFrontViewSet.as_view(), basename='artigo')
 # artigos_router.register(r'artigo/<int:category>/', ArtigoByCategoryViewSet.as_view(), basename='artigo')
+# geral_router.register(r'navbar', NavbarViewSet.as_view())
 
 atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
-atuacao_router.register(r'navbar', AreaAtuacaoNavbarViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 
@@ -53,6 +56,8 @@ urlpatterns = [
     path('artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
     path('artigos/<str:artigo>', ArtigoContentViewSet.as_view()),
     path('artigos/frontpage/', ArtigoFrontViewSet.as_view()),
+
+    path('geral/navbar/', NavbarViewSet.as_view()),
 
     path('areaatuacao/', include(atuacao_router.urls)),
     path('areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),

@@ -1,12 +1,12 @@
 import {
   AtuacaoMainPage,
   atuacaoGeral,
-  iconItems,
   frontpage,
   DiretrizMainPage,
   artigoGeneral,
   artigosCategoryPage,
   articlePage,
+  navbarType,
 } from "../types";
 
 export const getAtuacoesNavbar = async () => {
@@ -15,7 +15,7 @@ export const getAtuacoesNavbar = async () => {
       const response = await fetch(
         process.env.API_HOST + process.env.ATUACAO_NAVBAR_END_POINT
       );
-      const json: iconItems[] = await response.json();
+      const json: navbarType = await response.json();
       return json;
     } else {
       console.log("No Server Defined");

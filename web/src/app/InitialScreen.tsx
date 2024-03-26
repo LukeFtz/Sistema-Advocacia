@@ -1,11 +1,10 @@
 import React from "react";
 // import InitialScreenLabel from "./InitialScreenLabel";
 import dynamic from "next/dynamic";
-import Contact from "../components/geral/Contact";
+import Contact from "@/components/geral/Contact";
 import National from "./National";
 import Atuacoes from "./Atuacoes";
-import { getFrontPage } from "../../utilities/requests/layoutRequests";
-import { data } from "autoprefixer";
+import { getFrontPage } from "@/utilities/requests/layoutRequests";
 import { frontpage } from "../../utilities/types";
 import Valores from "./Valores";
 import ConteConosco from "./ConteConosco";

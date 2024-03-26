@@ -1,7 +1,7 @@
-version: '3.8'
+version: "3.8"
 services:
   web:
-    build: 
+    build:
       context: ./web
       dockerfile: Dockerfile
     image: next-app
@@ -30,8 +30,8 @@ services:
     build: ./api
     image: django-app
     container_name: django
-    entrypoint: ['/bin/sh', '-c']
-    command: 
+    entrypoint: ["/bin/sh", "-c"]
+    command:
       - |
         python3 manage.py makemigrations
         python3 manage.py migrate
@@ -51,7 +51,7 @@ services:
       - django-postgres
       - next-django
       - nginx
-    depends_on: 
+    depends_on:
       db-postgress:
         condition: service_healthy
         restart: true
@@ -87,22 +87,22 @@ services:
       retries: 5
     networks:
       - django-postgres
-  #     - postgres-pgadmin
-  # pgadmin:
-  #   image: dpage/pgadmin4:latest
-  #   container_name: pgadmin
-  #   environment:
-  #     - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
-  #     - PGADMIN_DEFAULT_PASSWORD=admin123
-  #   ports:
-  #     - "5000:80"
-  #   depends_on:
-  #     - db-postgress
-  #   networks:
-  #     - postgres-pgadmin
+      - postgres-pgadmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=admin123
+    ports:
+      - "5000:80"
+    depends_on:
+      - db-postgress
+    networks:
+      - postgres-pgadmin
 networks:
-  # postgres-pgadmin:
-  #   driver: bridge
+  postgres-pgadmin:
+    driver: bridge
   next-django:
     driver: bridge
   django-postgres:
@@ -114,4 +114,3 @@ volumes:
     external: true
   media:
     external: true
-      

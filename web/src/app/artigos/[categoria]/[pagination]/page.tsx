@@ -3,6 +3,7 @@ import { getArtigosCategoryList } from "../../../../../utilities/requests/layout
 import Image from "next/image";
 import Pagination from "../../../../components/geral/Pagination";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
+import Link from "next/link";
 
 const Page: React.FC<{
   params: { categoria: string; pagination: string };
@@ -58,7 +59,8 @@ const Page: React.FC<{
           {data.artigos.map((item, index) => {
             if (index !== 0) {
               return (
-                <div
+                <Link
+                  href={`/artigos/${params.categoria}/artigo/${item.titulo}`}
                   key={item.id}
                   className="flex sm:flex-col justify-center shadow-card-options hover:scale-102 transition-transform"
                 >
@@ -76,14 +78,14 @@ const Page: React.FC<{
                     />
                   </div>
                   <div className="w-3/5 sm:w-full flex flex-col justify-around">
-                    <h2 className="font-playfair text-xl text-center mt-3">
+                    <h2 className="font-playfair text-center mt-3">
                       {item.titulo}
                     </h2>
                     <p className="font-raleway text-center mt-5 pb-3">
                       Leia Sobre
                     </p>
                   </div>
-                </div>
+                </Link>
               );
             }
           })}

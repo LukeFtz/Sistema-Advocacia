@@ -6,6 +6,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 
 from api.pagination import PaginationClass
+from geral.constants import PAGE_PAGINATION_SIZE
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage
 from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
@@ -35,7 +36,7 @@ class ArtigoByCategoryViewSet(APIView):
             requested_page=request.query_params['page']
             for item in model_category_list:
                 item['icone']='/media/'+item['icone']
-            PAGE_SIZE = 4
+            PAGE_SIZE = PAGE_PAGINATION_SIZE
             if (model_category):
                 list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
                 aux_data=[]
@@ -59,7 +60,7 @@ class ArtigoByCategoryViewSet(APIView):
                 else:
                     aux_pagination['next'] = None
                 aux_pagination['current']=requested_page
-                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=2)
+                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
                 _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
                                              ,aux_pagination['range']).getDict)
                 articles_dict=[]

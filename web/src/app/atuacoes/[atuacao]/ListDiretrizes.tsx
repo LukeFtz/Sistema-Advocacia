@@ -1,11 +1,10 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   diretrizAtuacaoListComponent,
-  diretrizAtuacaoPage,
   diretrizAtuacaoPageClient,
-} from "../../../../utilities/types";
-import { returnDiretrizCursor } from "../../../../utilities/functions/client";
+} from "@/utilities/types";
+import { returnDiretrizCursor } from "@/utilities/functions/client";
 import Link from "next/link";
 
 // import { Container } from './styles';

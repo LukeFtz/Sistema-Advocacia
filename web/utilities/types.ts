@@ -62,6 +62,11 @@ export interface iconItems {
   icone: string;
 }
 
+export interface navbarType {
+  atuacao: iconItems[];
+  artigo: iconItems[];
+}
+
 export interface atuacaoFrontPage {
   count: number;
   atuacao: atuacaoGeral[];

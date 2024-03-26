@@ -1,0 +1,6 @@
+{
+  "/artigos/:categoria": {
+    "destination": "/artigos/:categoria/1",
+    "permanent": true
+  }
+}
