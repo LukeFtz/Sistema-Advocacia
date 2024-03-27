@@ -11,15 +11,6 @@ services:
       API_HOST: ${API_HOST}
     env_file:
       - .env
-    x-develop:
-      watch:
-        - action: sync
-          path: ./web
-          target: /app
-          ignore:
-            - node_modules/
-        - action: rebuild
-          path: package.json
     restart: on-failure
     ports:
       - 3000:3000
@@ -27,18 +18,17 @@ services:
       - next-django
       - nginx
   api:
-    build: ./api
+    build:
+      context: ./api
+      dockerfile: prod.Dockerfile
     image: django-app
     container_name: django
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        python3 manage.py makemigrations
-        python3 manage.py migrate
-        python manage.py runserver 0.0.0.0:8000
+    entrypoint:
+      - /code/docker-entrypoint.sh
+    # command: python3 manage.py runserver 0.0.0.0:8000
+    # command: ./code/bin/activate && uwsgi --ini np_api.ini
     volumes:
-      - media:/media
-      - ./api:/code
+      - np-media:/media
     ports:
       - 8000:8000
     restart: on-failure
@@ -73,7 +63,7 @@ services:
     container_name: postgres
     restart: always
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - np-data:/var/lib/postgresql/data
     ports:
       - 5432:5432
     environment:
@@ -110,7 +100,7 @@ networks:
   nginx:
     driver: bridge
 volumes:
-  db-data:
+  np-data:
     external: true
-  media:
+  np-media:
     external: true

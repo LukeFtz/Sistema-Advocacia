@@ -23,6 +23,7 @@ RUN \
 # COPY public ./public
 # COPY next.config.js .
 # COPY tsconfig.json .
+# COPY utilities ./utilities
 
 COPY . .
 

@@ -1,2 +1,7 @@
 **/Dockerfile
 api/**/migrations
+.next/
+.vscode/
+.gitignore
+README.md
+node_modules/
