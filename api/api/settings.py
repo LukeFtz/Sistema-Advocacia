@@ -26,9 +26,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-2$0c%@o+7wtlu4-rv*(3ul&%zyl=8p3lh1v$rxss1zb$j2g!it'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api", "apiserver", "admin.localhost"]
 
 
 # Application definition
@@ -89,8 +89,8 @@ DATABASES = {
         'NAME': os.environ.get('DATABASE_NAME'),
         'USER': os.environ.get('POSTGRES_USER'),
         'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
-        'HOST': 'db-postgress',
-        'PORT': 5432,
+        'HOST': os.environ.get('DATABASE_HOST'),
+        'PORT': os.environ.get('DATABASE_PORT'),
     }
 }
 
@@ -129,8 +129,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATIC_URL = 'static/'
-STATIC_ROOT = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = '/static/'
 
 MEDIA_ROOT = '/media/'
 MEDIA_URL = '/media/'
@@ -147,6 +147,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://web:3000",
+    "http://apiserver",
     "http://localhost:3000",
     "http://localhost:8000",
     "http://127.0.0.1:8000",

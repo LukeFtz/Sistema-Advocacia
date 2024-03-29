@@ -3,12 +3,9 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 WORKDIR /code
 COPY  requirements.txt /code/
-RUN pip install -r requirements.txt
+RUN pip install --root-user-action=ignore -r requirements.txt
 COPY . .
-# RUN useradd docker
-# RUN usermod -aG docker docker
-# RUN newgrp - docker
-
+RUN python manage.py collectstatic --noinput
 # COPY api /code/api
 # COPY artigos /code/artigos
 # COPY atuacao /code/atuacao
