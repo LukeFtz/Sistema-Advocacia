@@ -6,7 +6,6 @@ services:
       dockerfile: prod.Dockerfile
     image: next-app
     container_name: next
-    command: yarn start
     environment:
       NODE_ENV: production
       API_HOST: ${API_HOST}
@@ -29,6 +28,7 @@ services:
     # command: python3 manage.py runserver 0.0.0.0:8000
     # command: ./code/bin/activate && uwsgi --ini np_api.ini
     volumes:
+      - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
     ports:
@@ -55,7 +55,10 @@ services:
     image: nginx-app
     container_name: nginx
     volumes:
+      - uwsgi-data:/tmp/uwsgi
       - np-media:/media
+      - np-static:/static
+    restart: on-failure
     ports:
       - 80:80
     networks:
@@ -111,10 +114,5 @@ volumes:
     external: true
   np-static:
     external: true
-secrets:
-  db-name:
-    file: db/user.txt
-  db-user:
-    file: db/user.txt
-  db-password:
-    file: db/password.txt
+  uwsgi-data:
+    external: true

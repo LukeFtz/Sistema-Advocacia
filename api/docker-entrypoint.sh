@@ -1,4 +1,8 @@
 #!/bin/sh
 python3 manage.py makemigrations
 python3 manage.py migrate
-uwsgi --ini np_api.ini
+python3 manage.py makemigrations atuacao
+python3 manage.py migrate atuacao
+python3 manage.py makemigrations artigos
+python3 manage.py migrate artigos
+uwsgi --ini np_api.ini --uid root --thunder-lock -s /tmp/uwsgi/api.sock
