@@ -7,4 +7,3 @@ RUN pip install wheel
 RUN pip install uwsgi
 RUN pip install --root-user-action=ignore -r requirements.txt
 COPY . .
-RUN python manage.py collectstatic --noinput
