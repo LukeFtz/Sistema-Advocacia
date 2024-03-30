@@ -6,9 +6,6 @@ services:
       dockerfile: prod.Dockerfile
     image: next-app
     container_name: next
-    environment:
-      NODE_ENV: production
-      API_HOST: ${API_HOST}
     env_file:
       - .env
     restart: on-failure
@@ -36,7 +33,7 @@ services:
     restart: on-failure
     environment:
       - DATABASE_HOST=${DB_HOST}
-      - DATABASE_PORT=${PORT}
+      - DATABASE_PORT=${DB_PORT}
       - DATABASE_NAME=${DB_NAME}
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
