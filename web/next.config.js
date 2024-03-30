@@ -4,7 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "http",
-        hostname: "admin.localhost",
+        hostname: process.env.API_HOST,
         port: "80",
         pathname: "/media/**",
       },

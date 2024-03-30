@@ -22,8 +22,6 @@ services:
     container_name: django
     entrypoint:
       - /code/docker-entrypoint.sh
-    # command: python3 manage.py runserver 0.0.0.0:8000
-    # command: ./code/bin/activate && uwsgi --ini np_api.ini
     volumes:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
