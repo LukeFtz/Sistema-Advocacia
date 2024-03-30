@@ -53,6 +53,8 @@ services:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
+      - certbot:/var/www/certbot/:ro
+      - certbot-conf:/etc/letsencrypt/:ro
     restart: on-failure
     ports:
       - 80:80
@@ -61,6 +63,12 @@ services:
     depends_on:
       - web
       - api
+      - certbot
+  certbot:
+    image: certbot/certbot:latest
+    volumes:
+      - certbot:/var/www/certbot/:rw
+      - certbot-conf:/etc/letsencrypt/:rw
   db-postgress:
     image: postgres:15
     container_name: postgres
@@ -110,4 +118,8 @@ volumes:
   np-static:
     external: true
   uwsgi-data:
+    external: true
+  certbot:
+    external: true
+  certbot-conf:
     external: true
