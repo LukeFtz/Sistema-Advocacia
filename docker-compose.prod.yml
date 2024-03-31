@@ -69,8 +69,6 @@ services:
       dockerfile: Dockerfile
     image: certbot-img
     container_name: certbot
-    entrypoint:
-      - /config/docker-entrypoint.sh
     volumes:
       - ./certbot/conf:/etc/letsencrypt
       - ./certbot/www:/var/www/certbot
