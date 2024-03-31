@@ -53,8 +53,8 @@ services:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
     restart: on-failure
     ports:
       - 80:80
@@ -69,8 +69,8 @@ services:
     container_name: certbot
     command: certonly --webroot -w /var/www/certbot --force-renewal --email nascimentopeixotoadvogados@gmail.com -d nascimentopeixotoadv.com.br,admin.nascimentopeixotoadv.com.br --agree-tos
     volumes:
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
     depends_on:
       - proxy
   db-postgress:
@@ -123,7 +123,7 @@ volumes:
     external: true
   uwsgi-data:
     external: true
-  # certbot:
-  #   external: true
-  # certbot-conf:
-  #   external: true
+  certbot:
+    external: true
+  certbot-conf:
+    external: true

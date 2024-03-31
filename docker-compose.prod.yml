@@ -52,8 +52,8 @@ services:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
     restart: on-failure
     ports:
       - 80:80
