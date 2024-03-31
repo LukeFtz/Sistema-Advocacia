@@ -139,3 +139,7 @@ volumes:
     external: true
   certbot-conf:
     external: true
+  certbot-conf-admin:
+    external: true
+  certbot-admin:
+    external: true
