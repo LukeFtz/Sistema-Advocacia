@@ -52,8 +52,8 @@ services:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
-      - certbot-conf:/etc/letsencrypt
-      - certbot:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
     restart: on-failure
     ports:
       - 80:80
@@ -72,8 +72,8 @@ services:
     entrypoint:
       - /config/docker-entrypoint.sh
     volumes:
-      - certbot-conf:/etc/letsencrypt
-      - certbot:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
   db-postgress:
     image: postgres:15
     container_name: postgres
@@ -124,7 +124,7 @@ volumes:
     external: true
   uwsgi-data:
     external: true
-  certbot:
-    external: true
-  certbot-conf:
-    external: true
+  # certbot:
+  #   external: true
+  # certbot-conf:
+  #   external: true
