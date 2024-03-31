@@ -64,10 +64,13 @@ services:
       - web
       - api
   certbot:
-    image: certbot/certbot:latest
+    build:
+      context: ./certs
+      dockerfile: Dockerfile
+    image: certbot-img
     container_name: certbot
-    entrypoint: ["/bin/sh", "-c"]
-    command: SLEEPTIME=$(awk 'BEGIN{srand(); print int(rand()*(3600+1))}'); echo "0 0,12 * * * root sleep $SLEEPTIME && certbot renew -q" | sudo tee -a /etc/crontab > /dev/null
+    entrypoint:
+      - /config/docker-entrypoint.sh
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
