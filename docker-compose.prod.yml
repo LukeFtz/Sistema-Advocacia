@@ -122,7 +122,7 @@ volumes:
     external: true
   uwsgi-data:
     external: true
-  # certbot:
-  #   external: true
-  # certbot-conf:
-  #   external: true
+  certbot:
+    external: true
+  certbot-conf:
+    external: true
