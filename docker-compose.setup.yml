@@ -20,8 +20,9 @@ services:
       dockerfile: prod.Dockerfile
     image: django-app
     container_name: django-app
-    entrypoint:
-      - /code/docker-entrypoint.sh
+    # entrypoint:
+    #   - /code/docker-entrypoint.sh
+    command: uwsgi --ini np_api.ini --uid root --thunder-lock -s /tmp/uwsgi/api.sock
     volumes:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
