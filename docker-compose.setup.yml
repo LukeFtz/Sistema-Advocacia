@@ -78,10 +78,10 @@ services:
   certbot-admin:
     image: certbot/certbot:latest
     container_name: certbot-admin
-    command: certonly --webroot -w /var/www/test/certbot/ --force-renewal --email nascimentopeixotoadvogados@gmail.com -d test.nascimentopeixotoadv.com.br --agree-tos
+    command: certonly --webroot -w /var/www/admin/certbot/ --force-renewal --email nascimentopeixotoadvogados@gmail.com -d admin.nascimentopeixotoadv.com.br --agree-tos
     volumes:
-      - certbot-conf-admin:/etc/test/letsencrypt
-      - certbot-admin:/var/www/test/certbot
+      - certbot-conf-admin:/etc/admin/letsencrypt
+      - certbot-admin:/var/www/admin/certbot
     depends_on:
       - proxy
   db-postgress:
