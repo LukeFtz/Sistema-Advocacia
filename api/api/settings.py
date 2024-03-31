@@ -151,8 +151,10 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
-    "nascimentopeixotoadv.com.br",
-    "admin.nascimentopeixotoadv.com.br",
+    "http://nascimentopeixotoadv.com.br",
+    "http://admin.nascimentopeixotoadv.com.br",
+    "https://nascimentopeixotoadv.com.br",
+    "https://admin.nascimentopeixotoadv.com.br",
 ]
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
