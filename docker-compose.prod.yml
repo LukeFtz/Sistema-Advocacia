@@ -20,8 +20,7 @@ services:
       dockerfile: prod.Dockerfile
     image: django-app
     container_name: django-app
-    entrypoint:
-      - /code/docker-entrypoint.sh
+    command: uwsgi --ini np_api.ini --uid root --thunder-lock -s /tmp/uwsgi/api.sock
     volumes:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
@@ -53,8 +52,8 @@ services:
       - uwsgi-data:/tmp/uwsgi
       - np-media:/media
       - np-static:/static
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
     restart: on-failure
     ports:
       - 80:80
@@ -67,12 +66,10 @@ services:
   certbot:
     image: certbot/certbot:latest
     container_name: certbot
-    command: certonly --webroot -w /var/www/certbot --force-renewal --email nascimentopeixotoadvogados@gmail.com -d nascimentopeixotoadv.com.br,admin.nascimentopeixotoadv.com.br --agree-tos
+    command: SLEEPTIME=$(awk 'BEGIN{srand(); print int(rand()*(3600+1))}'); echo "0 0,12 * * * root sleep $SLEEPTIME && certbot renew -q" | sudo tee -a /etc/crontab > /dev/null
     volumes:
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
-    depends_on:
-      - proxy
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
   db-postgress:
     image: postgres:15
     container_name: postgres
@@ -122,4 +119,8 @@ volumes:
   np-static:
     external: true
   uwsgi-data:
+    external: true
+  certbot:
+    external: true
+  certbot-conf:
     external: true

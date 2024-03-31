@@ -1,0 +1,129 @@
+version: "3.8"
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: prod.Dockerfile
+    image: next-app
+    container_name: next
+    env_file:
+      - .env
+    restart: on-failure
+    ports:
+      - 3000:3000
+    networks:
+      - next-django
+      - nginx
+  api:
+    build:
+      context: ./api
+      dockerfile: prod.Dockerfile
+    image: django-app
+    container_name: django-app
+    entrypoint:
+      - /code/docker-entrypoint.sh
+    volumes:
+      - uwsgi-data:/tmp/uwsgi
+      - np-media:/media
+      - np-static:/static
+    ports:
+      - 8000:8000
+    restart: on-failure
+    environment:
+      - DATABASE_HOST=${DB_HOST}
+      - DATABASE_PORT=${DB_PORT}
+      - DATABASE_NAME=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    networks:
+      - django-postgres
+      - next-django
+      - nginx
+    depends_on:
+      db-postgress:
+        condition: service_healthy
+        restart: true
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: setup.Dockerfile
+    image: nginx-app
+    container_name: nginx
+    volumes:
+      - uwsgi-data:/tmp/uwsgi
+      - np-media:/media
+      - np-static:/static
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
+    restart: on-failure
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      - nginx
+    depends_on:
+      - web
+      - api
+  certbot:
+    image: certbot/certbot:latest
+    container_name: certbot
+    command: certonly --webroot -w /var/www/certbot --force-renewal --email nascimentopeixotoadvogados@gmail.com -d nascimentopeixotoadv.com.br,admin.nascimentopeixotoadv.com.br --agree-tos
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot:/var/www/certbot
+    depends_on:
+      - proxy
+  db-postgress:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    volumes:
+      - np-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_USER=${DB_USER}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - django-postgres
+      - postgres-pgadmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=admin123
+    ports:
+      - "5000:80"
+    depends_on:
+      - db-postgress
+    networks:
+      - postgres-pgadmin
+networks:
+  postgres-pgadmin:
+    driver: bridge
+  next-django:
+    driver: bridge
+  django-postgres:
+    driver: bridge
+  nginx:
+    driver: bridge
+volumes:
+  np-data:
+    external: true
+  np-media:
+    external: true
+  np-static:
+    external: true
+  uwsgi-data:
+    external: true
+  certbot:
+    external: true
+  certbot-conf:
+    external: true
