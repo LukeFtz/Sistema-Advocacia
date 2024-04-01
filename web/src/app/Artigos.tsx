@@ -85,7 +85,7 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
             Conheça mais sobre nossos artigos
           </p>
           <Link
-            href={"/artigos"}
+            href="/artigos"
             className="text-center py-3 px-5 xl:py-5 bg-green-600/80 hover:bg-green-600 rounded-xl
                     font-playfair text-base xl:text-xl text-white transition-colors"
           >
