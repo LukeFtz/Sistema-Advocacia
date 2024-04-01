@@ -20,7 +20,7 @@ from rest_framework import routers
 
 from geral.views import NavbarViewSet,MainPageFrontViewSet
 from usuarios import views
-from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, \
+from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet
 from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
