@@ -9,11 +9,11 @@ import {
   navbarType,
 } from "../types";
 
-export const getAtuacoesNavbar = async () => {
+export const getNavbarData = async () => {
   try {
-    if (process.env.API_HOST && process.env.ATUACAO_NAVBAR_END_POINT) {
+    if (process.env.API_HOST && process.env.NAVBAR_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_NAVBAR_END_POINT
+        process.env.API_HOST + process.env.NAVBAR_END_POINT
       );
       const json: navbarType = await response.json();
       return json;
