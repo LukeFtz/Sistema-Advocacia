@@ -74,14 +74,6 @@ services:
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
-  certbot-admin:
-    image: certbot/certbot:latest
-    container_name: certbot-admin
-    volumes:
-      - certbot-conf:/etc/letsencrypt
-      - certbot:/var/www/certbot
-    depends_on:
-      - proxy
   db-postgress:
     image: postgres:15
     container_name: postgres
