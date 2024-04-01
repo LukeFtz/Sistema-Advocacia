@@ -35,6 +35,11 @@ services:
       - DATABASE_NAME=${DB_NAME}
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
+    healthcheck:
+      test: "curl -m 10 --fail --silent --write-out 'HTTP CODE : %{http_code}\n' --output /dev/null http://api:8000/"
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - django-postgres
       - next-django
