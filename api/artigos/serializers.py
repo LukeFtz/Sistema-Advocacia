@@ -40,8 +40,6 @@ class ArtigoMainSerializer(serializers.Serializer):
     titulo = serializers.CharField(max_length=200)
     descricao = serializers.CharField(max_length=300)
     imagem = serializers.CharField(max_length=300)
-    descricao_imagem = serializers.CharField(max_length=150)
-    fonte_imagem = serializers.CharField(max_length=50)
     conteudo = serializers.JSONField()
     autor = serializers.CharField(max_length=100)
     categorias = serializers.JSONField()

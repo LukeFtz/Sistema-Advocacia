@@ -1,17 +1,11 @@
-import copy
-import json
-import os
-
 from rest_framework.exceptions import NotFound
 
-from artigos.models import Artigo
 from .models import AreaAtuacao, Diretrizes
 from rest_framework import viewsets
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
                           AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer)
-from django.http import JsonResponse
 from rest_framework.response import Response
 
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
@@ -87,30 +81,3 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
             return Response(data)
 
         raise NotFound(detail="Error 404, data not found", code=404)
-
-class AtuacaoFrontViewSet(APIView):
-    def get(self, request):
-        atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
-        # host = os.environ.get('LOCAL_HOST')
-
-        for item in atuacao:
-            item['icone'] ='/media/' + item['icone']
-            # item['conteudo'] = json.loads(item['conteudo'])
-
-        count = AreaAtuacao.objects.all().count()-8
-        front_data = {}
-
-        front_data['count'] = count
-        front_data['atuacao'] = atuacao
-
-        data = Artigo.objects.all().values('id','titulo','imagem').order_by('id').reverse()[:3]
-
-        for item in data:
-            item['imagem'] ='/media/' + item['imagem']
-
-        response={}
-        response['atuacao']=front_data
-        response['artigos']=data
-
-        return Response(response)
-        # return Response(front_data)

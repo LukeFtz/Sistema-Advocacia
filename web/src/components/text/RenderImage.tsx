@@ -3,11 +3,11 @@ import { dataContent } from "../../../utilities/types";
 import Image from "next/image";
 
 const RenderImage: React.FC<{ data: dataContent }> = ({ data }) => {
-  if (data.file && data.file.url && process.env.API_HOST_SERVER) {
+  if (data.file && data.file.url && process.env.API_HOST) {
     return (
       <div className="w-full my-5">
         <Image
-          src={process.env.API_HOST_SERVER + data.file.url}
+          src={process.env.API_HOST + data.file.url}
           alt={data.caption ? "Imagem " + data.caption : "Imagem Auxiliar"}
           width={2000}
           height={1300}

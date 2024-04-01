@@ -18,12 +18,12 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 
-from geral.views import NavbarViewSet
+from geral.views import NavbarViewSet,MainPageFrontViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, upload_image_view, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet
 from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
-                           DiretrizByAtuacaoViewSet, AtuacaoFrontViewSet,
+                           DiretrizByAtuacaoViewSet,
                            AreaAtuacaoGeralViewSet, AreaAtuacaoNavbarViewSet,
                            AtuacaoPageViewSet)
 from django.views.decorators.csrf import csrf_protect, csrf_exempt
@@ -62,7 +62,7 @@ urlpatterns = [
     path('areaatuacao/', include(atuacao_router.urls)),
     path('areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
     path('areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
-    path('frontpage/', AtuacaoFrontViewSet.as_view()),
+    path('frontpage/', MainPageFrontViewSet.as_view()),
 
     path('editorjs/', include('django_editorjs_fields.urls')),
 

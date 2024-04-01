@@ -24,7 +24,7 @@ const Diretriz: React.FC<{
       <div className="w-full flex items-center flex-col">
         <div className="w-full h-64 sm:h-96 overflow-y-hidden ">
           <Image
-            src={process.env.API_HOST_SERVER + data.diretriz.imagem}
+            src={process.env.API_HOST + data.diretriz.imagem}
             width={1732}
             height={550}
             alt={"Image de capa" + data.diretriz.nome}

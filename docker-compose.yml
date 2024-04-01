@@ -8,9 +8,6 @@ services:
     container_name: next-app
     environment:
       NODE_ENV: development
-      API_HOST: ${API_HOST}
-    env_file:
-      - .env
     x-develop:
       watch:
         - action: sync
@@ -33,6 +30,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
+        python3 manage.py collectstatic --noinput
         python3 manage.py makemigrations
         python3 manage.py migrate
         python3 manage.py makemigrations atuacao

@@ -36,25 +36,29 @@ const Page: React.FC<{
         {data.categoria}
       </h2>
       <div className="w-11/12 sm:w-3/5 mx-auto">
-        <div className="shadow-card-options hover:scale-102 transition-transform">
-          <div className="h-30h sm:h-128 overflow-y-hidden">
-            <Image
-              src={process.env.API_HOST + data.artigos[0].imagem}
-              alt={"Imagem " + data.artigos[0].titulo}
-              width={100}
-              height={100}
-              sizes="100vw"
-              style={{
-                width: "100%",
-                height: "auto",
-              }}
-            />
+        <Link
+          href={`/artigos/${params.categoria}/artigo/${data.artigos[0].titulo}`}
+        >
+          <div className="shadow-card-options hover:scale-102 transition-transform">
+            <div className="h-30h sm:h-128 overflow-y-hidden">
+              <Image
+                src={process.env.API_HOST + data.artigos[0].imagem}
+                alt={"Imagem " + data.artigos[0].titulo}
+                width={100}
+                height={100}
+                sizes="100vw"
+                style={{
+                  width: "100%",
+                  height: "auto",
+                }}
+              />
+            </div>
+            <h2 className="font-playfair text-xl text-center mt-3">
+              {data.artigos[0].titulo}
+            </h2>
+            <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
           </div>
-          <h2 className="font-playfair text-xl text-center mt-3">
-            {data.artigos[0].titulo}
-          </h2>
-          <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
-        </div>
+        </Link>
         <div className="flex flex-col sm:flex-none sm:grid sm:grid-cols-3 my-5 gap-3">
           {data.artigos.map((item, index) => {
             if (index !== 0) {

@@ -7,7 +7,7 @@ from atuacao.validators import validate_icon_extension
 
 class Categoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
-    icone = models.FileField(upload_to='artigos/icons/', validators=[validate_icon_extension], null=True)# remover o null
+    icone = models.FileField(upload_to='artigos/icons/', validators=[validate_icon_extension])
     def __str__(self):
         return self.nome
 
@@ -16,8 +16,6 @@ class Artigo(models.Model):
       titulo = models.CharField(max_length=200,unique=True)
       descricao = models.CharField(max_length=300)
       imagem = models.ImageField(upload_to='artigos/')
-      descricao_imagem = models.CharField(max_length=150, verbose_name="Descrição da Imagem")#Remove this atribute
-      fonte_imagem = models.CharField(max_length=50, verbose_name="Fonte da Imagem")#Remove this atribute
       conteudo = EditorJsJSONField(
           plugins=[
               "@editorjs/image",
@@ -42,8 +40,7 @@ class Artigo(models.Model):
                       }
                   }
               },
-          },
-          blank=True, null=True  # Retirar o black e o null em producao
+          }
       )
       autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
@@ -75,12 +72,10 @@ class ArtigosGeneralPage:
         self.categoryList=categoryList
 
 class ArtigoMainPage:
-    def __init__(self,titulo,descricao,imagem,descricao_imagem,fonte_imagem,conteudo,autor,categorias):
+    def __init__(self,titulo,descricao,imagem,conteudo,autor,categorias):
         self.titulo = titulo
         self.descricao = descricao
         self.imagem = imagem
-        self.descricao_imagem = descricao_imagem
-        self.fonte_imagem = fonte_imagem
         self.conteudo = conteudo
         self.autor = autor
         self.categorias = categorias

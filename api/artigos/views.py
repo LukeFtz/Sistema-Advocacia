@@ -79,14 +79,12 @@ class ArtigoContentViewSet(APIView):
     def get(self, request,artigo=None):
         try:
             model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
-            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','fonte_imagem','descricao_imagem',
-                                                                    'fonte_imagem','descricao','autor','imagem').first()
+            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
             autor = User.objects.get(pk=model_article['autor'])
             for item in model_category:
                 item['icone']='/media/'+item['icone']
             article=ArtigoMainPage(titulo=model_article['titulo'],descricao=model_article['descricao'],
-                                   imagem='/media/'+model_article['imagem'],descricao_imagem=model_article['descricao_imagem'],
-                                   fonte_imagem=model_article['fonte_imagem'], conteudo=model_article['conteudo'],
+                                   imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
                                    autor=autor.first_name+" "+autor.last_name,categorias=model_category)
             article_serializer = ArtigoMainSerializer(article).data
             return Response(article_serializer)

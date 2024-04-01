@@ -4,8 +4,20 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "http",
-        hostname: process.env.API_HOST,
+        hostname: process.env.API_HOST_NAME,
+        port: "8000",
+        pathname: "/media/**",
+      },
+      {
+        protocol: "http",
+        hostname: process.env.API_HOST_NAME,
         port: "80",
+        pathname: "/media/**",
+      },
+      {
+        protocol: "https",
+        hostname: process.env.API_HOST_NAME,
+        port: "443",
         pathname: "/media/**",
       },
     ],

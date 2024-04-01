@@ -42,8 +42,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                 <div className="h-50h overflow-y-hidden">
                   <Image
                     src={
-                      process.env.API_HOST_SERVER +
-                      _item.data[firstDestaques].imagem
+                      process.env.API_HOST + _item.data[firstDestaques].imagem
                     }
                     alt={"Imagem " + _item.data[firstDestaques].titulo}
                     width={660}
@@ -81,7 +80,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                   <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden">
                     <Image
                       src={
-                        process.env.API_HOST_SERVER +
+                        process.env.API_HOST +
                         _item.data[secondDestaques].imagem
                       }
                       alt={"Imagem " + _item.data[secondDestaques].titulo}
@@ -113,8 +112,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                   <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden snap-always snap-center">
                     <Image
                       src={
-                        process.env.API_HOST_SERVER +
-                        _item.data[thirdDestaques].imagem
+                        process.env.API_HOST + _item.data[thirdDestaques].imagem
                       }
                       alt={"Imagem " + _item.data[thirdDestaques].titulo}
                       width={660}

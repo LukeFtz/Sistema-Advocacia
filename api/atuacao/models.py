@@ -8,7 +8,7 @@ class AreaAtuacao(models.Model):
     posicao = models.IntegerField(unique=True, verbose_name='Posição', blank=True, null=True)
     imagem = models.ImageField(upload_to='atuacao/')
     imagem_page = models.ImageField(upload_to='atuacao/',
-                                    verbose_name='Segunda Imagem da Pagina')#Retirar o black e o null em producao
+                                    verbose_name='Segunda Imagem da Pagina')
     icone = models.FileField(upload_to='atuacao/icons/', validators=[validate_icon_extension])
     conteudo = EditorJsJSONField(
         plugins=[
@@ -34,8 +34,7 @@ class AreaAtuacao(models.Model):
                     }
                 }
             },
-        },
-        blank=True, null=True  # Retirar o black e o null em producao
+        }
     )
 
     def __str__(self):
@@ -70,7 +69,7 @@ class Diretrizes(models.Model):
                     }
                 }
             },
-        }# Retirar o black e o null em producao
+        }
     )
 
     def __str__(self):

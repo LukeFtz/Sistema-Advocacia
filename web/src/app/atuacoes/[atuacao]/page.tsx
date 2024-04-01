@@ -19,7 +19,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
 
   return (
     <div className="w-full">
-      {process.env.API_HOST_SERVER && process.env.API_HOST_CLIENT ? (
+      {process.env.API_HOST && process.env.API_HOST_CLIENT ? (
         <div className="w-full">
           <div className="w-full h-56 sm:h-96 overflow-y-hidden ">
             <div className="absolute w-full h-56 sm:h-96 flex flex-col justify-center items-center z-10 text-white backdrop-brightness-50">
@@ -41,7 +41,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </h1>
             </div>
             <Image
-              src={process.env.API_HOST_SERVER + data.atuacao.imagem}
+              src={process.env.API_HOST + data.atuacao.imagem}
               width={1732}
               height={550}
               alt={"Image de capa" + data.atuacao.nome}
@@ -96,7 +96,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
             <div className="w-screen h-screen sm:h-90h overflow-y-hidden absolute">
               <div className="invisible absolute sm:visible sm:relative">
                 <Image
-                  src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
+                  src={process.env.API_HOST + data.atuacao.imagem_page}
                   width={1797}
                   height={944}
                   alt={"Image de fundo pra contato" + data.atuacao.nome}
@@ -109,7 +109,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </div>
               <div className="visible relative sm:hidden h-screen">
                 <Image
-                  src={process.env.API_HOST_SERVER + data.atuacao.imagem_page}
+                  src={process.env.API_HOST + data.atuacao.imagem_page}
                   width={852}
                   height={393}
                   alt={"Image de fundo pra contato" + data.atuacao.nome}

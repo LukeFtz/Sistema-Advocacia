@@ -4,8 +4,6 @@ import Image from "next/image";
 import { artigosFrontPage } from "../../utilities/types";
 import Link from "next/link";
 
-// import { Container } from './styles';
-
 const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
   return (
     <div className="w-full mt-20 sm:mt-10">
@@ -40,7 +38,7 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
         >
           {data.map((item) => (
             <Link
-              href={"#"}
+              href={"/artigos/" + item.categoria + "/artigo/" + item.titulo}
               key={item.id}
               className="bg-white flex flex-col sm:hover:scale-105 transition-all snap-always snap-mandator snap-center"
             >
@@ -87,7 +85,7 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
             Conheça mais sobre nossos artigos
           </p>
           <Link
-            href={"#"}
+            href={"/artigos"}
             className="text-center py-3 px-5 xl:py-5 bg-green-600/80 hover:bg-green-600 rounded-xl
                     font-playfair text-base xl:text-xl text-white transition-colors"
           >

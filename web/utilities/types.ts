@@ -75,6 +75,7 @@ export interface artigosFrontPage {
   id: number;
   titulo: string;
   imagem: string;
+  categoria: string;
 }
 
 export interface atuacaoGeral {

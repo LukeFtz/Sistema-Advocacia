@@ -1,7 +1,7 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from artigos.models import Categoria
+from artigos.models import Categoria, Artigo
 from atuacao.models import AreaAtuacao
 from geral.models import NavbarItem
 from geral.serializers import NarvbarSerializer
@@ -21,3 +21,31 @@ class NavbarViewSet(APIView):
             data_list["artigo"].append(nav_item.getDict)
         navbar_serializer = NarvbarSerializer(data_list).data
         return Response(navbar_serializer)
+class MainPageFrontViewSet(APIView):
+    def get(self, request):
+        atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
+        # host = os.environ.get('LOCAL_HOST')
+
+        for item in atuacao:
+            item['icone'] ='/media/' + item['icone']
+            # item['conteudo'] = json.loads(item['conteudo'])
+
+        count = AreaAtuacao.objects.all().count()-8
+        front_data = {}
+
+        front_data['count'] = count
+        front_data['atuacao'] = atuacao
+
+        data = Artigo.objects.all().values('id','titulo','imagem',).order_by('id').reverse()[:3]
+
+        for item in data:
+            article_category=Categoria.objects.filter(id=item['id']).values('nome').first()
+            item['imagem'] ='/media/' + item['imagem']
+            item['categoria'] = article_category['nome']
+
+        response={}
+        response['atuacao']=front_data
+        response['artigos']=data
+
+        return Response(response)
+        # return Response(front_data)

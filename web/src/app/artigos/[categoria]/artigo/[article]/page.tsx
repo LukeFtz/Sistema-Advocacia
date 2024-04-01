@@ -17,7 +17,7 @@ const Page: React.FC<{
     <div className="">
       <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:mt-5">
         <Image
-          src={process.env.API_HOST_SERVER + data.imagem}
+          src={process.env.API_HOST + data.imagem}
           width={1732}
           height={550}
           alt={"Image de capa" + data.titulo}
