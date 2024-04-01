@@ -110,21 +110,19 @@ class ArtigoFrontViewSet(APIView):
             responseData.append(front_data)
         return Response(responseData)
 
+# class upload_image_view(viewsets.ViewSet):
+#     def create(self, request):
+#         f= request.FILES['image']
+#         fs = FileSystemStorage()
+#         filename = str(f).split('.')[0]
+#         file = fs.save(filename,f)
+#         fileurl = fs.url(file)
+#         return JsonResponse({'success':1, 'file':{'url':fileurl}})
 
-
-class upload_image_view(viewsets.ViewSet):
-    def create(self, request):
-        f= request.FILES['image']
-        fs = FileSystemStorage()
-        filename = str(f).split('.')[0]
-        file = fs.save(filename,f)
-        fileurl = fs.url(file)
-        return JsonResponse({'success':1, 'file':{'url':fileurl}})
-
-    def update(self, request):
-        f= request.FILES['image']
-        fs = FileSystemStorage()
-        filename = str(f).split('.')[0]
-        file = fs.save(filename,f)
-        fileurl = fs.url(file)
-        return JsonResponse({'success':1, 'file':{'url':fileurl}})
+#     def update(self, request):
+#         f= request.FILES['image']
+#         fs = FileSystemStorage()
+#         filename = str(f).split('.')[0]
+#         file = fs.save(filename,f)
+#         fileurl = fs.url(file)
+#         return JsonResponse({'success':1, 'file':{'url':fileurl}})
