@@ -26,9 +26,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = '#*&A0rt2$0c%@o+7wtlu4-rv*(3ul&%zyl=8p3lh1v$rxss1zb$j2g!it'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api", "apiserver", "admin.localhost","nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br"]
+# ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api", "apiserver", "admin.localhost","nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br"]
+ALLOWED_HOSTS = ["nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br"]
 
 
 # Application definition
@@ -146,16 +147,20 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    "http://web:3000",
-    "http://apiserver",
-    "http://localhost:3000",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
     "http://nascimentopeixotoadv.com.br",
-    "http://admin.nascimentopeixotoadv.com.br",
     "https://nascimentopeixotoadv.com.br",
-    "https://admin.nascimentopeixotoadv.com.br",
 ]
+# CORS_ALLOWED_ORIGINS = [
+#     "http://web:3000",
+#     "http://apiserver",
+#     "http://localhost:3000",
+#     "http://localhost:8000",
+#     "http://127.0.0.1:8000",
+#     "http://nascimentopeixotoadv.com.br",
+#     "http://admin.nascimentopeixotoadv.com.br",
+#     "https://nascimentopeixotoadv.com.br",
+#     "https://admin.nascimentopeixotoadv.com.br",
+# ]
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 

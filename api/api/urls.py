@@ -37,24 +37,24 @@ atuacao_router.register(r'diretriz', DiretrizViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include(router.urls)),
+    path('api/', include(router.urls)),
 
-    path('artigos/', include(artigos_router.urls)),
-    path('artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
-    path('artigos/<str:artigo>', ArtigoContentViewSet.as_view()),
-    path('artigos/frontpage/', ArtigoFrontViewSet.as_view()),
+    path('api/artigos/', include(artigos_router.urls)),
+    path('api/artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
+    path('api/artigos/<str:artigo>', ArtigoContentViewSet.as_view()),
+    path('api/artigos/frontpage/', ArtigoFrontViewSet.as_view()),
 
-    path('geral/navbar/', NavbarViewSet.as_view()),
-    path('geral/frontpage/', MainPageFrontViewSet.as_view()),
+    path('api/geral/navbar/', NavbarViewSet.as_view()),
+    path('api/geral/frontpage/', MainPageFrontViewSet.as_view()),
 
-    path('areaatuacao/', include(atuacao_router.urls)),
-    path('areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
-    path('areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
+    path('api/areaatuacao/', include(atuacao_router.urls)),
+    path('api/areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
+    path('api/areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
 
-    path('editorjs/', include('django_editorjs_fields.urls')),
+    path('api/editorjs/', include('django_editorjs_fields.urls')),
 
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
-# ]
-]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+]
+# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
