@@ -120,6 +120,7 @@ networks:
     ipam:
       config:
         - subnet: "172.0.50.0/24"
+          ip_range: 172.0.50.0/24
 volumes:
   np-data:
     external: true
