@@ -12,8 +12,9 @@ services:
     ports:
       - 3000:3000
     networks:
-      - next-django
-      - nginx
+      nginx:
+        ipv4_address: 172.0.50.10
+      next-django:
     depends_on:
       - api
   api:
@@ -115,6 +116,11 @@ networks:
     driver: bridge
   nginx:
     driver: bridge
+    name: nginx
+    ipam:
+      driver: bridge
+      config:
+        - subnet: "172.0.50.0/24"
 volumes:
   np-data:
     external: true
