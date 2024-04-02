@@ -51,7 +51,6 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
   };
 
   const sendWhatsappMsg = () => {
-    // console.log("*");
     if (
       name.length > 0 &&
       number.length === 13 &&

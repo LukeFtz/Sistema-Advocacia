@@ -31,7 +31,6 @@ const ListDiretrizes: React.FC<diretrizAtuacaoListComponent> = ({
   const removingHover = (index: number) => {
     let auxData = [...layoutData];
     auxData[index] = { ...auxData[index], hover: false };
-    console.log(auxData);
     setLayoutData(auxData);
   };
 

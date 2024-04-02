@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
@@ -6,7 +8,8 @@ from geral.views import NavbarViewSet,MainPageFrontViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet
-from atuacao.views import (AreaAtuacaoViewSet,DiretrizViewSet,
+from atuacao.views import (AreaAtuacaoViewSet,
+                           DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
                            AreaAtuacaoGeralViewSet,
                            AtuacaoPageViewSet)
@@ -53,5 +56,5 @@ urlpatterns = [
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
-]
-# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ]
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

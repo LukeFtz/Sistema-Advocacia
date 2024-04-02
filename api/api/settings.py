@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = '#*&A0rt2$0c%@o+7wtlu4-rv*(3ul&%zyl=8p3lh1v$rxss1zb$j2g!it'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api", "apiserver", "admin.localhost","nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br"]
 
