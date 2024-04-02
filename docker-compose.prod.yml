@@ -118,7 +118,6 @@ networks:
     driver: bridge
     name: nginx
     ipam:
-      driver: bridge
       config:
         - subnet: "172.0.50.0/24"
 volumes:
