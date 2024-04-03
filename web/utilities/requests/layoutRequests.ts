@@ -125,7 +125,7 @@ export const getArtigosGeneralList = async () => {
         { cache: "no-cache" } // Re check before production
       );
       const json: artigoGeneral[] = await response.json();
-
+      console.log(json);
       if (!json) return null;
       return json;
     } else {

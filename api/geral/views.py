@@ -21,6 +21,7 @@ class NavbarViewSet(APIView):
             data_list["artigo"].append(nav_item.getDict)
         navbar_serializer = NarvbarSerializer(data_list).data
         return Response(navbar_serializer)
+
 class MainPageFrontViewSet(APIView):
     def get(self, request):
         atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]

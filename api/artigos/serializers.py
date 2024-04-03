@@ -44,3 +44,8 @@ class ArtigoMainSerializer(serializers.Serializer):
     autor = serializers.CharField(max_length=100)
     categorias = serializers.JSONField()
 
+class ArtigoByCategorySerializer(serializers.Serializer):
+    name = serializers.CharField(max_length=80)
+    icon = serializers.CharField(max_length=200)
+    data = serializers.JSONField()
+

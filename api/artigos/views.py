@@ -7,11 +7,12 @@ from rest_framework.pagination import PageNumberPagination
 
 from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
-from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage
+from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList
 from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
 from rest_framework import permissions
-from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer
+from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
+    ArtigoByCategorySerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
 from django.core.files.storage import FileSystemStorage
 from django.http import JsonResponse
@@ -68,7 +69,7 @@ class ArtigoByCategoryViewSet(APIView):
                     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
                     articles_dict.append(_item)
                 generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
-                general_serializer = ArtigoGeneralSerializer(generalpage).data
+                general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
                 return Response(general_serializer)
         except Exception as e:
             print(e)
@@ -102,10 +103,15 @@ class ArtigoFrontViewSet(APIView):
             front_data = {}
             toList = Artigo.objects.filter(categoria=category).values('id', 'titulo','imagem').order_by('id').reverse()[:3]
             getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
-            front_data['name'] = category.nome
-            front_data['icon'] = '/media/' + getIcon['icone']
+            # front_data['name'] = category.nome
+            # front_data['icon'] = '/media/' + getIcon['icone']
             for index,artigo in enumerate(toList):
                 toList[index]['imagem'] = '/media/' + artigo['imagem']
-            front_data['data'] = toList
-            responseData.append(front_data)
-        return Response(responseData)
+            # front_data['data'] = toList
+            categories_articles=ArtigosCategoryList(category.nome,'/media/' + getIcon['icone'],toList)
+            # responseData.append(front_data)
+            responseData.append(categories_articles)
+        response = ArtigoByCategorySerializer(responseData,many=True).data
+        return Response(response)
+        # return Response(responseData)
+#

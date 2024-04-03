@@ -71,6 +71,12 @@ class ArtigosGeneralPage:
         self.paginacao=paginacao
         self.categoryList=categoryList
 
+class ArtigosCategoryList:
+    def __init__(self,name,icon,data):
+        self.name=name
+        self.icon=icon
+        self.data=data
+
 class ArtigoMainPage:
     def __init__(self,titulo,descricao,imagem,conteudo,autor,categorias):
         self.titulo = titulo
