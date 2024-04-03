@@ -57,6 +57,8 @@ const config: Config = {
       width: {
         "blue-tags": "10%",
         "mobile-articles": "80vw",
+        "97rem": "97rem",
+        "105rem": "105rem",
       },
       height: {
         line: "1px",
@@ -64,6 +66,7 @@ const config: Config = {
         "50h": "50vh",
         "20h": "20vh",
         "30h": "30vh",
+        "28rem": "28rem",
         "128": "32rem",
       },
       borderRadius: {
@@ -71,6 +74,10 @@ const config: Config = {
       },
       scale: {
         "102": "1.02",
+      },
+      rotate: {
+        "134neg": "-134deg",
+        "150": "150deg",
       },
     },
   },
