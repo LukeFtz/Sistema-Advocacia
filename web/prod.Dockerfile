@@ -6,7 +6,6 @@ FROM base AS builder
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV NEXT_SHARP_PATH=/app/node_modules/sharp
 
 # Install dependencies based on the preferred package manager
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
@@ -18,6 +17,8 @@ RUN \
   # Allow install without lockfile, so example works even without Node.js installed locally
   else echo "Warning: Lockfile not found. It is recommended to commit lockfiles to version control." && yarn install; \
   fi
+
+RUN yarn add sharp
 
 # RUN npx browserslist@latest --update-db
 
@@ -56,7 +57,6 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV NEXT_SHARP_PATH=/app/node_modules/sharp
 
 # Don't run production as root
 RUN addgroup --system --gid 1001 nodejs

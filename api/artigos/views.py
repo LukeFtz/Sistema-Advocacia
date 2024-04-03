@@ -104,25 +104,8 @@ class ArtigoFrontViewSet(APIView):
             getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
             front_data['name'] = category.nome
             front_data['icon'] = '/media/' + getIcon['icone']
-            for  index,artigo in enumerate(toList):
+            for index,artigo in enumerate(toList):
                 toList[index]['imagem'] = '/media/' + artigo['imagem']
             front_data['data'] = toList
             responseData.append(front_data)
         return Response(responseData)
-
-# class upload_image_view(viewsets.ViewSet):
-#     def create(self, request):
-#         f= request.FILES['image']
-#         fs = FileSystemStorage()
-#         filename = str(f).split('.')[0]
-#         file = fs.save(filename,f)
-#         fileurl = fs.url(file)
-#         return JsonResponse({'success':1, 'file':{'url':fileurl}})
-
-#     def update(self, request):
-#         f= request.FILES['image']
-#         fs = FileSystemStorage()
-#         filename = str(f).split('.')[0]
-#         file = fs.save(filename,f)
-#         fileurl = fs.url(file)
-#         return JsonResponse({'success':1, 'file':{'url':fileurl}})
