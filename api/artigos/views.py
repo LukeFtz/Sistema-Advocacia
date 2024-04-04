@@ -113,7 +113,7 @@ class ArtigoFrontViewSet(APIView):
             #     # responseData.append(front_data)
             #     responseData.append(categories_articles)
             # response = ArtigoByCategorySerializer(responseData,many=True).data
-            return Response(responseData)
+            return Response({'response':"None"})
             # return Response(response)
             # return Response(responseData)
         except Exception:
