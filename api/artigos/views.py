@@ -88,7 +88,7 @@ class ArtigoContentViewSet(APIView):
             #                        autor=autor.first_name+" "+autor.last_name,categorias=model_category)
             # article_serializer = ArtigoMainSerializer(article).data
             # return Response(article_serializer)
-            return Response({"general_serializer":"Test"})
+            Response({"general_serializer":"Test"})
         except Exception as e:
             print(e)
             return Response(None)

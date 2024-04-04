@@ -174,7 +174,6 @@ export const getArtigosCategoryList = async (
 
 export const getArticlesMainPage = async (article: string) => {
   try {
-    console.log("teste");
     // add on demand revalidate
     if (process.env.API_HOST && process.env.ARTIGOS_MAIN_PAGE_END_POINT) {
       const response = await fetch(
