@@ -49,17 +49,17 @@ class ArtigoByCategoryViewSet(APIView):
                 icon=Categoria.objects.filter(nome=category).values('icone').first()
                 _icon='/media/'+icon['icone']
                 page_data = paginator.page(requested_page)
-                # articles_serializer = ArtigoSerializer(page_data, many=True).data
-                # aux_pagination={}
-                # paginator_obj=paginator.page(requested_page)
-                # if paginator_obj.has_previous():
-                #     aux_pagination['prev']=paginator_obj.previous_page_number()
-                # else:
-                #     aux_pagination['prev'] = None
-                # if paginator_obj.has_next():
-                #     aux_pagination['next']=paginator_obj.next_page_number()
-                # else:
-                #     aux_pagination['next'] = None
+                articles_serializer = ArtigoSerializer(page_data, many=True).data
+                aux_pagination={}
+                paginator_obj=paginator.page(requested_page)
+                if paginator_obj.has_previous():
+                    aux_pagination['prev']=paginator_obj.previous_page_number()
+                else:
+                    aux_pagination['prev'] = None
+                if paginator_obj.has_next():
+                    aux_pagination['next']=paginator_obj.next_page_number()
+                else:
+                    aux_pagination['next'] = None
                 # aux_pagination['current']=requested_page
                 # aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
                 # _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
