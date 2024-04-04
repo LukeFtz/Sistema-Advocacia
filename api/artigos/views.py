@@ -41,10 +41,10 @@ class ArtigoByCategoryViewSet(APIView):
             if (model_category):
                 list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
                 aux_data=[]
-                # for item in list_items:
-                #     item['imagem'] = '/media/'+item['imagem']
-                #     aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
-                # query_set = aux_data
+                for item in list_items:
+                    item['imagem'] = '/media/'+item['imagem']
+                    aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
+                query_set = aux_data
                 # paginator = Paginator(query_set, PAGE_SIZE)
                 # icon=Categoria.objects.filter(nome=category).values('icone').first()
                 # _icon='/media/'+icon['icone']
