@@ -67,9 +67,6 @@ services:
       - web
       - api
   certbot:
-    build:
-      context: ./certs
-      dockerfile: Dockerfile
     image: certbot-img
     container_name: certbot
     volumes:
