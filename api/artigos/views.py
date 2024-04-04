@@ -99,19 +99,21 @@ class ArtigoFrontViewSet(APIView):
     def get(self, request):
         categories = Categoria.objects.all().order_by('nome')
         responseData=[]
-        for category in categories:
-            front_data = {}
-            toList = Artigo.objects.filter(categoria=category).values('id', 'titulo','imagem').order_by('id').reverse()[:3]
-            getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
-            # front_data['name'] = category.nome
-            # front_data['icon'] = '/media/' + getIcon['icone']
-            for index,artigo in enumerate(toList):
-                toList[index]['imagem'] = '/media/' + artigo['imagem']
-            # front_data['data'] = toList
-            categories_articles=ArtigosCategoryList(category.nome,'/media/' + getIcon['icone'],toList)
-            # responseData.append(front_data)
-            responseData.append(categories_articles)
-        response = ArtigoByCategorySerializer(responseData,many=True).data
-        return Response(response)
-        # return Response(responseData)
-#
+        try:
+            for category in categories:
+                front_data = {}
+                toList = Artigo.objects.filter(categoria=category).values('id', 'titulo','imagem').order_by('id').reverse()[:3]
+                getIcon = Categoria.objects.filter(nome=category.nome).values('icone').first()
+                # front_data['name'] = category.nome
+                # front_data['icon'] = '/media/' + getIcon['icone']
+                for index,artigo in enumerate(toList):
+                    toList[index]['imagem'] = '/media/' + artigo['imagem']
+                # front_data['data'] = toList
+                categories_articles=ArtigosCategoryList(category.nome,'/media/' + getIcon['icone'],toList)
+                # responseData.append(front_data)
+                responseData.append(categories_articles)
+            response = ArtigoByCategorySerializer(responseData,many=True).data
+            return Response(response)
+            # return Response(responseData)
+        except Exception:
+            return Response(None)
