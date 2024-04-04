@@ -65,12 +65,12 @@ class ArtigoByCategoryViewSet(APIView):
                 _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
                                              ,aux_pagination['range']).getDict)
                 articles_dict=[]
-                # for item in articles_serializer:
-                #     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
-                #     articles_dict.append(_item)
-                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
-                general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
-                return Response(general_serializer)
+                for item in articles_serializer:
+                    _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
+                    articles_dict.append(_item)
+                # generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
+                # general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
+                # return Response(general_serializer)
             return Response({"general_serializer":"Test"})
         except Exception as e:
             Response(None)
