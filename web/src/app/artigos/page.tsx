@@ -6,6 +6,8 @@ import ArtigosList from "./ArtigosList";
 
 const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
+  console.log(data);
+
   if (!data) return <div />;
   return (
     <div className="flex justify-center flex-col items-center">
