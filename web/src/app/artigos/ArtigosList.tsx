@@ -206,7 +206,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                 </div>
                 <div className="col-span-3 text-xl font-raleway text-end my-5 me-3">
                   <Link
-                    href={"/artigos/pagina/" + item.name + "/1"}
+                    href={"/artigos/" + item.name + "/pagina/1"}
                     className="hover:text-custom-orange"
                   >
                     Ver mais Artigos
