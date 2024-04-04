@@ -39,7 +39,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
 
-    path('api/artigos/', include(artigos_router.urls)),
+    # path('api/artigos/', include(artigos_router.urls)),
     path('api/artigos/categoria/<str:category>', ArtigoByCategoryViewSet.as_view()),
     path('api/artigos/frontpage/', ArtigoFrontViewSet.as_view()),
     path('api/artigos/titulo/<str:artigo>', ArtigoContentViewSet.as_view()),
