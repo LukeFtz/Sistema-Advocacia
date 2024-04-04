@@ -112,8 +112,11 @@ class ArtigoFrontViewSet(APIView):
                 categories_articles=ArtigosCategoryList(category.nome,'/media/' + getIcon['icone'],toList)
                 # responseData.append(front_data)
                 responseData.append(categories_articles)
+            print(responseData)
             response = ArtigoByCategorySerializer(responseData,many=True).data
+            print(response)
             return Response(response)
             # return Response(responseData)
         except Exception:
+            print(Exception)
             return Response(None)

@@ -4,8 +4,6 @@ import artigos from "public/svg/articles.svg";
 import Image from "next/image";
 import ArtigosList from "./ArtigosList";
 
-// import { Container } from './styles';
-
 const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
   if (!data) return <div />;
