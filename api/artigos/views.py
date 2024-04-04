@@ -60,11 +60,11 @@ class ArtigoByCategoryViewSet(APIView):
                     aux_pagination['next']=paginator_obj.next_page_number()
                 else:
                     aux_pagination['next'] = None
-                # aux_pagination['current']=requested_page
-                # aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
-                # _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
-                #                              ,aux_pagination['range']).getDict)
-                # articles_dict=[]
+                aux_pagination['current']=requested_page
+                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
+                _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
+                                             ,aux_pagination['range']).getDict)
+                articles_dict=[]
                 # for item in articles_serializer:
                 #     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
                 #     articles_dict.append(_item)
