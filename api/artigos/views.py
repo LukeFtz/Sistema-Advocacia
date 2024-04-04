@@ -68,7 +68,7 @@ class ArtigoByCategoryViewSet(APIView):
                 for item in articles_serializer:
                     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
                     articles_dict.append(_item)
-                # generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
+                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
                 # general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
                 # return Response(general_serializer)
             return Response({"general_serializer":"Test"})
