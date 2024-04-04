@@ -38,39 +38,39 @@ class ArtigoByCategoryViewSet(APIView):
             for item in model_category_list:
                 item['icone']='/media/'+item['icone']
             PAGE_SIZE = PAGE_PAGINATION_SIZE
-            # if (model_category):
-            #     list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
-            #     aux_data=[]
-            #     for item in list_items:
-            #         item['imagem'] = '/media/'+item['imagem']
-            #         aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
-            #     query_set = aux_data
-            #     paginator = Paginator(query_set, PAGE_SIZE)
-            #     icon=Categoria.objects.filter(nome=category).values('icone').first()
-            #     _icon='/media/'+icon['icone']
-            #     page_data = paginator.page(requested_page)
-            #     articles_serializer = ArtigoSerializer(page_data, many=True).data
-            #     aux_pagination={}
-            #     paginator_obj=paginator.page(requested_page)
-            #     if paginator_obj.has_previous():
-            #         aux_pagination['prev']=paginator_obj.previous_page_number()
-            #     else:
-            #         aux_pagination['prev'] = None
-            #     if paginator_obj.has_next():
-            #         aux_pagination['next']=paginator_obj.next_page_number()
-            #     else:
-            #         aux_pagination['next'] = None
-            #     aux_pagination['current']=requested_page
-            #     aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
-            #     _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
-            #                                  ,aux_pagination['range']).getDict)
-            #     articles_dict=[]
-            #     for item in articles_serializer:
-            #         _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
-            #         articles_dict.append(_item)
-            #     generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
-            #     general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
-            #     return Response(general_serializer)
+            if (model_category):
+                list_items = Artigo.objects.filter(categoria=model_category).values('id', 'titulo', 'imagem').order_by('id').reverse()
+                aux_data=[]
+                for item in list_items:
+                    item['imagem'] = '/media/'+item['imagem']
+                    aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
+                query_set = aux_data
+                paginator = Paginator(query_set, PAGE_SIZE)
+                icon=Categoria.objects.filter(nome=category).values('icone').first()
+                _icon='/media/'+icon['icone']
+                page_data = paginator.page(requested_page)
+                articles_serializer = ArtigoSerializer(page_data, many=True).data
+                aux_pagination={}
+                paginator_obj=paginator.page(requested_page)
+                if paginator_obj.has_previous():
+                    aux_pagination['prev']=paginator_obj.previous_page_number()
+                else:
+                    aux_pagination['prev'] = None
+                if paginator_obj.has_next():
+                    aux_pagination['next']=paginator_obj.next_page_number()
+                else:
+                    aux_pagination['next'] = None
+                aux_pagination['current']=requested_page
+                aux_pagination['range']=paginator.get_elided_page_range(number=int(requested_page),on_each_side=3)
+                _pagination=(PaginationClass(aux_pagination['prev'],aux_pagination['next'],aux_pagination['current']
+                                             ,aux_pagination['range']).getDict)
+                articles_dict=[]
+                for item in articles_serializer:
+                    _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
+                    articles_dict.append(_item)
+                generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
+                general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
+                return Response(general_serializer)
             return Response({"general_serializer":"Test"})
         except Exception as e:
             Response(None)
