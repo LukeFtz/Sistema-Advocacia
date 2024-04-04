@@ -12,6 +12,7 @@ const Page: React.FC<{
   params: { article: string };
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
+  console.log(data);
   if (!data) return <div />;
   return (
     <div className="">
