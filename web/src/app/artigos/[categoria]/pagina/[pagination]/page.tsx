@@ -15,6 +15,7 @@ const Page: React.FC<{
     page = "1";
   }
   const data = await getArtigosCategoryList(params.categoria, page);
+  console.log(data);
   if (!data) return <div />;
   return (
     <div className="w-full">
