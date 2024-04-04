@@ -45,9 +45,9 @@ class ArtigoByCategoryViewSet(APIView):
                     item['imagem'] = '/media/'+item['imagem']
                     aux_data.append(ArtigosList(item['id'], item['titulo'], item['imagem']))
                 query_set = aux_data
-                # paginator = Paginator(query_set, PAGE_SIZE)
-                # icon=Categoria.objects.filter(nome=category).values('icone').first()
-                # _icon='/media/'+icon['icone']
+                paginator = Paginator(query_set, PAGE_SIZE)
+                icon=Categoria.objects.filter(nome=category).values('icone').first()
+                _icon='/media/'+icon['icone']
                 # page_data = paginator.page(requested_page)
                 # articles_serializer = ArtigoSerializer(page_data, many=True).data
                 # aux_pagination={}
