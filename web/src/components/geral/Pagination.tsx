@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { pagination, paginationComponent } from "../../../utilities/types";
+import { paginationComponent } from "@/utilities/types";
 import Button from "./Button";
 import Link from "next/link";
 

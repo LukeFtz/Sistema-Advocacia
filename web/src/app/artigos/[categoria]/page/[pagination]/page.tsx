@@ -1,7 +1,7 @@
 import React from "react";
-import { getArtigosCategoryList } from "../../../../../utilities/requests/layoutRequests";
+import { getArtigosCategoryList } from "@/utilities/requests/layoutRequests";
 import Image from "next/image";
-import Pagination from "../../../../components/geral/Pagination";
+import Pagination from "@/components/geral/Pagination";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 import Link from "next/link";
 
@@ -97,7 +97,7 @@ const Page: React.FC<{
         <div className="py-5">
           <Pagination
             paginacao={data.paginacao}
-            path={"/artigos/" + params.categoria + "/"}
+            path={"/artigos/page/" + params.categoria + "/"}
           />
         </div>
         <div className="mb-5">
