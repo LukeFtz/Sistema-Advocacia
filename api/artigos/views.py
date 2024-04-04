@@ -69,7 +69,7 @@ class ArtigoByCategoryViewSet(APIView):
                     _item={'id':item['id'],'titulo':item['titulo'],'imagem':item['imagem']}
                     articles_dict.append(_item)
                 generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
-                general_serializer = ArtigoGeneralSerializer(generalpage,many=True).data
+                general_serializer = ArtigoGeneralSerializer(generalpage).data
                 # return Response(general_serializer)
             return Response({"general_serializer":"Test"})
         except Exception as e:
