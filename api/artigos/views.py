@@ -97,9 +97,9 @@ class ArtigoContentViewSet(APIView):
 
 class ArtigoFrontViewSet(APIView):
     def get(self, request):
-        categories = Categoria.objects.all().order_by('nome')
         responseData=[]
         try:
+            categories = Categoria.objects.all().order_by('nome')
             for category in categories:
                 front_data = {}
                 toList = Artigo.objects.filter(categoria=category).values('id', 'titulo','imagem').order_by('id').reverse()[:3]
@@ -115,7 +115,6 @@ class ArtigoFrontViewSet(APIView):
             print(responseData)
             response = ArtigoByCategorySerializer(responseData,many=True).data
             return Response(response)
-            # return Response(responseData)
         except Exception:
             # raise Exception
             return Response(None)

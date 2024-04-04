@@ -41,8 +41,8 @@ urlpatterns = [
 
     path('api/artigos/', include(artigos_router.urls)),
     path('api/artigos/categoria/<str:category>/', ArtigoByCategoryViewSet.as_view()),
-    path('api/artigos/<str:artigo>', ArtigoContentViewSet.as_view()),
     path('api/artigos/frontpage/', ArtigoFrontViewSet.as_view()),
+    path('api/artigos/titulo/<str:artigo>', ArtigoContentViewSet.as_view()),
 
     path('api/geral/navbar/', NavbarViewSet.as_view()),
     path('api/geral/frontpage/', MainPageFrontViewSet.as_view()),
