@@ -79,7 +79,7 @@ class ArtigoContentViewSet(APIView):
     def get(self, request,artigo=None):
         try:
             model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
-            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
+            # model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
             # autor = User.objects.get(pk=model_article['autor'])
             # for item in model_category:
             #     item['icone']='/media/'+item['icone']
