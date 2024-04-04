@@ -8,7 +8,8 @@ import ArtigosList from "./ArtigosList";
 
 const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
-  if (!data) return <div />;
+  // @ts-ignore: Unreachable code error
+  if (!data || !data.response) return <div />;
   return (
     <div className="flex justify-center flex-col items-center">
       <div className="w-11/12 sm:w-3/5 flex justify-center flex-col">
