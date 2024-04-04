@@ -10,134 +10,139 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
   let thirdDestaques = -1;
   return (
     <div className="w-full my-5">
-      {data
-        .filter((item, _i) => {
-          if (firstDestaques === -1) {
-            firstDestaques = _i;
-          } else if (secondDestaques === -1) {
-            secondDestaques = _i;
-          } else if (thirdDestaques === -1) {
-            thirdDestaques = _i;
-          }
-          return item.name === "Destaques";
-        })
-        .map((_item, index) => (
-          <div className="w-full" key={_item.name}>
-            <h3 className="text-center font-raleway text-3xl my-10">
-              {_item.name}
-            </h3>
-            <div></div>
-            <div className="bg-custom-orange-btn py-3 sm:bg-transparent sm:grid sm:grid-cols-3 gap-5 mt-10">
-              <Link
-                href={
-                  "/artigos/" +
-                  _item.name +
-                  "/artigo/" +
-                  _item.data[firstDestaques].titulo
-                }
-                className="w-11/12 bg-white mx-auto sm:w-full sm:col-span-2 shadow-card-options sm:hover:scale-102 transition-transform flex flex-col"
-              >
-                <div className="h-50h overflow-y-hidden">
-                  <Image
-                    src={
-                      process.env.API_HOST + _item.data[firstDestaques].imagem
-                    }
-                    alt={"Imagem " + _item.data[firstDestaques].titulo}
-                    width={660}
-                    height={441}
-                    sizes="100%"
-                    style={{
-                      width: "100%",
-                      height: "auto",
-                    }}
-                  />
-                </div>
-                <h2 className="font-raleway font-semibold text-center text-2xl my-5">
-                  {_item.data[firstDestaques].titulo}
-                </h2>
-                <div className="font-raleway text-center mb-3 text-lg">
-                  Leia Mais
-                </div>
-              </Link>
-              <div
-                className="w-11/12 mx-auto sm:mx-0 sm:w-full mt-3 sm:mt-0 snap-x snap-proximity 
-                overflow-x-scroll sm:snap-none sm:overflow-x-visible
-                flex sm:flex-col justify-between gap-x-2 sm:gap-x-none sm:gap-y-5"
-              >
+      {data.length > 0 ? (
+        data
+          .filter((item, _i) => {
+            if (firstDestaques === -1) {
+              firstDestaques = _i;
+            } else if (secondDestaques === -1) {
+              secondDestaques = _i;
+            } else if (thirdDestaques === -1) {
+              thirdDestaques = _i;
+            }
+            return item.name === "Destaques";
+          })
+          .map((_item, index) => (
+            <div className="w-full" key={_item.name}>
+              <h3 className="text-center font-raleway text-3xl my-10">
+                {_item.name}
+              </h3>
+              <div></div>
+              <div className="bg-custom-orange-btn py-3 sm:bg-transparent sm:grid sm:grid-cols-3 gap-5 mt-10">
                 <Link
                   href={
                     "/artigos/" +
                     _item.name +
                     "/artigo/" +
-                    _item.data[secondDestaques].titulo
+                    _item.data[firstDestaques].titulo
                   }
-                  className="w-mobile-articles sm:w-full shadow-card-options bg-white
-                  snap-always snap-mandator snap-center
-                  sm:hover:scale-102 transition-transform flex flex-col"
+                  className="w-11/12 bg-white mx-auto sm:w-full sm:col-span-2 shadow-card-options sm:hover:scale-102 transition-transform flex flex-col"
                 >
-                  <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden">
+                  <div className="h-50h overflow-y-hidden">
                     <Image
                       src={
-                        process.env.API_HOST +
-                        _item.data[secondDestaques].imagem
+                        process.env.API_HOST + _item.data[firstDestaques].imagem
                       }
-                      alt={"Imagem " + _item.data[secondDestaques].titulo}
+                      alt={"Imagem " + _item.data[firstDestaques].titulo}
                       width={660}
                       height={441}
-                      sizes="100vw"
+                      sizes="100%"
                       style={{
                         width: "100%",
                         height: "auto",
                       }}
                     />
                   </div>
-                  <h2 className="font-raleway font-semibold text-center text-lg sm:text-xl my-2">
-                    {_item.data[secondDestaques].titulo}
+                  <h2 className="font-raleway font-semibold text-center text-2xl my-5">
+                    {_item.data[firstDestaques].titulo}
                   </h2>
-                  <div className="font-raleway text-center mb-1 text-lg">
+                  <div className="font-raleway text-center mb-3 text-lg">
                     Leia Mais
                   </div>
                 </Link>
-                <Link
-                  href={
-                    "/artigos/" +
-                    _item.name +
-                    "/artigo/" +
-                    _item.data[thirdDestaques].titulo
-                  }
-                  className="w-mobile-articles sm:w-full shadow-card-options bg-white sm:hover:scale-102 transition-transform flex flex-col"
+                <div
+                  className="w-11/12 mx-auto sm:mx-0 sm:w-full mt-3 sm:mt-0 snap-x snap-proximity 
+                overflow-x-scroll sm:snap-none sm:overflow-x-visible
+                flex sm:flex-col justify-between gap-x-2 sm:gap-x-none sm:gap-y-5"
                 >
-                  <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden snap-always snap-center">
-                    <Image
-                      src={
-                        process.env.API_HOST + _item.data[thirdDestaques].imagem
-                      }
-                      alt={"Imagem " + _item.data[thirdDestaques].titulo}
-                      width={660}
-                      height={441}
-                      sizes="100vw"
-                      style={{
-                        width: "100%",
-                        height: "auto",
-                      }}
-                    />
-                  </div>
-                  <h2 className="font-raleway font-semibold text-center text-xl my-2">
-                    {_item.data[thirdDestaques].titulo}
-                  </h2>
-                  <div className="font-raleway text-center mb-1 text-lg">
-                    Leia Mais
-                  </div>
+                  <Link
+                    href={
+                      "/artigos/" +
+                      _item.name +
+                      "/artigo/" +
+                      _item.data[secondDestaques].titulo
+                    }
+                    className="w-mobile-articles sm:w-full shadow-card-options bg-white
+                  snap-always snap-mandator snap-center
+                  sm:hover:scale-102 transition-transform flex flex-col"
+                  >
+                    <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden">
+                      <Image
+                        src={
+                          process.env.API_HOST +
+                          _item.data[secondDestaques].imagem
+                        }
+                        alt={"Imagem " + _item.data[secondDestaques].titulo}
+                        width={660}
+                        height={441}
+                        sizes="100vw"
+                        style={{
+                          width: "100%",
+                          height: "auto",
+                        }}
+                      />
+                    </div>
+                    <h2 className="font-raleway font-semibold text-center text-lg sm:text-xl my-2">
+                      {_item.data[secondDestaques].titulo}
+                    </h2>
+                    <div className="font-raleway text-center mb-1 text-lg">
+                      Leia Mais
+                    </div>
+                  </Link>
+                  <Link
+                    href={
+                      "/artigos/" +
+                      _item.name +
+                      "/artigo/" +
+                      _item.data[thirdDestaques].titulo
+                    }
+                    className="w-mobile-articles sm:w-full shadow-card-options bg-white sm:hover:scale-102 transition-transform flex flex-col"
+                  >
+                    <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden snap-always snap-center">
+                      <Image
+                        src={
+                          process.env.API_HOST +
+                          _item.data[thirdDestaques].imagem
+                        }
+                        alt={"Imagem " + _item.data[thirdDestaques].titulo}
+                        width={660}
+                        height={441}
+                        sizes="100vw"
+                        style={{
+                          width: "100%",
+                          height: "auto",
+                        }}
+                      />
+                    </div>
+                    <h2 className="font-raleway font-semibold text-center text-xl my-2">
+                      {_item.data[thirdDestaques].titulo}
+                    </h2>
+                    <div className="font-raleway text-center mb-1 text-lg">
+                      Leia Mais
+                    </div>
+                  </Link>
+                </div>
+              </div>
+              <div className="font-raleway text-center mb-3 text-xl my-10">
+                <Link href={"/artigos/" + _item.name + "/1"}>
+                  Veja Mais Artigos
                 </Link>
               </div>
             </div>
-            <div className="font-raleway text-center mb-3 text-xl my-10">
-              <Link href={"/artigos/" + _item.name + "/1"}>
-                Veja Mais Artigos
-              </Link>
-            </div>
-          </div>
-        ))}
+          ))
+      ) : (
+        <div></div>
+      )}
       <div className="mx-auto w-3/4 my-5 sm:my-16">
         <Image src={horizontalline} alt="Artigo icone" className="w-full" />
       </div>

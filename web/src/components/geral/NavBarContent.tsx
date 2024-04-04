@@ -144,6 +144,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                         width={30}
                         height={30}
                         alt={item.nome}
+                        unoptimized
                       />
                     </div>
                     <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
@@ -154,6 +155,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                         width={40}
                         height={40}
                         alt={item.nome}
+                        unoptimized
                       />
                     </div>
                     <div className="my-auto text-base sm:text-sm lg:text-base">
@@ -189,6 +191,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                         width={30}
                         height={30}
                         alt={item.nome}
+                        unoptimized
                       />
                     </div>
                     <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
@@ -199,6 +202,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                         width={40}
                         height={40}
                         alt={item.nome}
+                        unoptimized
                       />
                     </div>
                     <div className="my-auto text-base sm:text-sm lg:text-base">
@@ -263,6 +267,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                             width={30}
                             height={30}
                             alt={item.nome}
+                            unoptimized
                           />
                         </div>
                         <div className="my-auto">{item.nome}</div>
@@ -293,6 +298,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                             width={30}
                             height={30}
                             alt={item.nome}
+                            unoptimized
                           />
                         </div>
                         <div className="my-auto">{item.nome}</div>
@@ -331,6 +337,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                             width={30}
                             height={30}
                             alt={item.nome}
+                            unoptimized
                           />
                         </div>
                         <div className="my-auto">{item.nome}</div>

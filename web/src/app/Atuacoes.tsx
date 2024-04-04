@@ -66,6 +66,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
                     width: "40%",
                     height: "auto",
                   }}
+                  unoptimized
                 />
               </div>
               <h2
