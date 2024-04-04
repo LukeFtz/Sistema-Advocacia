@@ -71,7 +71,6 @@ class ArtigoByCategoryViewSet(APIView):
                 generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
                 general_serializer = ArtigoGeneralSerializer(generalpage).data
                 return Response(general_serializer)
-            return Response({"general_serializer":"Test"})
         except Exception as e:
             Response(None)
         # raise NotFound(detail="Error 404, data not found", code=404)
@@ -87,8 +86,9 @@ class ArtigoContentViewSet(APIView):
             article=ArtigoMainPage(titulo=model_article['titulo'],descricao=model_article['descricao'],
                                    imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
                                    autor=autor.first_name+" "+autor.last_name,categorias=model_category)
-            article_serializer = ArtigoMainSerializer(article).data
-            return Response(article_serializer)
+            # article_serializer = ArtigoMainSerializer(article).data
+            # return Response(article_serializer)
+            return Response({"general_serializer":"Test"})
         except Exception as e:
             print(e)
             return Response(None)
