@@ -35,6 +35,7 @@ const ListAtuacoes: React.FC<{ data: iconItems[] }> = ({ data }) => {
                         width: "30%",
                         height: "auto",
                       }}
+                      unoptimized
                     />
                   )}
                 </div>

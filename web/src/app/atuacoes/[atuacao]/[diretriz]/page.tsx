@@ -33,6 +33,7 @@ const Diretriz: React.FC<{
               width: "100%",
               height: "auto",
             }}
+            unoptimized
           />
         </div>
         <div className="sm:w-3/4">

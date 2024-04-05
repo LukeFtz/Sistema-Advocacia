@@ -34,6 +34,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                     width: "100%",
                     height: "auto",
                   }}
+                  unoptimized
                 />
               </div>
               <h1 className="font-bebas_neue text-4xl sm:text-5xl mt-5">
@@ -50,6 +51,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                 width: "100%",
                 height: "auto",
               }}
+              unoptimized
             />
           </div>
           <div className="w-full flex justify-center">
@@ -105,6 +107,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                     width: "100%",
                     height: "auto",
                   }}
+                  unoptimized
                 />
               </div>
               <div className="visible relative sm:hidden h-screen">
@@ -119,6 +122,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                     height: "100%",
                     objectFit: "cover",
                   }}
+                  unoptimized
                 />
               </div>
             </div>

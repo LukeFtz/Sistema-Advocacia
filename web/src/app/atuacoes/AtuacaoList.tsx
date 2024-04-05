@@ -71,6 +71,7 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
                   width: "100%",
                   height: "auto",
                 }}
+                unoptimized
               />
             </div>
             <h2 className="font-raleway font-bold text-center sm:text-lg mb-2 sm:mb-5">

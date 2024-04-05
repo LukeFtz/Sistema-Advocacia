@@ -26,6 +26,7 @@ const Page: React.FC<{
             width: "100%",
             height: "auto",
           }}
+          unoptimized
         />
       </div>
       <div className="w-11/12 sm:w-8/12 mx-auto text-center">

@@ -17,6 +17,7 @@ const RenderImageClient: React.FC<{ data: dataContent }> = ({ data }) => {
             width: "100%",
             height: "auto",
           }}
+          unoptimized
         />
         <p className="text-sm font-raleway text-center mt-3">{data.caption}</p>
       </div>

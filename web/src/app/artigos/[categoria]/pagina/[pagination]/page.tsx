@@ -30,6 +30,7 @@ const Page: React.FC<{
             width: "100%",
             height: "auto",
           }}
+          unoptimized
         />
       </div>
       <h2 className="w-full font-raleway text-center text-3xl my-5">
@@ -51,6 +52,7 @@ const Page: React.FC<{
                   width: "100%",
                   height: "auto",
                 }}
+                unoptimized
               />
             </div>
             <h2 className="font-playfair text-xl text-center mt-3">
@@ -79,6 +81,7 @@ const Page: React.FC<{
                         width: "100%",
                         height: "auto",
                       }}
+                      unoptimized
                     />
                   </div>
                   <div className="w-3/5 sm:w-full flex flex-col justify-around">

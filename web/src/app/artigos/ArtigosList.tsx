@@ -50,6 +50,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                       width: "100%",
                       height: "auto",
                     }}
+                    unoptimized
                   />
                 </div>
                 <h2 className="font-raleway font-semibold text-center text-2xl my-5">
@@ -89,6 +90,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                         width: "100%",
                         height: "auto",
                       }}
+                      unoptimized
                     />
                   </div>
                   <h2 className="font-raleway font-semibold text-center text-lg sm:text-xl my-2">
@@ -120,6 +122,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                         width: "100%",
                         height: "auto",
                       }}
+                      unoptimized
                     />
                   </div>
                   <h2 className="font-raleway font-semibold text-center text-xl my-2">
@@ -158,6 +161,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                       alt="Artigo icone"
                       width={75}
                       height={75}
+                      unoptimized
                     />
                   </div>
                   <p className="w-fit text-lg sm:text-2xl font-raleway mx-2 sm:mx-10">
@@ -193,6 +197,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                             width: "100%",
                             height: "auto",
                           }}
+                          unoptimized
                         />
                       </div>
                       <h3 className="font-raleway font-semibold text-center px-2 my-4">

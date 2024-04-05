@@ -19,6 +19,7 @@ const ArticleCategoryList: React.FC<{ data: categoryList[] }> = ({ data }) => {
               width: "100%",
               height: "auto",
             }}
+            unoptimized
           />
         </div>
         <div className="flex flex-col gap-y-1 text-center my-auto">
@@ -37,6 +38,7 @@ const ArticleCategoryList: React.FC<{ data: categoryList[] }> = ({ data }) => {
                 alt={"icone " + item.nome}
                 width={45}
                 height={45}
+                unoptimized
               />
               <p className="font-raleway">{item.nome}</p>
             </Link>
