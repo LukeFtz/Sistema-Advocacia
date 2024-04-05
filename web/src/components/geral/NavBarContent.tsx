@@ -179,7 +179,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
                 {artigo.map((item) => (
                   <Link
-                    href={"/artigos/" + item.nome}
+                    href={"/artigos/" + item.nome + "/pagina/1"}
                     className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
                     key={item.id}
                   >
@@ -321,7 +321,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                   {artigo.map((item) => (
                     <div className="flex flex-col" key={item.id}>
                       <Link
-                        href={"/atuacoes/" + item.nome}
+                        href={"/artigos/" + item.nome + "/pagina/1"}
                         className="flex flex-row gap-4 ms-10 me-10"
                         onClick={() => {
                           toggleAtuacao();
