@@ -36,16 +36,16 @@ class MainPageFrontViewSet(APIView):
             front_data['count'] = count
             front_data['atuacao'] = atuacao
 
-            data = Artigo.objects.all().values('id','titulo','imagem',).order_by('id').reverse()[:3]
+            data = Artigo.objects.all().values('id','titulo','imagem','categoria').order_by('id').reverse()[:3]
 
             for item in data:
-                # article_category=Categoria.objects.filter(id=item['id']).values('nome').first() # Take out this line
+                article_category=Categoria.objects.filter(id=item['categoria']).values('nome').first()
                 item['imagem'] ='/media/' + item['imagem']
                 item['categoria'] = article_category['nome']
 
             response={}
-            # response['atuacao']=front_data
-            # response['artigos']=data
+            response['atuacao']=front_data
+            response['artigos']=data
 
             return Response(response)
         except Exception:
