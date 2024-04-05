@@ -19,7 +19,7 @@ const InitialScreen: React.FC = async () => {
   // });
 
   const frontdata: frontpage | null = await getFrontPage();
-
+  console.log(frontdata);
   // This is fallback Div
 
   if (!frontdata) {

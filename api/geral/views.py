@@ -24,29 +24,30 @@ class NavbarViewSet(APIView):
 
 class MainPageFrontViewSet(APIView):
     def get(self, request):
-        atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
-        # host = os.environ.get('LOCAL_HOST')
+        try:
+            atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
 
-        for item in atuacao:
-            item['icone'] ='/media/' + item['icone']
-            # item['conteudo'] = json.loads(item['conteudo'])
+            # for item in atuacao:
+            #     item['icone'] ='/media/' + item['icone']
+            #
+            # count = AreaAtuacao.objects.all().count()-8
+            # front_data = {}
+            #
+            # front_data['count'] = count
+            # front_data['atuacao'] = atuacao
+            #
+            # data = Artigo.objects.all().values('id','titulo','imagem',).order_by('id').reverse()[:3]
+            #
+            # for item in data:
+            #     article_category=Categoria.objects.filter(id=item['id']).values('nome').first() # Take out this line
+            #     item['imagem'] ='/media/' + item['imagem']
+            #     item['categoria'] = article_category['nome']
 
-        count = AreaAtuacao.objects.all().count()-8
-        front_data = {}
+            response={}
+            # response['atuacao']=front_data
+            # response['artigos']=data
 
-        front_data['count'] = count
-        front_data['atuacao'] = atuacao
-
-        data = Artigo.objects.all().values('id','titulo','imagem',).order_by('id').reverse()[:3]
-
-        for item in data:
-            article_category=Categoria.objects.filter(id=item['id']).values('nome').first() # Take out this line
-            item['imagem'] ='/media/' + item['imagem']
-            item['categoria'] = article_category['nome']
-
-        response={}
-        response['atuacao']=front_data
-        response['artigos']=data
-
-        return Response(response)
+            return Response(response)
+        except Exception:
+            return  Response(None)
         # return Response(front_data)
