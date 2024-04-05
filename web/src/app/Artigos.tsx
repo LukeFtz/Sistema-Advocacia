@@ -53,6 +53,7 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
                     width: "100%",
                     height: "auto",
                   }}
+                  unoptimized
                 />
               </div>
               <div className="h-36 sm:h-28 lg:h-36 xl:hidden overflow-y-hidden w-mobile-articles sm:w-full">
@@ -66,6 +67,7 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
                     width: "100%",
                     height: "auto",
                   }}
+                  unoptimized
                 />
               </div>
               <h3 className="text-center font-raleway font-semibold text-lg sm:text-sm lg:text-base xl:text-lg my-3">
