@@ -21,23 +21,67 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
 
   return (
     <div className="w-screen h-screen overflow-x-hidden">
-      <motion.div
-        style={{ x: tittleValueX, rotate: DEFAULT_ROTATE }}
-        className="w-105rem h-28rem bg-dark-blue absolute rounded-full left-0 flex items-center justify-center mt-32"
-      >
-        <h1 className="text-7xl me-64 text-center font-bebas_neue text-white rotate-150">
-          Sobre Nós
-        </h1>
-      </motion.div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ x: tittleValueX, rotate: DEFAULT_ROTATE }}
+          className="w-10/12 h-2/5 bg-dark-blue absolute rounded-full left-0 flex items-center justify-center mt-32"
+        >
+          <h1 className="text-7xl me-64 text-center font-bebas_neue text-white rotate-150">
+            Sobre Nós
+          </h1>
+        </motion.div>
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-2/12 h-5/100 bg-custom-orange absolute rounded-full left-0 mt-36"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-4/12 h-1/6 bg-custom-orange absolute rounded-full left-0 ms-32 mt-100"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-4/12 h-1/6 bg-custom-orange absolute rounded-full left-0 ms-32 mt-100"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-4/12 h-1/6 bg-custom-orange absolute rounded-full left-0 ms-110 mt-72"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-4/12 h-1/6 bg-dark-blue absolute rounded-full left-0 ms-105 mt-32"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-4/12 h-1/6 bg-dark-blue absolute rounded-full left-0 ms-120"
+        />
+      </div>
+      <div className="absolute w-screen h-screen">
+        <motion.div
+          style={{ rotate: DEFAULT_ROTATE }}
+          className="w-2/12 h-5/100 bg-custom-orange absolute rounded-full left-0 ms-120"
+        />
+      </div>
       <motion.div
         style={{ x: photoValueX, rotate: PHOTO_ROTATE }}
-        className="w-97rem overflow-hidden ps-10 h-128 absolute rounded-full right-0 flex items-end"
+        className="w-10/12 h-55/100 overflow-hidden ps-10 absolute rounded-full right-0 flex items-end shadow-large"
       >
         <div className="absolute w-full">
           <Image
             src={about_us_img}
             alt=""
-            className="rotate-134neg"
+            className="rotate-134neg pe-40"
             width={1200}
             height={800}
             sizes="100%"

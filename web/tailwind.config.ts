@@ -11,7 +11,7 @@ const config: Config = {
       backgroundImage: {
         "home-bg": "url('../../public/geral/predio.jpg')",
         "home-bg-mobile": "url('../../public/geral/predioMobile.jpg')",
-        // "home-line": "url('../../public/svg/line.png')",
+        about_us: "public/geral/about_us.jpg",
       },
       backgroundSize: {
         "fill-width": "100%",
@@ -44,8 +44,13 @@ const config: Config = {
         "negative-large": "-5rem",
         "negative-mob": "-3rem",
         positive: "2rem",
+        "5neg": "5rem",
         "12/100": "12%",
         "10/100": "10%",
+        "100": "30rem",
+        "105": "35rem",
+        "110": "40rem",
+        "120": "50rem",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
@@ -53,6 +58,7 @@ const config: Config = {
         card_btn: "0 4px 10px rgba(0, 0, 0, 0.5)",
         "to-right": "15px 5px 5px rgba(0, 0, 0, 0.25)",
         "to-bottom": "0 10px 5px rgba(0, 0, 0, 0.25)",
+        large: "0 0 50px rgba(0, 0, 0, 0.7)",
       },
       width: {
         "blue-tags": "10%",
@@ -68,6 +74,9 @@ const config: Config = {
         "30h": "30vh",
         "28rem": "28rem",
         "128": "32rem",
+        "55/100": "55%",
+        "10/100": "10%",
+        "5/100": "5%",
       },
       borderRadius: {
         large: "3rem",

@@ -93,7 +93,6 @@ class ArtigoContentViewSet(APIView):
             return Response(None)
         # raise NotFound(detail="Error 404, data not found", code=404)
 
-
 class ArtigoFrontViewSet(APIView):
     def get(self, request):
         responseData=[]
