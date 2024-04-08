@@ -42,6 +42,7 @@ const config: Config = {
         half: "40rem",
         negative: "-2rem",
         "negative-large": "-5rem",
+        "negative-very-large": "-20rem",
         "negative-mob": "-3rem",
         positive: "2rem",
         "5neg": "5rem",
@@ -50,7 +51,9 @@ const config: Config = {
         "100": "30rem",
         "105": "35rem",
         "110": "40rem",
+        "118": "48rem",
         "120": "50rem",
+        "135": "65rem",
       },
       boxShadow: {
         card: "0 0 10px rgba(0, 0, 0, 0.5)",
@@ -87,6 +90,8 @@ const config: Config = {
       rotate: {
         "134neg": "-134deg",
         "150": "150deg",
+        "134": "134deg",
+        "150neg": "-150deg",
       },
     },
   },

@@ -6,6 +6,7 @@ const Page: React.FC = () => {
     <div className="w-screen">
       <div className="w-screen">
         <AboutUsHeader />
+        <div className="w-screen h-screen" />
       </div>
     </div>
   );
