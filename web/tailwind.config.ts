@@ -28,6 +28,7 @@ const config: Config = {
         "text-blue": "#165579",
         disable: "#B6B6B6",
         invert: "#fff6e3",
+        "primary-gray": "#676767",
       },
       fontFamily: {
         bai_jamjuree: ["var(--font-bai_jamjuree)"],
@@ -48,6 +49,7 @@ const config: Config = {
         "5neg": "5rem",
         "12/100": "12%",
         "10/100": "10%",
+        "97": "28rem",
         "100": "30rem",
         "105": "35rem",
         "110": "40rem",
@@ -92,6 +94,9 @@ const config: Config = {
         "150": "150deg",
         "134": "134deg",
         "150neg": "-150deg",
+      },
+      zIndex: {
+        infinty: "2147483648",
       },
     },
   },

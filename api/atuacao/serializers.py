@@ -35,3 +35,7 @@ class DiretrizSerializer(serializers.ModelSerializer):
     class Meta:
         model = Diretrizes
         fields = ['id', 'nome', 'atuacao', 'descricao', 'imagem', 'conteudo']
+
+class AtuacaoSummarySerializer(serializers.Serializer):
+    count = serializers.IntegerField()
+    atuacao = serializers.JSONField()

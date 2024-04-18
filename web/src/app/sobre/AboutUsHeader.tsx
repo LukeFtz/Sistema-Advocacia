@@ -1,8 +1,8 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import about_us_img from "public/geral/about_us.jpg";
 import type { SVGProps } from "react";
-import { animate, motion, useMotionValue } from "framer-motion";
+import { animate, motion, useMotionValue, useScroll } from "framer-motion";
 import Image from "next/image";
 
 const DEFAULT_ROTATE = -150;
@@ -135,7 +135,7 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
   }, []);
 
   return (
-    <div className="w-screen h-screen overflow-x-hidden">
+    <div className="w-screen h-screen overflow-hidden">
       <div className="absolute w-screen h-screen">
         <motion.div
           style={{ x: tittleValueX, rotate: DEFAULT_ROTATE }}
@@ -283,6 +283,7 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
           />
         </div>
       </motion.div>
+      <div className="w-10 h-110"></div>
     </div>
   );
 };

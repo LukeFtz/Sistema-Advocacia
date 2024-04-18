@@ -20,7 +20,7 @@ const Diretriz: React.FC<{
   if (!data) notFound();
 
   return (
-    <div className="w-full">
+    <div className="w-full mt-20">
       <div className="w-full flex items-center flex-col">
         <div className="w-full h-64 sm:h-96 overflow-y-hidden ">
           <Image

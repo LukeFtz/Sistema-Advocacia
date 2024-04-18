@@ -18,7 +18,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   if (!data) notFound();
 
   return (
-    <div className="w-full">
+    <div className="w-full mt-20">
       {process.env.API_HOST && process.env.API_HOST_CLIENT ? (
         <div className="w-full">
           <div className="w-full h-56 sm:h-96 overflow-y-hidden ">

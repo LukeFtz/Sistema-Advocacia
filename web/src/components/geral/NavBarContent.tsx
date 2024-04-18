@@ -77,7 +77,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
   return (
     <div className="w-full">
       <div className="w-full invisible absolute sm:static sm:visible overflow-x-hidden">
-        <div className="w-full h-20 sm:h-14 lg:h-16 xl:h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
+        <div className="w-full h-20 absolute z-infinty sm:h-14 lg:h-16 xl:h-20 text-white bg-dark-blue grid grid-flow-row grid-cols-6">
           <Link href="/" className="mx-8 my-auto w-24">
             <Image src={logo} alt="Logo" />
           </Link>
@@ -124,7 +124,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
         {dropAtuacao && (
           <div
             id="id_areaatuacao_dropdown"
-            className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-50"
+            className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-infinty mt-20"
             onMouseOver={mouseInAtuacaoContent}
             onMouseLeave={mouseOutAtuacaoContent}
           >
@@ -171,7 +171,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
         {dropArtigos && (
           <div
             id="id_artigo_dropdown"
-            className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-50"
+            className="w-full bg-drop-gray py-10 sm:py-5 lg:py-6 xl:py-10 absolute z-infinty mt-20"
             onMouseOver={mouseInArtigosContent}
             onMouseLeave={mouseOutArtigosContent}
           >

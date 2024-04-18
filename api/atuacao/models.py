@@ -74,3 +74,8 @@ class Diretrizes(models.Model):
 
     def __str__(self):
         return self.nome
+
+class AtuacaoSummary:
+    def __init__(self,count,atuacao):
+        self.count = count
+        self.atuacao = atuacao

@@ -1,11 +1,11 @@
 from rest_framework.exceptions import NotFound
 
-from .models import AreaAtuacao, Diretrizes
+from .models import AreaAtuacao, Diretrizes, AtuacaoSummary
 from rest_framework import viewsets
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
-                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer)
+                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer, AtuacaoSummarySerializer)
 from rest_framework.response import Response
 
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
@@ -81,3 +81,25 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
             return Response(data)
 
         raise NotFound(detail="Error 404, data not found", code=404)
+
+class AtuacaoSummaryViewSet(APIView):
+    def get(self, request):
+        try:
+            atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
+
+            for item in atuacao:
+                item['icone'] ='/media/' + item['icone']
+
+            count = AreaAtuacao.objects.all().count()-8
+
+            # atuacao_summary = {}
+            # atuacao_summary['count'] = count
+            # atuacao_summary['atuacao'] = atuacao
+
+            atuacao_model = AtuacaoSummary(count,atuacao)
+            response = AtuacaoSummarySerializer(atuacao_model).data
+
+            return Response(response)
+        except Exception:
+            return  Response(None)
+        # return Response(front_data)
