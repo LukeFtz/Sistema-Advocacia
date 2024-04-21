@@ -35,7 +35,12 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
       <div className="w-full flex flex-col sm:flex-row items-center mt-10">
         <div className="my-auto w-6/12 sm:w-4/12">
           <div className="my-auto">
-            <Image src={atuacao} alt="Artigo icone" className="w-full" />
+            <Image
+              src={atuacao}
+              alt="Artigo icone"
+              className="w-full"
+              priority
+            />
           </div>
         </div>
         <div className="basis-3/4 text-center sm:ms-5">

@@ -65,7 +65,7 @@ const InitialScreen: React.FC = async () => {
   }
 
   return (
-    <div className="w-full mt-20">
+    <div className="w-full sm:mt-20">
       <div className="w-full bg-home-bg-mobile sm:bg-home-bg bg-no-repeat bg-fill-width overflow-x-hidden">
         <div
           className="w-full mt-20 sm:mt-1 lg:mt-0 h-fit xl:h-screen flex flex-col sm:flex-row 

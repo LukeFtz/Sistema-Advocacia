@@ -8,12 +8,17 @@ const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
   if (!data) return <div />;
   return (
-    <div className="flex justify-center flex-col items-center mt-20">
+    <div className="flex justify-center flex-col items-center sm:mt-20">
       <div className="w-11/12 sm:w-3/5 flex justify-center flex-col">
         <div className="w-full flex flex-col sm:flex-row items-center mt-10">
           <div className="my-auto w-6/12 sm:w-4/12">
             <div className="my-auto mx-10">
-              <Image src={artigos} alt="Artigo icone" className="w-full" />
+              <Image
+                src={artigos}
+                alt="Artigo icone"
+                className="w-full"
+                priority
+              />
             </div>
           </div>
           <div className="basis-3/4 text-center sm:ms-5">

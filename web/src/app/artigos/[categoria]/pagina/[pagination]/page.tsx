@@ -17,7 +17,7 @@ const Page: React.FC<{
   const data = await getArtigosCategoryList(params.categoria, page);
   if (!data) return <div />;
   return (
-    <div className="w-full mt-20">
+    <div className="w-full sm:mt-20">
       <h2 className="w-full font-raleway text-center text-3xl my-5">Artigos</h2>
       <div className="w-20 h-20 mx-auto">
         <Image
@@ -31,6 +31,7 @@ const Page: React.FC<{
             height: "auto",
           }}
           unoptimized
+          priority
         />
       </div>
       <h2 className="w-full font-raleway text-center text-3xl my-5">

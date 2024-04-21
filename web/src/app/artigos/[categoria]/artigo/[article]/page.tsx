@@ -14,7 +14,7 @@ const Page: React.FC<{
   const data = await getArticlesMainPage(params.article);
   if (!data) return <div />;
   return (
-    <div className="mt-20">
+    <div className="sm:mt-20">
       <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:mt-5">
         <Image
           src={process.env.API_HOST + data.imagem}
@@ -27,6 +27,7 @@ const Page: React.FC<{
             height: "auto",
           }}
           unoptimized
+          priority
         />
       </div>
       <div className="w-11/12 sm:w-8/12 mx-auto text-center">

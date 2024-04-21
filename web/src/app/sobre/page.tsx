@@ -5,23 +5,24 @@ import ListAtuacoes from "./AtuacaoList";
 import Socios from "./Socios";
 import Image from "next/image";
 import aboutusphrase from "public/svg/aboutusphrase.svg";
+import aboutusphrase_mobile from "public/svg/aboutusphrase_mobile.svg";
 import Contact from "@/components/geral/Contact";
 
 const Page: React.FC = async () => {
   const data = await getAtuacaoSummary();
   return (
-    <div className="w-screen mt-20">
+    <div className="w-screen sm:mt-20">
       <div className="w-screen h-screen ">
         <AboutUsHeader />
       </div>
-      <div className="w-2/3 mx-auto mb-10 flex flex-col gap-y-24">
-        <p className="font-raleway text-center text-2xl text-primary-gray">
+      <div className="w-11/12 sm:w-2/3 mx-auto mb-10 flex flex-col gap-y-24">
+        <p className="font-raleway text-center text-lg sm:text-2xl text-primary-gray">
           Descubra a tranquilidade de ter a nossa equipe de advogados ao seu
           lado. Com ampla expertise e dedicação, estamos prontos para enfrentar
           seus desafios.
         </p>
         <p className="font-bebas_neue text-7xl text-center">Quem somos?</p>
-        <div className="w-10/12 flex flex-col gap-y-3 mx-auto text-justify font-bai_jamjuree">
+        <div className=" sm:w-10/12 flex flex-col gap-y-3 mx-auto text-justify font-bai_jamjuree">
           <p>
             Nascimento & Peixoto Advogados Associados é um escritório de
             advocacia localizado na região central de Brasília, com atuação em
@@ -62,7 +63,15 @@ const Page: React.FC = async () => {
       <div>
         <Socios />
       </div>
-      <div className="w-screen my-10">
+      <div className="sm:hidden w-screen my-10">
+        <Image
+          src={aboutusphrase_mobile}
+          alt="A injustiça num lugar qualquer é uma ameaça à justiça em todo o lugar"
+          className="w-full"
+          unoptimized
+        />
+      </div>
+      <div className="invisible absolute sm:visible sm:relative w-screen my-10">
         <Image
           src={aboutusphrase}
           alt="A injustiça num lugar qualquer é uma ameaça à justiça em todo o lugar"
@@ -70,8 +79,8 @@ const Page: React.FC = async () => {
           unoptimized
         />
       </div>
-      <div className="w-3/4 mx-auto flex items-center mb-20">
-        <div className="flex flex-col w-1/2 text-center gap-y-5">
+      <div className="w-11/12 sm:w-3/4 mx-auto flex flex-col gap-y-5 sm:gap-y-0 sm:flex-row items-center mb-20">
+        <div className="flex flex-col sm:w-1/2 text-center gap-y-5">
           <p className="font-bai_jamjuree text-2xl">
             Não deixe de solucionar seus problemas
           </p>
@@ -81,7 +90,7 @@ const Page: React.FC = async () => {
             dificuldades na resposta eficaz.
           </p>
         </div>
-        <div className="w-2/5">
+        <div className="sm:w-2/5">
           <Contact background={false} />
         </div>
       </div>

@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       backgroundImage: {
         "home-bg": "url('../../public/geral/predio.jpg')",
+        "about_us-bg": "url('../../public/geral/about_us.jpg')",
         "home-bg-mobile": "url('../../public/geral/predioMobile.jpg')",
         about_us: "public/geral/about_us.jpg",
       },
@@ -49,6 +50,7 @@ const config: Config = {
         "5neg": "5rem",
         "12/100": "12%",
         "10/100": "10%",
+        "95": "23rem",
         "97": "28rem",
         "100": "30rem",
         "105": "35rem",
@@ -70,6 +72,7 @@ const config: Config = {
         "mobile-articles": "80vw",
         "97rem": "97rem",
         "105rem": "105rem",
+        aboutus: "80vh",
       },
       height: {
         line: "1px",
@@ -82,6 +85,7 @@ const config: Config = {
         "55/100": "55%",
         "10/100": "10%",
         "5/100": "5%",
+        aboutus: "90vh",
       },
       borderRadius: {
         large: "3rem",
@@ -92,6 +96,12 @@ const config: Config = {
       rotate: {
         "134neg": "-134deg",
         "150": "150deg",
+        "110": "110deg",
+        "20": "20deg",
+        "20neg": "-20deg",
+        "25": "25deg",
+        "25neg": "-25deg",
+        "110neg": "-110deg",
         "134": "134deg",
         "150neg": "-150deg",
       },

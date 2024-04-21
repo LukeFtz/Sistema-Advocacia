@@ -20,7 +20,7 @@ const Diretriz: React.FC<{
   if (!data) notFound();
 
   return (
-    <div className="w-full mt-20">
+    <div className="w-full sm:mt-20">
       <div className="w-full flex items-center flex-col">
         <div className="w-full h-64 sm:h-96 overflow-y-hidden ">
           <Image
@@ -34,6 +34,7 @@ const Diretriz: React.FC<{
               height: "auto",
             }}
             unoptimized
+            priority
           />
         </div>
         <div className="sm:w-3/4">

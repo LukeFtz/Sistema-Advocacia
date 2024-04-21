@@ -7,7 +7,7 @@ const Page: React.FC = async () => {
 
   if (!data) return <div />;
   return (
-    <div className="flex justify-center mt-20">
+    <div className="flex justify-center sm:mt-20">
       <AtuacaoList atuacaoList={data} />
     </div>
   );
