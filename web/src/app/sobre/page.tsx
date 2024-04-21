@@ -15,13 +15,15 @@ const Page: React.FC = async () => {
       <div className="w-screen h-screen ">
         <AboutUsHeader />
       </div>
-      <div className="w-11/12 sm:w-2/3 mx-auto mb-10 flex flex-col gap-y-24">
+      <div className="w-11/12 sm:w-2/3 mx-auto mb-10 mt-negative-large sm:mt-0 flex flex-col gap-y-14 sm:gap-y-24">
         <p className="font-raleway text-center text-lg sm:text-2xl text-primary-gray">
           Descubra a tranquilidade de ter a nossa equipe de advogados ao seu
           lado. Com ampla expertise e dedicação, estamos prontos para enfrentar
           seus desafios.
         </p>
-        <p className="font-bebas_neue text-7xl text-center">Quem somos?</p>
+        <p className="font-bebas_neue text-5xl sm:text-7xl text-center">
+          Quem somos?
+        </p>
         <div className=" sm:w-10/12 flex flex-col gap-y-3 mx-auto text-justify font-bai_jamjuree">
           <p>
             Nascimento & Peixoto Advogados Associados é um escritório de

@@ -11,6 +11,7 @@ const config: Config = {
       backgroundImage: {
         "home-bg": "url('../../public/geral/predio.jpg')",
         "about_us-bg": "url('../../public/geral/about_us.jpg')",
+        "about_us-bg-mob": "url('../../public/geral/about_us_mob.jpg')",
         "home-bg-mobile": "url('../../public/geral/predioMobile.jpg')",
         about_us: "public/geral/about_us.jpg",
       },
