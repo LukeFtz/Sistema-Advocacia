@@ -1,64 +1,34 @@
 "use client";
-import React, { useEffect, useRef } from "react";
-import about_us_img from "public/geral/about_us.jpg";
+import React, { useRef } from "react";
 import type { SVGProps } from "react";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import Image from "next/image";
-
-const DEFAULT_ROTATE = -150;
+import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 const TITLE_DEFAULT = -350;
+
 const INITIAL_ORANGE_X = 59.29;
-const INITIAL_ORANGE_Y = 96;
-// const INITIAL_ORANGE_X_FINAL = 59.29;
-const INITIAL_ORANGE_Y_FINAL = 76;
+const INITIAL_ORANGE_X_1 = 1313.29;
+const INITIAL_ORANGE_X_2 = 1376.39;
+const INITIAL_ORANGE_X_3 = 1015.28;
+const INITIAL_ORANGE_X_4 = 148.235;
+const INITIAL_ORANGE_X_5 = 667.235;
+const INITIAL_ORANGE_X_6 = 994.275;
 
-const INITIAL_ORANGE_X_1 = 1373.29;
-const INITIAL_ORANGE_Y_1 = 259;
-const INITIAL_ORANGE_X_FINAL_1 = 1313.29;
-const INITIAL_ORANGE_Y_FINAL_1 = 239;
+const INITIAL_ORANGE_MOBILE_X = 379.48;
+const INITIAL_ORANGE_MOBILE_X_1 = 365.917;
+const INITIAL_ORANGE_MOBILE_X_2 = 56.593;
+const INITIAL_ORANGE_MOBILE_X_3 = 316.294;
+const INITIAL_ORANGE_MOBILE_X_4 = 77.093;
+const INITIAL_ORANGE_MOBILE_X_5 = 177.316;
+const INITIAL_ORANGE_MOBILE_X_6 = 220.391;
 
-const INITIAL_ORANGE_X_2 = 1436.29;
-const INITIAL_ORANGE_Y_2 = 424;
-const INITIAL_ORANGE_X_FINAL_2 = 1376.39;
-const INITIAL_ORANGE_Y_FINAL_2 = 404;
+const INITIAL_BLUE_X = 651.235;
+const INITIAL_BLUE_X_1 = 984.235;
+const INITIAL_BLUE_X_2 = 1360.23;
+const INITIAL_BLUE_X_3 = 845.235;
 
-const INITIAL_ORANGE_X_3 = 1075;
-const INITIAL_ORANGE_Y_3 = 719;
-const INITIAL_ORANGE_X_FINAL_3 = 1015.28;
-const INITIAL_ORANGE_Y_FINAL_3 = 699;
-
-const INITIAL_ORANGE_X_4 = 208.29;
-const INITIAL_ORANGE_Y_4 = 317;
-const INITIAL_ORANGE_X_FINAL_4 = 148.235;
-const INITIAL_ORANGE_Y_FINAL_4 = 297;
-
-const INITIAL_ORANGE_X_5 = 727.29;
-const INITIAL_ORANGE_Y_5 = 131;
-const INITIAL_ORANGE_X_FINAL_5 = 667.235;
-const INITIAL_ORANGE_Y_FINAL_5 = 111;
-
-const INITIAL_ORANGE_X_6 = 1054.29;
-const INITIAL_ORANGE_Y_6 = 21;
-const INITIAL_ORANGE_X_FINAL_6 = 994.275;
-const INITIAL_ORANGE_Y_FINAL_6 = 1;
-
-const INITIAL_BLUE_X = -48;
-const INITIAL_BLUE_Y = -30;
-
-const DEFAULT_ROTATE_MOBILE = -25;
-const TITLE_DEFAULT_MOBILE = -350;
-const INITIAL_ORANGE_X_MOBILE = 48;
-const INITIAL_ORANGE_Y_MOBILE = 30;
-const INITIAL_BLUE_X_MOBILE = -48;
-const INITIAL_BLUE_Y_MOBILE = -30;
+const INITIAL_BLUE_X_MOBILE = 401.518;
+const INITIAL_BLUE_X_MOBILE_1 = 207.228;
+const INITIAL_BLUE_X_MOBILE_2 = 184.645;
+const INITIAL_BLUE_X_MOBILE_3 = 326.852;
 
 const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
   const ref = useRef(null);
@@ -66,7 +36,6 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
     target: ref,
     offset: ["start end", "end end"],
   });
-  const tittleValueX = useMotionValue<number>(TITLE_DEFAULT);
   const orangeX = useTransform(
     scrollYProgress,
     [0, 1],
@@ -75,166 +44,180 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
       clamp: true,
     }
   );
-  // const orangeX = useSpring(INITIAL_ORANGE_X_FINAL, {
-  //   stiffness: 250,
-  //   damping: 100,
-  //   duration: 0,
-  //   velocity: 100,
-  // });
-  const scrollPrev = useMotionValue<number>(0);
-  const orangeX1 = useSpring(INITIAL_ORANGE_X_FINAL_1);
-  const orangeX2 = useSpring(INITIAL_ORANGE_X_FINAL_2);
-  const orangeX3 = useSpring(INITIAL_ORANGE_X_FINAL_3);
-  const orangeX4 = useSpring(INITIAL_ORANGE_X_FINAL_4);
-  const orangeX5 = useSpring(INITIAL_ORANGE_X_FINAL_5);
-  const orangeX6 = useSpring(INITIAL_ORANGE_X_FINAL_6);
-  const orangeY = useSpring(INITIAL_ORANGE_Y_FINAL);
-  const orangeY1 = useSpring(INITIAL_ORANGE_Y_FINAL_1);
-  const orangeY2 = useSpring(INITIAL_ORANGE_Y_FINAL_2);
-  const orangeY3 = useSpring(INITIAL_ORANGE_Y_FINAL_3);
-  const orangeY4 = useSpring(INITIAL_ORANGE_Y_FINAL_4);
-  const orangeY5 = useSpring(INITIAL_ORANGE_Y_FINAL_5);
-  const orangeY6 = useSpring(INITIAL_ORANGE_Y_FINAL_6);
+  const orangeX1 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_1, INITIAL_ORANGE_X_1 + 180],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX2 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_2, INITIAL_ORANGE_X_2 + 80],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX3 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_3, INITIAL_ORANGE_X_3 + 40],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX4 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_4, INITIAL_ORANGE_X_4 + 100],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX5 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_5, INITIAL_ORANGE_X_5 + 180],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX6 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_X_6, INITIAL_ORANGE_X_6 + 180],
+    {
+      clamp: true,
+    }
+  );
 
-  const blueX = useSpring(INITIAL_BLUE_X);
-  const blueX1 = useSpring(INITIAL_BLUE_X);
-  const blueX2 = useSpring(INITIAL_BLUE_X);
-  const blueX3 = useSpring(INITIAL_BLUE_X);
-  const blueY = useSpring(INITIAL_BLUE_Y);
-  const blueY1 = useSpring(INITIAL_BLUE_Y);
-  const blueY2 = useSpring(INITIAL_BLUE_Y);
-  const blueY3 = useSpring(INITIAL_BLUE_Y);
+  const blueX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X, INITIAL_BLUE_X - 150],
+    {
+      clamp: true,
+    }
+  );
 
-  const orangeX_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX1_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX2_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX3_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX4_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX5_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeX6_mobile = useMotionValue<number>(INITIAL_ORANGE_X);
-  const orangeY_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY1_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY2_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY3_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY4_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY5_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
-  const orangeY6_mobile = useMotionValue<number>(INITIAL_ORANGE_Y);
+  const blueX1 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_1, INITIAL_BLUE_X_1 - 150],
+    {
+      clamp: true,
+    }
+  );
 
-  const blueX_mobile = useMotionValue<number>(INITIAL_BLUE_X);
-  const blueX1_mobile = useMotionValue<number>(INITIAL_BLUE_X);
-  const blueX2_mobile = useMotionValue<number>(INITIAL_BLUE_X);
-  const blueX3_mobile = useMotionValue<number>(INITIAL_BLUE_X);
-  const blueY_mobile = useMotionValue<number>(INITIAL_BLUE_Y);
-  const blueY1_mobile = useMotionValue<number>(INITIAL_BLUE_Y);
-  const blueY2_mobile = useMotionValue<number>(INITIAL_BLUE_Y);
-  const blueY3_mobile = useMotionValue<number>(INITIAL_BLUE_Y);
+  const blueX2 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_2, INITIAL_BLUE_X_2 - 150],
+    {
+      clamp: true,
+    }
+  );
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // if (latest > scrollPrev.get()) {
-    //   orangeX.set(INITIAL_ORANGE_X + latest * 10);
-    //   scrollPrev.set(latest);
-    // } else {
-    //   orangeX.set(INITIAL_ORANGE_X - latest * 10);
-    //   scrollPrev.set(latest);
-    // }
-    console.log("Page scroll: ", scrollYProgress.get());
-  });
+  const blueX3 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_3, INITIAL_BLUE_X_3 - 150],
+    {
+      clamp: true,
+    }
+  );
 
-  // useEffect(() => {
-  //   animate(orangeX, INITIAL_ORANGE_X_FINAL, {
-  //     duration: 0.5,
-  //   });
-  //   animate(orangeY, INITIAL_ORANGE_Y_FINAL, {
-  //     duration: 0.5,
-  //   });
+  const orangeX_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X, INITIAL_ORANGE_MOBILE_X + 50],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX1_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_1, INITIAL_ORANGE_MOBILE_X_1 + 100],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX2_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_2, INITIAL_ORANGE_MOBILE_X_2 + 150],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX3_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_3, INITIAL_ORANGE_MOBILE_X_3 + 5],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX4_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_4, INITIAL_ORANGE_MOBILE_X_4 + 150],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX5_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_5, INITIAL_ORANGE_MOBILE_X_5 + 150],
+    {
+      clamp: true,
+    }
+  );
+  const orangeX6_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_ORANGE_MOBILE_X_6, INITIAL_ORANGE_MOBILE_X_6 + 150],
+    {
+      clamp: true,
+    }
+  );
 
-  //   animate(orangeX1, INITIAL_ORANGE_X_FINAL_1, {
-  //     duration: 0.5,
-  //     delay: 0.5,
-  //   });
-  //   animate(orangeY1, INITIAL_ORANGE_Y_FINAL_1, {
-  //     duration: 0.5,
-  //     delay: 0.5,
-  //   });
-
-  //   animate(orangeX2, INITIAL_ORANGE_X_FINAL_2, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-  //   animate(orangeY2, INITIAL_ORANGE_Y_FINAL_2, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-
-  //   animate(orangeX3, INITIAL_ORANGE_X_FINAL_3, {
-  //     duration: 0.5,
-  //     delay: 0.75,
-  //   });
-  //   animate(orangeY3, INITIAL_ORANGE_Y_FINAL_3, {
-  //     duration: 0.5,
-  //     delay: 0.75,
-  //   });
-
-  //   animate(orangeX4, INITIAL_ORANGE_X_FINAL_4, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-  //   animate(orangeY4, INITIAL_ORANGE_Y_FINAL_4, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-
-  //   animate(orangeX5, INITIAL_ORANGE_X_FINAL_5, {
-  //     duration: 0.5,
-  //     delay: 1.5,
-  //   });
-  //   animate(orangeY5, INITIAL_ORANGE_Y_FINAL_5, {
-  //     duration: 0.5,
-  //     delay: 1.5,
-  //   });
-
-  //   animate(orangeX6, INITIAL_ORANGE_X_FINAL_6, {
-  //     duration: 0.5,
-  //   });
-  //   animate(orangeY6, INITIAL_ORANGE_Y_FINAL_6, {
-  //     duration: 0.5,
-  //   });
-
-  //   // ############################################ Blue ######################################
-  //   animate(blueX, 0, {
-  //     duration: 0.5,
-  //   });
-  //   animate(blueY, 0, {
-  //     duration: 0.5,
-  //   });
-
-  //   animate(blueX1, 0, {
-  //     duration: 0.5,
-  //     delay: 0.5,
-  //   });
-  //   animate(blueY1, 0, {
-  //     duration: 0.5,
-  //     delay: 0.5,
-  //   });
-
-  //   animate(blueX2, 0, {
-  //     duration: 0.5,
-  //     delay: 0.75,
-  //   });
-  //   animate(blueY2, 0, {
-  //     duration: 0.5,
-  //     delay: 0.75,
-  //   });
-
-  //   animate(blueX3, 0, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-  //   animate(blueY3, 0, {
-  //     duration: 0.5,
-  //     delay: 1,
-  //   });
-  // }, []);
+  const blueX_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_MOBILE, INITIAL_BLUE_X_MOBILE - 50],
+    {
+      clamp: true,
+    }
+  );
+  const blueX1_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_MOBILE_1, INITIAL_BLUE_X_MOBILE_1 - 100],
+    {
+      clamp: true,
+    }
+  );
+  const blueX2_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_MOBILE_2, INITIAL_BLUE_X_MOBILE_2 - 100],
+    {
+      clamp: true,
+    }
+  );
+  const blueX3_mobile = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [INITIAL_BLUE_X_MOBILE_3, INITIAL_BLUE_X_MOBILE_3 - 100],
+    {
+      clamp: true,
+    }
+  );
 
   return (
     <div className="relative w-screen h-screen overflow-hidden">
@@ -274,9 +257,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={336.256}
               height={54.62}
               x={orangeX}
-              y={orangeY}
+              y={76}
+              // y={orangeY}
               // x={59.29}
-              // y={76}
               fill="#8E641A"
               rx={27.31}
               transform="rotate(29.976 59.29 76)"
@@ -285,9 +268,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={336.256}
               height={54.62}
               x={orangeX1}
-              y={orangeY1}
+              y={239}
+              // y={orangeY1}
               // x={1313.29}
-              // y={239}
               fill="#8E641A"
               rx={27.31}
               transform="rotate(29.976 1313.29 239)"
@@ -296,9 +279,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={336.256}
               height={118.866}
               x={orangeX2}
-              y={orangeY2}
+              y={404}
+              // y={orangeY2}
               // x={1376.39}
-              // y={404}
               fill="#8E641A"
               rx={59.433}
               transform="rotate(29.976 1376.39 404)"
@@ -307,9 +290,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={200.351}
               height={32.575}
               x={orangeX3}
-              y={orangeY3}
+              y={699}
+              // y={orangeY3}
               // x={1015.28}
-              // y={699}
               fill="#8E641A"
               rx={16.287}
               transform="rotate(29.976 1015.28 699)"
@@ -322,9 +305,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={489.459}
               height={140.57}
               x={orangeX4}
-              y={orangeY4}
+              y={297}
+              // y={orangeY4}
               // x={148.235}
-              // y={297}
               fill="#8E641A"
               rx={70.285}
               transform="rotate(29.976 148.235 297)"
@@ -333,44 +316,44 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={489.459}
               height={140.57}
               x={orangeX5}
-              y={orangeY5}
+              y={111}
+              // y={orangeY5}
               // x={667.235}
-              // y={111}
               fill="#8E641A"
               rx={70.285}
               transform="rotate(29.976 667.235 111)"
             />
-            <rect
+            <motion.rect
               width={489.459}
               height={140.57}
-              x={651.235}
+              x={blueX}
               y={-24}
               fill="#001330"
               rx={70.285}
               transform="rotate(29.976 651.235 -24)"
             />
-            <rect
+            <motion.rect
               width={489.459}
               height={140.57}
-              x={984.235}
+              x={blueX1}
               y={441}
               fill="#001330"
               rx={70.285}
               transform="rotate(29.976 984.235 441)"
             />
-            <rect
+            <motion.rect
               width={489.459}
               height={140.57}
-              x={1360.23}
+              x={blueX2}
               y={43}
               fill="#001330"
               rx={70.285}
               transform="rotate(29.976 1360.23 43)"
             />
-            <rect
+            <motion.rect
               width={489.459}
               height={140.57}
-              x={845.235}
+              x={blueX3}
               y={-121}
               fill="#001330"
               rx={70.285}
@@ -380,9 +363,9 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               width={200.351}
               height={32.575}
               x={orangeX6}
-              y={orangeY6}
+              y={1}
+              // y={orangeY6}
               // x={994.275}
-              // y={1}
               fill="#8E641A"
               rx={16.287}
               transform="rotate(29.976 994.275 1)"
@@ -423,100 +406,100 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
               rx={59.161}
               transform="rotate(70 78.186 -52)"
             />
-            <rect
+            <motion.rect
               width={84.829}
               height={14.345}
-              x={379.48}
+              x={orangeX_mobile}
               y={320}
               fill="#8E641A"
               rx={7.173}
               transform="rotate(70 379.48 320)"
             />
-            <rect
+            <motion.rect
               width={105.501}
               height={29.708}
-              x={365.917}
+              x={orangeX1_mobile}
               y={375}
               fill="#8E641A"
               rx={14.854}
               transform="rotate(70 365.917 375)"
             />
-            <rect
+            <motion.rect
               width={167.634}
               height={39.217}
-              x={401.518}
+              x={blueX_mobile}
               y={248.062}
               fill="#001330"
               rx={19.608}
               transform="rotate(70 401.518 248.062)"
             />
-            <rect
+            <motion.rect
               width={126.352}
               height={14.465}
-              x={56.593}
+              x={orangeX2_mobile}
               y={45}
               fill="#8E641A"
               rx={7.233}
               transform="rotate(70 56.593 45)"
             />
-            <rect
+            <motion.rect
               width={77.473}
               height={10.191}
-              x={316.294}
+              x={orangeX3_mobile}
               y={489.394}
               fill="#8E641A"
               rx={5.095}
               transform="rotate(70 316.294 489.394)"
             />
-            <rect
+            <motion.rect
               width={203.107}
               height={45.789}
-              x={207.228}
+              x={blueX1_mobile}
               y={-33.583}
               fill="#001330"
               rx={22.894}
               transform="rotate(70 207.228 -33.583)"
             />
-            <rect
+            <motion.rect
               width={126.503}
               height={38.693}
-              x={77.093}
+              x={orangeX4_mobile}
               y={242.892}
               fill="#8E641A"
               rx={19.347}
               transform="rotate(70 77.093 242.892)"
             />
-            <rect
+            <motion.rect
               width={120.209}
               height={31.198}
-              x={177.316}
+              x={orangeX5_mobile}
               y={168}
               fill="#8E641A"
               rx={15.599}
               transform="rotate(70 177.316 168)"
             />
-            <rect
+            <motion.rect
               width={145.489}
               height={31.547}
-              x={184.645}
+              x={blueX2_mobile}
               y={120}
               fill="#001330"
               rx={15.599}
               transform="rotate(70 184.645 120)"
             />
-            <rect
+            <motion.rect
               width={167.634}
               height={39.217}
-              x={326.852}
+              x={blueX3_mobile}
               y={372}
               fill="#001330"
               rx={19.608}
               transform="rotate(70 326.852 372)"
             />
-            <rect
+            <motion.rect
               width={74.627}
               height={12.122}
-              x={220.391}
+              x={orangeX6_mobile}
               y={29}
               fill="#8E641A"
               rx={6.061}
@@ -534,7 +517,7 @@ const AboutUsHeader: React.FC = (props: SVGProps<SVGSVGElement>) => {
         sm:right-negative-very-large flex items-end shadow-large rotate-25 sm:rotate-134 right-0"
       >
         <div
-          className="h-aboutus w-screen sm:w-screen sm:h-screen bg-about_us-bg-mob sm:bg-about_us-bg bg-no-repeat absolute sm:relative
+          className="h-aboutus w-screen sm:w-screen sm:h-screen bg-about_us-bg-mob  sm:bg-about_us-bg bg-no-repeat absolute sm:relative
             bg-contain sm:bg-contain rotate-25neg sm:rotate-134neg left-0 scale-150 sm:scale-105"
         />
       </motion.div>
