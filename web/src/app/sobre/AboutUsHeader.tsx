@@ -1,8 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import type { SVGProps } from "react";
-import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
-const TITLE_DEFAULT = -350;
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const INITIAL_ORANGE_X = 59.29;
 const INITIAL_ORANGE_X_1 = 1313.29;

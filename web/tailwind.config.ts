@@ -86,6 +86,7 @@ const config: Config = {
         "55/100": "55%",
         "10/100": "10%",
         "5/100": "5%",
+        "80h": "80vh",
         aboutus: "90vh",
       },
       borderRadius: {

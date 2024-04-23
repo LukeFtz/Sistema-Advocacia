@@ -2,8 +2,6 @@
 import React, { useEffect, useState } from "react";
 import whatsapp from "public/svg/whatsapp.svg";
 import Image from "next/image";
-import { redirect } from "next/navigation";
-import { RedirectType } from "next/dist/client/components/redirect";
 import { CONTACT } from "@/utilities/constants";
 
 const Contact: React.FC<{ background: boolean }> = ({ background }) => {
@@ -147,15 +145,7 @@ const Contact: React.FC<{ background: boolean }> = ({ background }) => {
           >
             Entar Em Contato
           </a>
-          {/* <button
-            onClick={sendWhatsappMsg}
-            className="sm:w-9/12 lg:w-1/2 xl:w-4/5 text-center p-3 bg-green-600/80 hover:bg-green-600 rounded-xl
-                      font-cinzel text-xl sm:text-base xl:text-xl text-white transition-colors hover:cursor-pointer"
-          >
-            Entar Em Contato
-          </button> */}
         </div>
-        {/* </div> */}
       </div>
     );
   }
