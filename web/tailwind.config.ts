@@ -79,6 +79,7 @@ const config: Config = {
         line: "1px",
         "90h": "90vh",
         "50h": "50vh",
+        "60h": "60vh",
         "20h": "20vh",
         "30h": "30vh",
         "28rem": "28rem",

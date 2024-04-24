@@ -81,13 +81,13 @@ const ContactComponent: React.FC = () => {
 
   return (
     <div className="w-full mx-10">
-      <div className="mt-20">
+      <div className="mt-20 flex">
         <p className="font-bai_jamjuree text-3xl flex items-center">
           Fale conosco, retornaremos em até 24h{" "}
-          <div className=" ms-5 w-12">
-            <Image src={whatsapp} alt="whatsapp icone" />
-          </div>
         </p>
+        <div className=" ms-5 w-12">
+          <Image src={whatsapp} alt="whatsapp icone" />
+        </div>
       </div>
       <div className="w-10/12 mx-auto my-10">
         <div className="flex w-full items-center gap-x-5">
