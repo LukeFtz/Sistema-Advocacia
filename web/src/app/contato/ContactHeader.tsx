@@ -4,9 +4,9 @@ import contato from "public/geral/contato.jpg";
 
 const ContactHeader: React.FC = () => {
   return (
-    <div className="w-10/12 h-80h mx-auto mt-32">
-      <div className="w-full h-2/3 bg-dark-blue flex">
-        <div className="w-2/3 h-full ms-10 mt-20">
+    <div className="w-full sm:w-10/12 h-30h sm:h-80h mx-auto sm:mt-32">
+      <div className="w-full sm:w-full h-2/3 sm:h-2/3 bg-dark-blue flex">
+        <div className="w-full sm:w-2/3 h-full ms-3 sm:ms-10 mt-8 sm:mt-20">
           <Image
             src={contato}
             alt="Imagem da página de contato"
@@ -22,7 +22,7 @@ const ContactHeader: React.FC = () => {
           />
         </div>
         <div className="w-1/3 h-full flex items-end">
-          <div className="font-bebas_neue text-white text-8xl">
+          <div className="font-bebas_neue text-white text-lg sm:text-8xl">
             Estamos
             <br />
             prontos
@@ -32,9 +32,9 @@ const ContactHeader: React.FC = () => {
         </div>
       </div>
       <div className="w-full flex">
-        <div className="w-2/3 ms-10" />
+        <div className="w-full sm:w-2/3 sm:ms-10" />
         <div className="w-1/3 h-full flex items-end">
-          <div className="font-bebas_neue text-neutral-700 text-8xl">
+          <div className="font-bebas_neue text-neutral-700 text-lg sm:text-8xl">
             Atender
           </div>
         </div>

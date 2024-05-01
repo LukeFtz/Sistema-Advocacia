@@ -80,20 +80,20 @@ const ContactComponent: React.FC = () => {
   }, [name, number, email, msg]);
 
   return (
-    <div className="w-full mx-10">
-      <div className="mt-20 flex">
-        <p className="font-bai_jamjuree text-3xl flex items-center">
+    <div className="w-full sm:mx-10 overflow-x-hidden">
+      <div className="w-10/12 mx-auto sm:mx-0 mt-5 sm:mt-20 flex">
+        <p className="font-bai_jamjuree sm:text-3xl text-center sm:text-start flex items-center">
           Fale conosco, retornaremos em até 24h{" "}
         </p>
-        <div className=" ms-5 w-12">
+        <div className="ms-5 w-10 sm:w-12">
           <Image src={whatsapp} alt="whatsapp icone" />
         </div>
       </div>
-      <div className="w-10/12 mx-auto my-10">
-        <div className="flex w-full items-center gap-x-5">
-          <div className="flex flex-col w-1/2 gap-y-2 mt-5">
-            <div className="flex items-center gap-x-2">
-              <p className="w-3/12 font-bai_jamjuree text-end">
+      <div className="w-full sm:w-10/12 mx-auto my-3 sm:my-10">
+        <div className="flex flex-col sm:flex-row w-full items-center gap-x-5">
+          <div className="flex flex-col w-11/12 sm:w-1/2 gap-y-3 sm:gap-y-2 mt-5">
+            <div className="flex flex-col sm:flex-row w-full items-center gap-y-1 sm:gap-y-0 sm:gap-x-2">
+              <p className="sm:w-3/12 font-bai_jamjuree text-center sm:text-end">
                 Nome Completo:{" "}
               </p>
               <input
@@ -104,8 +104,10 @@ const ContactComponent: React.FC = () => {
                 required
               />
             </div>
-            <div className="flex items-center gap-x-2">
-              <p className="w-3/12 font-bai_jamjuree text-end">Número: </p>
+            <div className="flex flex-col sm:flex-row items-center gap-y-1 sm:gap-y-0 sm:gap-x-2">
+              <p className="sm:w-3/12 font-bai_jamjuree text-center sm:text-end">
+                Número:{" "}
+              </p>
               <input
                 className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base border border-custom-orange"
                 placeholder="Numero: (xx) xxxxxx-xxxx"
@@ -117,8 +119,10 @@ const ContactComponent: React.FC = () => {
                 required
               />
             </div>
-            <div className="flex items-center gap-x-2">
-              <p className="w-3/12 font-bai_jamjuree text-end">E-mail: </p>
+            <div className="flex flex-col sm:flex-row items-center gap-y-1 sm:gap-y-0 sm:gap-x-2">
+              <p className="sm:w-3/12 font-bai_jamjuree text-center sm:text-end">
+                E-mail:{" "}
+              </p>
               <input
                 className="w-full py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base border border-custom-orange"
                 placeholder="Email: exemplo@exemplo.com"
@@ -129,7 +133,7 @@ const ContactComponent: React.FC = () => {
               />
             </div>
           </div>
-          <div className="flex flex-col w-1/2">
+          <div className="flex flex-col w-11/12 sm:w-1/2 mt-3 sm:mt-0">
             <p className="font-bai_jamjuree text-center w-full">Mensagem: </p>
             <textarea
               className="w-full  py-2 sm:py-1 lg:py-1 xl:py-3 px-5 rounded-2xl text-base sm:text-sm lg:text-base h-32 sm:h-24 lg:h-32 xl:h-40 border border-custom-orange"
@@ -140,7 +144,7 @@ const ContactComponent: React.FC = () => {
             />
           </div>
         </div>
-        <div className="mt-5 w-2/12 mx-auto flex justify-center bg-transparent">
+        <div className="mt-5 sm:w-2/12 mx-auto flex justify-center bg-transparent">
           <a
             href={`https://wa.me/${CONTACT}?text=` + whatsappMsg}
             target="_blank"

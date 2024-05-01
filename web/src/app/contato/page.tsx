@@ -8,42 +8,42 @@ const Page: React.FC = () => {
   return (
     <div className="sm:mt-20 w-screen">
       <ContactHeader />
-      <div className="w-10/12 mx-auto">
-        <p className="font-bai_jamjuree text-5xl ms-32 text-custom-orange">
+      <div className="w-screen sm:w-10/12 mx-auto">
+        <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
           Resposta rápida para
           <br />
           solução do seu
           <br />
           problema
         </p>
-        <div>
+        <div className="w-full">
           <ContactComponent />
         </div>
       </div>
       <div className="w-full">
         <OthersContacts />
       </div>
-      <div className="w-10/12 flex mx-auto items-center">
-        <div className="w-1/2">
-          <p className="font-bai_jamjuree text-3xl text-center">
+      <div className="w-10/12 flex flex-col sm:flex-row mx-auto items-center">
+        <div className="w-full sm:w-1/2 mt-10 sm:mt-0">
+          <p className="font-bai_jamjuree text-xl sm:text-3xl text-start sm:text-center">
             Se prefirir venha ao nosso escritório
           </p>
         </div>
-        <div className="w-1/2 flex flex-col gap-y-5">
-          <p className="font-bai_jamjuree text-center text-2xl">
+        <div className="w-full mt-10 sm:mt-0 sm:w-1/2 flex flex-col gap-y-5">
+          <p className="font-bai_jamjuree text-center font-semibold sm:font-normal sm:text-2xl">
             Estamos localizados no seguinte endereço
           </p>
-          <p className="font-bai_jamjuree text-center text-xl text-neutral-600">
+          <p className="font-bai_jamjuree text-center sm:text-xl text-neutral-600">
             SHS quadra 6 Bloco C, salas 226/227 - Brasil 21 -<br /> Asa Sul,
-            Brasília - DF, 70316-109 <br />
-            Brasília, Distrito Federal BR
+            Brasília - DF, 70316-109 - BR
+            <br />
           </p>
         </div>
       </div>
       <div>
         <WorkingTime />
       </div>
-      <div className="font-bai_jamjuree text-center my-28 text-4xl">
+      <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
         Estamos te aguardando!
       </div>
     </div>
