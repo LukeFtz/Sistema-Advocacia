@@ -106,13 +106,13 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               Artigos
             </Link>
             <Link
-              href={"#"}
+              href={"/sobre"}
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Sobre
             </Link>
             <Link
-              href={"#"}
+              href={"/contato"}
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Contato
@@ -348,7 +348,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
                 </div>
               )}
               <Link
-                href={"#"}
+                href={"/sobre"}
                 className="py-2 ps-5  h-full w-full flex items-center"
               >
                 Sobre
@@ -356,7 +356,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
 
               <Link
-                href={"#"}
+                href={"/contato"}
                 className="py-2 ps-5  h-full w-full flex items-center"
               >
                 Contato

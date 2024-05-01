@@ -44,19 +44,19 @@ const Footer: React.FC = () => {
               <p className="font-raleway text-2xl text-white">Páginas</p>
             </div>
             <div className="flex flex-col gap-y-2">
-              <Link href={"#"} className="font-raleway text-white">
+              <Link href={"/"} className="font-raleway text-white">
                 Início
               </Link>
-              <Link href={"#"} className="font-raleway text-white">
+              <Link href={"/atuacoes"} className="font-raleway text-white">
                 Área de Atuação
               </Link>
-              <Link href={"#"} className="font-raleway text-white">
+              <Link href={"/artigos"} className="font-raleway text-white">
                 Artigos
               </Link>
-              <Link href={"#"} className="font-raleway text-white">
+              <Link href={"/sobre"} className="font-raleway text-white">
                 Sobre
               </Link>
-              <Link href={"#"} className="font-raleway text-white">
+              <Link href={"/contato"} className="font-raleway text-white">
                 Contato
               </Link>
             </div>
@@ -67,18 +67,26 @@ const Footer: React.FC = () => {
               <p className="font-raleway text-2xl text-white">Siga-nos</p>
             </div>
             <div className="flex flex-col gap-y-2 ms-5">
-              <div className="flex flex-row gap-x-2">
+              <Link
+                href={"https://www.facebook.com/nascimentopeixotoadv/"}
+                target="_blank"
+                className="flex flex-row gap-x-2"
+              >
                 <Image
                   width={20}
                   height={21}
                   src={facebook}
                   alt="facebook icon"
                 />
-                <a href={"#"} className="font-raleway text-white">
-                  Facebook
-                </a>
-              </div>
-              <div className="flex flex-row gap-x-2">
+                <p className="font-raleway text-white">Facebook</p>
+              </Link>
+              <Link
+                href={
+                  "https://twitter.com/i/flow/login?redirect_after_login=%2Fnp_advogados"
+                }
+                target="_blank"
+                className="flex flex-row gap-x-2"
+              >
                 <Image
                   width={20}
                   height={21}
@@ -86,22 +94,30 @@ const Footer: React.FC = () => {
                   alt="twitter icon"
                 />
 
-                <a href={"#"} className="font-raleway text-white">
-                  Twitter
-                </a>
-              </div>
-              <div className="flex flex-row gap-x-2">
+                <p className="font-raleway text-white">Twitter</p>
+              </Link>
+              <Link
+                href={
+                  "https://www.instagram.com/nascimentopeixotoadv/?igshid=1b1xe2o4c6td7"
+                }
+                target="_blank"
+                className="flex flex-row gap-x-2"
+              >
                 <Image
                   width={20}
                   height={21}
                   src={instagram}
                   alt="instagram icon"
                 />
-                <a href={"#"} className="font-raleway text-white">
-                  Instagram
-                </a>
-              </div>
-              <div className="flex flex-row gap-x-2 ">
+                <p className="font-raleway text-white">Instagram</p>
+              </Link>
+              <Link
+                href={
+                  "https://www.youtube.com/channel/UC1irDhU1641chYFQ0B39PAw/about?view_as=subscriber"
+                }
+                target="_blank"
+                className="flex flex-row gap-x-2 "
+              >
                 <Image
                   width={20}
                   height={24}
@@ -109,10 +125,8 @@ const Footer: React.FC = () => {
                   alt="youtube icon"
                 />
 
-                <a href={"#"} className="font-raleway text-white">
-                  YouTube
-                </a>
-              </div>
+                <p className="font-raleway text-white">YouTube</p>
+              </Link>
             </div>
           </div>
         </div>
