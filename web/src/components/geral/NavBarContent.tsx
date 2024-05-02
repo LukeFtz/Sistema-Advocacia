@@ -350,6 +350,9 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <Link
                 href={"/sobre"}
                 className="py-2 ps-5  h-full w-full flex items-center"
+                onClick={() => {
+                  dropMobileNavbar();
+                }}
               >
                 Sobre
               </Link>
@@ -358,6 +361,9 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <Link
                 href={"/contato"}
                 className="py-2 ps-5  h-full w-full flex items-center"
+                onClick={() => {
+                  dropMobileNavbar();
+                }}
               >
                 Contato
               </Link>

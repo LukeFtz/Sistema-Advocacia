@@ -148,7 +148,6 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    # "http://nascimentopeixotoadv.com.br",
     "https://nascimentopeixotoadv.com.br",
 ]
 
