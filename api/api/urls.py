@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 
-from geral.views import NavbarViewSet,MainPageFrontViewSet
+from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet
@@ -46,6 +46,7 @@ urlpatterns = [
 
     path('api/geral/navbar/', NavbarViewSet.as_view()),
     path('api/geral/frontpage/', MainPageFrontViewSet.as_view()),
+    path('api/geral/sitemap/', SitemapViewSet.as_view()),
 
     path('api/areaatuacao/', include(atuacao_router.urls)),
     path('api/areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),

@@ -79,3 +79,12 @@ class AtuacaoSummary:
     def __init__(self,count,atuacao):
         self.count = count
         self.atuacao = atuacao
+
+class AtuacaoSitemap:
+    def __init__(self,categoria,atuacao):
+        self.categoria=categoria
+        self.atuacao=atuacao
+    @property
+    def getDict(self):
+        data = {'categoria': self.categoria,'atuacao':self.atuacao}
+        return data

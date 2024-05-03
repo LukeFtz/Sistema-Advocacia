@@ -18,3 +18,8 @@ class NavbarItem:
     @property
     def getImagem(self):
         return self.icone
+
+class Sitemap:
+    def __init__(self,atuacao,artigo):
+        self.atuacao=atuacao
+        self.artigo=artigo

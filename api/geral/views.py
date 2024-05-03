@@ -1,10 +1,11 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from artigos.models import Categoria, Artigo
-from atuacao.models import AreaAtuacao
+from artigos.models import Categoria, Artigo, ArtigosSitemap
+from atuacao.models import AreaAtuacao, Diretrizes, AtuacaoSitemap
 from geral.models import NavbarItem
-from geral.serializers import NarvbarSerializer
+from geral.serializers import NarvbarSerializer, SitemapSerializer
+
 
 class NavbarViewSet(APIView):
     def get(self, request):
@@ -51,3 +52,34 @@ class MainPageFrontViewSet(APIView):
         except Exception:
             return  Response(None)
         # return Response(front_data)
+
+class SitemapViewSet(APIView):
+    def get(self, request):
+        try:
+            category_queryset = Categoria.objects.all()
+            atuacao_queryset = AreaAtuacao.objects.all()
+            article_list = []
+            atuacao_list = []
+
+            serializer_data = {}
+
+            for category in category_queryset:
+                article_queryset = Artigo.objects.filter(categoria=category).order_by('id').reverse()
+                for article in article_queryset:
+                    article_obj = ArtigosSitemap(categoria=category.nome,artigo=article.titulo)
+                    article_list.append(article_obj.getDict)
+
+            for atuacao in atuacao_queryset:
+                diretriz_queryset = Diretrizes.objects.filter(atuacao=atuacao)
+                for diretriz in diretriz_queryset:
+                    diretriz_obj = AtuacaoSitemap(categoria=atuacao.nome,atuacao=diretriz.nome)
+                    atuacao_list.append(diretriz_obj.getDict)
+
+            serializer_data["artigo"]=article_list
+            serializer_data["atuacao"]=atuacao_list
+            sitemap_serializer = SitemapSerializer(serializer_data).data
+
+            return Response(sitemap_serializer)
+        except Exception as e:
+            print(e)
+            return Response({"fail": True})

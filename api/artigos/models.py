@@ -90,3 +90,14 @@ class ArtigoMainPage:
     def getDict(self):
         data={'descricao':self.descricao}
         return data
+
+
+class ArtigosSitemap:
+    def __init__(self,categoria,artigo):
+        self.categoria=categoria
+        self.artigo=artigo
+
+    @property
+    def getDict(self):
+        data = {'categoria': self.categoria,'artigo':self.artigo}
+        return data
