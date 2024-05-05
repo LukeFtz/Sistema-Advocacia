@@ -48,7 +48,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
       <div className="w-11/12 sm:w-full mx-auto grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-3 xl:gap-10 mt-20">
         {layoutData.map((item, index) => (
           <Link
-            href={"/atuacoes/" + item.nome}
+            href={"/atuacoes/" + encodeURIComponent(item.nome)}
             key={item.id}
             className="shadow-card text-center rounded-lg p-5 hover:scale-105 transition-all flex flex-col justify-between"
             onMouseEnter={() => addingHover(index)}

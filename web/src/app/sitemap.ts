@@ -1,7 +1,69 @@
+import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+export async function reqSitemapData() {
+  const data = await getSitemapData();
+  let sitemapData: MetadataRoute.Sitemap = [];
+  if (data) {
+    let urls: string[] = [];
+    data.atuacao.map((item) => {
+      const url =
+        process.env.CLIENT_HOST +
+        "/atuacoes/" +
+        encodeURIComponent(item.categoria) +
+        "/" +
+        encodeURIComponent(item.atuacao);
+      urls = [...urls, url];
+    });
+    data.artigo.map((item) => {
+      const url =
+        process.env.CLIENT_HOST +
+        "/artigos/" +
+        encodeURIComponent(item.categoria) +
+        "/artigo/" +
+        encodeURIComponent(item.artigo);
+      urls = [...urls, url];
+    });
+
+    urls.map((item) => {
+      sitemapData = [
+        ...sitemapData,
+        {
+          url: item,
+          lastModified: new Date(),
+          changeFrequency: "hourly",
+          priority: 1,
+        },
+      ];
+    });
+
+    let urlsCategories: string[] = [];
+
+    data.artigo_cat.map((item) => {
+      const url =
+        process.env.CLIENT_HOST + "/artigos/" + encodeURIComponent(item);
+      urlsCategories = [...urlsCategories, url];
+    });
+    data.atuacoes_cat.map((item) => {
+      const url =
+        process.env.CLIENT_HOST + "/atuacoes/" + encodeURIComponent(item);
+      urlsCategories = [...urlsCategories, url];
+    });
+
+    urlsCategories.map((item) => {
+      sitemapData = [
+        ...sitemapData,
+        {
+          url: item,
+          lastModified: new Date(),
+          changeFrequency: "daily",
+          priority: 0.7,
+        },
+      ];
+    });
+  }
+  sitemapData = [
+    ...sitemapData,
     {
       url: process.env.CLIENT_HOST + "/",
       lastModified: new Date(),
@@ -21,4 +83,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
   ];
+  return sitemapData;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const data = await reqSitemapData();
+  return data;
 }

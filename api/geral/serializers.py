@@ -11,3 +11,9 @@ class SitemapSerializer(serializers.Serializer):
     atuacao = serializers.ListField(
         child=serializers.JSONField()
     )
+    artigo_cat = serializers.ListField(
+        child=serializers.CharField()
+    )
+    atuacoes_cat = serializers.ListField(
+        child=serializers.CharField()
+    )

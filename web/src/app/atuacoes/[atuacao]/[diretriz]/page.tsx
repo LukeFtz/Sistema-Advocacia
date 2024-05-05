@@ -82,7 +82,12 @@ const Diretriz: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-2 my-5">
               {data.diretrizesList.map((item) => (
                 <Link
-                  href={"/atuacoes/" + params.atuacao + "/" + item.nome}
+                  href={
+                    "/atuacoes/" +
+                    encodeURIComponent(params.atuacao) +
+                    "/" +
+                    encodeURIComponent(item.nome)
+                  }
                   key={item.id}
                   className="font-raleway font-bold text-center my-2 hover:text-custom-orange hover:cursor-pointer transition-colors"
                 >

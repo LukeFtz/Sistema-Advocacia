@@ -58,28 +58,24 @@ class SitemapViewSet(APIView):
         try:
             category_queryset = Categoria.objects.all()
             atuacao_queryset = AreaAtuacao.objects.all()
-            article_list = []
-            atuacao_list = []
 
-            serializer_data = {}
+            serializer_data = {"artigo":[],"atuacao":[],'artigo_cat':[],'atuacoes_cat':[]}
 
             for category in category_queryset:
                 article_queryset = Artigo.objects.filter(categoria=category).order_by('id').reverse()
+                serializer_data["artigo_cat"].append(category.nome)
                 for article in article_queryset:
-                    article_obj = ArtigosSitemap(categoria=category.nome,artigo=article.titulo)
-                    article_list.append(article_obj.getDict)
+                    serializer_data["artigo"].append(ArtigosSitemap(categoria=category.nome,artigo=article.titulo).getDict)
 
             for atuacao in atuacao_queryset:
                 diretriz_queryset = Diretrizes.objects.filter(atuacao=atuacao)
+                serializer_data["atuacoes_cat"].append(atuacao.nome)
                 for diretriz in diretriz_queryset:
-                    diretriz_obj = AtuacaoSitemap(categoria=atuacao.nome,atuacao=diretriz.nome)
-                    atuacao_list.append(diretriz_obj.getDict)
+                    serializer_data["atuacao"].append(AtuacaoSitemap(categoria=atuacao.nome,atuacao=diretriz.nome).getDict)
 
-            serializer_data["artigo"]=article_list
-            serializer_data["atuacao"]=atuacao_list
             sitemap_serializer = SitemapSerializer(serializer_data).data
 
             return Response(sitemap_serializer)
         except Exception as e:
             print(e)
-            return Response({"fail": True})
+            return Response(None)

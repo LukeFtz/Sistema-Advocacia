@@ -91,7 +91,6 @@ class ArtigoMainPage:
         data={'descricao':self.descricao}
         return data
 
-
 class ArtigosSitemap:
     def __init__(self,categoria,artigo):
         self.categoria=categoria

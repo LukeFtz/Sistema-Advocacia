@@ -38,9 +38,14 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
         >
           {data.map((item) => (
             <Link
-              href={"/artigos/" + item.categoria + "/artigo/" + item.titulo}
+              href={
+                "/artigos/" +
+                encodeURIComponent(item.categoria) +
+                "/artigo/" +
+                encodeURIComponent(item.titulo)
+              }
               key={item.id}
-              className="bg-white flex flex-col sm:hover:scale-105 transition-all snap-always snap-mandator snap-center"
+              className="bg-white flex flex-col sm:hover:scale-105 transition-all snap-always snap-mandator snap-center justify-between"
             >
               <div className="invisible absolute xl:visible xl:relative h-48 overflow-y-hidden sm:w-full">
                 <Image

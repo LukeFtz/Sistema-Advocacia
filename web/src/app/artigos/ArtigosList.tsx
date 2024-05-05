@@ -68,9 +68,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                 <Link
                   href={
                     "/artigos/" +
-                    _item.name +
+                    encodeURIComponent(_item.name) +
                     "/artigo/" +
-                    _item.data[secondDestaques].titulo
+                    encodeURIComponent(_item.data[secondDestaques].titulo)
                   }
                   className="w-mobile-articles sm:w-full shadow-card-options bg-white
                   snap-always snap-mandator snap-center
@@ -103,9 +103,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                 <Link
                   href={
                     "/artigos/" +
-                    _item.name +
+                    encodeURIComponent(_item.name) +
                     "/artigo/" +
-                    _item.data[thirdDestaques].titulo
+                    encodeURIComponent(_item.data[thirdDestaques].titulo)
                   }
                   className="w-mobile-articles sm:w-full shadow-card-options bg-white sm:hover:scale-102 transition-transform flex flex-col"
                 >
@@ -180,7 +180,10 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                   {item.data.map((artigo) => (
                     <Link
                       href={
-                        "/artigos/" + item.name + "/artigo/" + artigo.titulo
+                        "/artigos/" +
+                        encodeURIComponent(item.name) +
+                        "/artigo/" +
+                        encodeURIComponent(artigo.titulo)
                       }
                       key={artigo.id}
                       className="w-mobile-articles sm:w-full shadow-card-options

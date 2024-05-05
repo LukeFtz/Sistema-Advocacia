@@ -39,7 +39,9 @@ const Page: React.FC<{
       </h2>
       <div className="w-11/12 sm:w-3/5 mx-auto">
         <Link
-          href={`/artigos/${params.categoria}/artigo/${data.artigos[0].titulo}`}
+          href={`/artigos/${encodeURIComponent(
+            params.categoria
+          )}/artigo/${encodeURIComponent(data.artigos[0].titulo)}`}
         >
           <div className="shadow-card-options hover:scale-102 transition-transform">
             <div className="h-30h sm:h-128 overflow-y-hidden">
@@ -67,7 +69,9 @@ const Page: React.FC<{
             if (index !== 0) {
               return (
                 <Link
-                  href={`/artigos/${params.categoria}/artigo/${item.titulo}`}
+                  href={`/artigos/${encodeURIComponent(
+                    params.categoria
+                  )}/artigo/${encodeURIComponent(item.titulo)}`}
                   key={item.id}
                   className="flex sm:flex-col justify-center shadow-card-options hover:scale-102 transition-transform"
                 >

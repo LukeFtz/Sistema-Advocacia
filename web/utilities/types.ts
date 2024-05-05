@@ -62,9 +62,26 @@ export interface iconItems {
   icone: string;
 }
 
+export interface articleSitemapItems {
+  categoria: string;
+  artigo: string;
+}
+
+export interface atuacaoSitemapItems {
+  categoria: string;
+  atuacao: string;
+}
+
 export interface navbarType {
   atuacao: iconItems[];
   artigo: iconItems[];
+}
+
+export interface sitemapType {
+  atuacao: atuacaoSitemapItems[];
+  artigo: articleSitemapItems[];
+  artigo_cat: string[];
+  atuacoes_cat: string[];
 }
 
 export interface atuacaoFrontPage {

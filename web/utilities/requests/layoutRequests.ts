@@ -8,6 +8,7 @@ import {
   articlePage,
   navbarType,
   atuacaoFrontPage,
+  sitemapType,
 } from "../types";
 
 export const getNavbarData = async () => {
@@ -17,6 +18,24 @@ export const getNavbarData = async () => {
         process.env.API_HOST + process.env.NAVBAR_END_POINT
       );
       const json: navbarType = await response.json();
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getSitemapData = async () => {
+  try {
+    if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
+      const response = await fetch(
+        process.env.API_HOST + process.env.SITEMAP_END_POINT
+      );
+      const json: sitemapType = await response.json();
       return json;
     } else {
       console.log("No Server Defined");

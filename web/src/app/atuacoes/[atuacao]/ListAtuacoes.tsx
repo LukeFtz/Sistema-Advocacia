@@ -14,7 +14,7 @@ const ListAtuacoes: React.FC<{ data: iconItems[] }> = ({ data }) => {
           if (index <= 8) {
             return (
               <Link
-                href={"/atuacoes/" + item.nome}
+                href={"/atuacoes/" + encodeURIComponent(item.nome)}
                 key={item.id}
                 className="flex justify-start flex-col 
                  sm:hover:bg-custom-orange py-3 px-2  sm:hover:text-white transition-colors
