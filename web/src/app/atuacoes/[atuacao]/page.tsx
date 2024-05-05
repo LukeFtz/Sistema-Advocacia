@@ -10,6 +10,39 @@ import Contact from "@/components/geral/Contact";
 import ListAtuacoes from "./ListAtuacoes";
 import RenderImage from "@/components/text/RenderImage";
 import RenderLink from "@/components/text/RenderLink";
+import { Metadata } from "next";
+import logo from "public/geral/logo.jpg";
+
+type Props = {
+  params: { atuacao: string };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const data = await getAtuacaoMainPage(params.atuacao);
+
+  if (data) {
+    return {
+      title: data.atuacao.nome,
+      description: "Serviços voltados a " + data.atuacao.nome,
+      openGraph: {
+        images: process.env.API_HOST + data.atuacao.imagem,
+        title: data.atuacao.nome,
+        description: "Serviços voltados a " + data.atuacao.nome,
+      },
+    };
+  }
+
+  return {
+    title: decodeURIComponent(params.atuacao),
+    description: "Serviços voltados a " + decodeURIComponent(params.atuacao),
+    openGraph: {
+      images: logo.src,
+      title: decodeURIComponent(params.atuacao),
+      description:
+        "Serviços voltados à área de" + decodeURIComponent(params.atuacao),
+    },
+  };
+}
 
 const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
   params,

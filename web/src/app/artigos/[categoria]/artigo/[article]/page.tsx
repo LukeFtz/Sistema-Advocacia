@@ -7,12 +7,81 @@ import RenderLink from "@/components/text/RenderLink";
 import RenderCheackList from "@/components/text/RenderCheackList";
 import Image from "next/image";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
+import { Metadata } from "next";
+import logo from "public/geral/logo.jpg";
+import { notFound } from "next/navigation";
+import { NewsArticle, WithContext } from "schema-dts";
+
+type Props = {
+  params: { article: string };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const data = await getArticlesMainPage(params.article);
+
+  if (data) {
+    return {
+      title: data.titulo,
+      description: data.descricao,
+      openGraph: {
+        images: process.env.API_HOST + data.imagem,
+        title: data.titulo,
+        description: data.descricao,
+      },
+    };
+  }
+
+  return {
+    title: decodeURIComponent(params.article),
+    description: decodeURIComponent(params.article) + " leia sobre",
+    openGraph: {
+      images: logo.src,
+      title: decodeURIComponent(params.article),
+      description: decodeURIComponent(params.article) + " leia sobre",
+    },
+  };
+}
 
 const Page: React.FC<{
   params: { article: string };
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
-  if (!data) return <div />;
+  if (!data) notFound();
+
+  const jsonLd: WithContext<NewsArticle> = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: data.titulo,
+    description: data.descricao,
+    image: [process.env.API_HOST + data.imagem],
+    datePublished: "2024-01-05T08:00:00+08:00",
+    dateModified: "2024-02-05T09:20:00+08:00",
+    author: [
+      {
+        "@type": "Person",
+        name: data.autor,
+      },
+    ],
+  };
+
+  // const asdas = {
+  //   "@context": "https://schema.org",
+  //   "@type": "NewsArticle",
+  //   "headline": "Mandado de Segurança em Concurso Público: Quando cabe?",
+  //   "description":
+  //     "“Saiba como utilizar o mandado de segurança para garantir seus direitos em concursos públicos. Conheça as leis envolvidas e as hipóteses de cabimento deste instrumento jurídico, resguardando seus direitos líquidos e certos diante de eventuais irregularidades no processo seletivo.”.",
+  //   "image": "https://www.example.com/catcher-in-the-rye-book-cover.jpg",
+  //   "datePublished": "2024-01-05T08:00:00+08:00",
+  //   "dateModified": "2024-02-05T09:20:00+08:00",
+  //   "author": [{ "@type": "Person", "name": " " }],
+  //   "aggregateRating": {
+  //     "@type": "AggregateRating",
+  //     "ratingValue": "88",
+  //     "bestRating": "100",
+  //     "ratingCount": "20"
+  //   },
+  // };
+
   return (
     <div className="sm:mt-20">
       <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:mt-5">
@@ -64,6 +133,14 @@ const Page: React.FC<{
       <div className="w-11/12 sm:w-7/12 mx-auto mb-5 ">
         <ArticleCategoryList data={data.categorias} />
       </div>
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

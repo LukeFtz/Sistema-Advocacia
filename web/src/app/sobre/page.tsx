@@ -7,6 +7,18 @@ import Image from "next/image";
 import aboutusphrase from "public/svg/aboutusphrase.svg";
 import aboutusphrase_mobile from "public/svg/aboutusphrase_mobile.svg";
 import Contact from "@/components/geral/Contact";
+import logo from "public/geral/logo.jpg";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "NP Advocacia - Sobre Nós",
+  description: "Conheça mais sobre o nosso escritório e sobre nós",
+  openGraph: {
+    images: logo.src,
+    title: "NP Advocacia - Sobre Nós",
+    description: "Conheça mais sobre o nosso escritório e sobre nós",
+  },
+};
 
 const Page: React.FC = async () => {
   const data = await getAtuacaoSummary();

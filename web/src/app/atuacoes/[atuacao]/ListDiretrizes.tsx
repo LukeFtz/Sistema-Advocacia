@@ -7,8 +7,6 @@ import {
 import { returnDiretrizCursor } from "@/utilities/functions/client";
 import Link from "next/link";
 
-// import { Container } from './styles';
-
 const ListDiretrizes: React.FC<diretrizAtuacaoListComponent> = ({
   data,
   atuacao,
@@ -39,12 +37,7 @@ const ListDiretrizes: React.FC<diretrizAtuacaoListComponent> = ({
       {layoutData.length !== 0 ? (
         layoutData.map((item, index) => (
           <Link
-            href={
-              "/atuacoes/" +
-              encodeURIComponent(atuacao) +
-              "/" +
-              encodeURIComponent(item.nome)
-            }
+            href={"/atuacoes/" + atuacao + "/" + encodeURIComponent(item.nome)}
             key={item.id}
             className="shadow-card-options p-1 sm:p-2 flex justify-between flex-col
           sm:hover:scale-105 transition-transform"

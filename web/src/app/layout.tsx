@@ -12,6 +12,7 @@ import {
 } from "next/font/google";
 import Footer from "@/components/geral/Footer";
 import Reviews from "@/components/geral/Reviews";
+import logo from "public/geral/logo.jpg";
 
 const bai_jamjuree = Bai_Jamjuree({
   subsets: ["latin"],
@@ -60,6 +61,11 @@ const noto_sans_display = Noto_Sans_Display({
 export const metadata: Metadata = {
   title: "NP-Advocacia",
   description: "Sempre prestanto a melhor serviço",
+  openGraph: {
+    images: logo.src,
+    title: "NP-Advocacia",
+    description: "Sempre prestanto a melhor serviço",
+  },
 };
 
 export default function RootLayout({

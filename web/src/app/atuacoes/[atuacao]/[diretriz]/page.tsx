@@ -12,6 +12,41 @@ import Contact from "@/components/geral/Contact";
 import Atuacao from "../page";
 import Link from "next/link";
 
+import { Metadata } from "next";
+import logo from "public/geral/logo.jpg";
+
+type Props = {
+  params: { atuacao: string; diretriz: string };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const data = await getDiretrizMainPage(params.atuacao, params.diretriz);
+
+  if (data) {
+    return {
+      title: data.diretriz.nome,
+      description: data.diretriz.descricao,
+      openGraph: {
+        images: process.env.API_HOST + data.diretriz.imagem,
+        title: data.diretriz.nome,
+        description: data.diretriz.descricao,
+      },
+    };
+  }
+
+  return {
+    title: decodeURIComponent(params.diretriz),
+    description:
+      "Especificação do serviço " + decodeURIComponent(params.diretriz),
+    openGraph: {
+      images: logo.src,
+      title: decodeURIComponent(params.diretriz),
+      description:
+        "Especificação do serviço " + decodeURIComponent(params.diretriz),
+    },
+  };
+}
+
 const Diretriz: React.FC<{
   params: { atuacao: string; diretriz: string };
 }> = async ({ params }) => {

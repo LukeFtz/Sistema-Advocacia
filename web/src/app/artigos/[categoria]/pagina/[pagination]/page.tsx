@@ -4,6 +4,25 @@ import Image from "next/image";
 import Pagination from "@/components/geral/Pagination";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 import Link from "next/link";
+import { Metadata, ResolvingMetadata } from "next";
+import logo from "public/geral/logo.jpg";
+import { notFound } from "next/navigation";
+
+type Props = {
+  params: { categoria: string; pagination: string };
+};
+
+export function generateMetadata({ params }: Props): Metadata {
+  return {
+    title: decodeURIComponent(params.categoria) + "-" + params.pagination,
+    description: "Artigos sobre " + decodeURIComponent(params.categoria),
+    openGraph: {
+      images: logo.src,
+      title: params.categoria + "-" + decodeURIComponent(params.pagination),
+      description: "Artigos sobre " + decodeURIComponent(params.categoria),
+    },
+  };
+}
 
 const Page: React.FC<{
   params: { categoria: string; pagination: string };
@@ -15,7 +34,7 @@ const Page: React.FC<{
     page = "1";
   }
   const data = await getArtigosCategoryList(params.categoria, page);
-  if (!data) return <div />;
+  if (!data) notFound();
   return (
     <div className="w-full sm:mt-20">
       <h2 className="w-full font-raleway text-center text-3xl my-5">Artigos</h2>

@@ -2,7 +2,21 @@ import React from "react";
 import ContactHeader from "./ContactHeader";
 import ContactComponent from "./ContactComponent";
 import OthersContacts from "./OthersContacts";
+import logo from "public/geral/logo.jpg";
 import WorkingTime from "./WorkingTime";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "NP Advocacia - Contato",
+  description:
+    "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
+  openGraph: {
+    images: logo.src,
+    title: "NP Advocacia - Contato",
+    description:
+      "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
+  },
+};
 
 const Page: React.FC = () => {
   return (

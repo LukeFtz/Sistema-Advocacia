@@ -3,10 +3,23 @@ import { getArtigosGeneralList } from "@/utilities/requests/layoutRequests";
 import artigos from "public/svg/articles.svg";
 import Image from "next/image";
 import ArtigosList from "./ArtigosList";
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import logo from "public/geral/logo.jpg";
+
+export const metadata: Metadata = {
+  title: "Artigos Advocatícios",
+  description: "Artigos que visam esclarecer temas da advocacia",
+  openGraph: {
+    images: logo.src,
+    title: "Artigos Advocatícios",
+    description: "Artigos que visam esclarecer temas da advocacia",
+  },
+};
 
 const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
-  if (!data) return <div />;
+  if (!data) notFound();
   return (
     <div className="flex justify-center flex-col items-center sm:mt-20">
       <div className="w-11/12 sm:w-3/5 flex justify-center flex-col">
