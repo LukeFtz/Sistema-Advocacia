@@ -10,7 +10,7 @@ import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 import { Metadata } from "next";
 import logo from "public/geral/logo.jpg";
 import { notFound } from "next/navigation";
-import { NewsArticle, WithContext } from "schema-dts";
+import { Article, WithContext } from "schema-dts";
 
 type Props = {
   params: { article: string };
@@ -48,20 +48,26 @@ const Page: React.FC<{
   const data = await getArticlesMainPage(params.article);
   if (!data) notFound();
 
-  const jsonLd: WithContext<NewsArticle> = {
+  const jsonLd: WithContext<Article> = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     headline: data.titulo,
     description: data.descricao,
     image: [process.env.API_HOST + data.imagem],
-    datePublished: "2024-01-05T08:00:00+08:00",
-    dateModified: "2024-02-05T09:20:00+08:00",
+    // datePublished: "2024-01-05T08:00:00+08:00",
+    // dateModified: "2024-02-05T09:20:00+08:00",
     author: [
       {
         "@type": "Person",
         name: data.autor,
       },
     ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "88",
+      bestRating: "100",
+      ratingCount: "20",
+    },
   };
 
   // const asdas = {

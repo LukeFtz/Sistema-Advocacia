@@ -2,8 +2,8 @@ import React from "react";
 import ContactHeader from "./ContactHeader";
 import ContactComponent from "./ContactComponent";
 import OthersContacts from "./OthersContacts";
-import logo from "public/geral/logo.jpg";
 import WorkingTime from "./WorkingTime";
+import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

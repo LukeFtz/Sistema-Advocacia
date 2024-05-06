@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django_editorjs_fields import EditorJsJSONField
 
+from artigos.validators import validate_rating
 from atuacao.validators import validate_icon_extension
 
 
@@ -46,6 +47,11 @@ class Artigo(models.Model):
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
       def __str__(self):
           return self.titulo
+
+class ArticleRating(models.Model):
+    ipaddress = models.GenericIPAddressField(unique=True)
+    rating = models.IntegerField(validators=[validate_rating])
+    article = models.ForeignKey(Artigo, related_name="rating", on_delete=models.CASCADE)
 
 class ArtigosList:
     def __init__(self,id,titulo,imagem):
