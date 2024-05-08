@@ -7,7 +7,8 @@ from rest_framework.pagination import PageNumberPagination
 
 from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
-from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList
+from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
+    ArticleRating
 from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
 from rest_framework import permissions
@@ -80,12 +81,14 @@ class ArtigoContentViewSet(APIView):
         try:
             model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
             model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
+            model_rating = ArticleRating.objects.filter(article=model_article['id']).values('id','rating','article').first()
             autor = User.objects.get(pk=model_article['autor'])
             for item in model_category:
                 item['icone']='/media/'+item['icone']
             article=ArtigoMainPage(titulo=model_article['titulo'],descricao=model_article['descricao'],
                                    imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
-                                   autor=autor.first_name+" "+autor.last_name,categorias=model_category)
+                                   autor=autor.first_name+" "+autor.last_name,categorias=model_category,
+                                   rating=model_rating)
             article_serializer = ArtigoMainSerializer(article).data
             return Response(article_serializer)
         except Exception as e:

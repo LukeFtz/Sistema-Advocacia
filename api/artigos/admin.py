@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Categoria, Artigo
+from .models import Categoria, Artigo, ArticleRating
 
 # class ArtigoAdmin(admin.ModelAdmin):
 #     change_list_template = 'admin/change_list_articles.html'
@@ -22,3 +22,4 @@ from .models import Categoria, Artigo
 
 admin.site.register(Categoria)
 admin.site.register(Artigo)
+admin.site.register(ArticleRating)

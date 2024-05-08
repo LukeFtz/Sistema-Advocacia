@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.db.models import UniqueConstraint
 from django_editorjs_fields import EditorJsJSONField
 
 from artigos.validators import validate_rating
@@ -49,9 +50,14 @@ class Artigo(models.Model):
           return self.titulo
 
 class ArticleRating(models.Model):
-    ipaddress = models.GenericIPAddressField(unique=True)
+    ipaddress = models.GenericIPAddressField()
     rating = models.IntegerField(validators=[validate_rating])
-    article = models.ForeignKey(Artigo, related_name="rating", on_delete=models.CASCADE)
+    article = models.ForeignKey(Artigo, related_name='rating', on_delete=models.CASCADE)
+
+    class meta:
+        constraints = [
+            models.UniqueConstraint(fields=['ipaddress','article'], name='unique_rating')
+        ]
 
 class ArtigosList:
     def __init__(self,id,titulo,imagem):
@@ -84,13 +90,14 @@ class ArtigosCategoryList:
         self.data=data
 
 class ArtigoMainPage:
-    def __init__(self,titulo,descricao,imagem,conteudo,autor,categorias):
+    def __init__(self,titulo,descricao,imagem,conteudo,autor,categorias,rating):
         self.titulo = titulo
         self.descricao = descricao
         self.imagem = imagem
         self.conteudo = conteudo
         self.autor = autor
         self.categorias = categorias
+        self.rating=rating
 
     @property
     def getDict(self):
