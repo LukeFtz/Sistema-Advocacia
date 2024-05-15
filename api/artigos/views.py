@@ -4,6 +4,7 @@ import json
 from django.contrib.auth.models import User
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
+from django.db import IntegrityError
 
 from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
@@ -13,7 +14,7 @@ from rest_framework import viewsets, pagination
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
 from django.core.files.storage import FileSystemStorage
 from django.http import JsonResponse
@@ -85,16 +86,36 @@ class ArtigoContentViewSet(APIView):
             autor = User.objects.get(pk=model_article['autor'])
             for item in model_category:
                 item['icone']='/media/'+item['icone']
-            article=ArtigoMainPage(titulo=model_article['titulo'],descricao=model_article['descricao'],
+            article=ArtigoMainPage(id=model_article['id'],titulo=model_article['titulo'],descricao=model_article['descricao'],
                                    imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
                                    autor=autor.first_name+" "+autor.last_name,categorias=model_category,
                                    rating=model_rating)
-            article_serializer = ArtigoMainSerializer(article).data
+            article_serializer = ArtigoMainSerializer(article).save().data
             return Response(article_serializer)
         except Exception as e:
             print(e)
             return Response(None)
         # raise NotFound(detail="Error 404, data not found", code=404)
+    def post(self, request,artigo):
+        data = request.data
+        article = Artigo.objects.get(id=int(data['id']))
+        rating = ArticleRating(ipaddress=data['ipaddress'], rating=data['rating'], article=article)
+        # serialized_data = ArticleRatingSerializer(rating,data=rating).is_valid().save()
+        
+        # serialized_data = ArticleRatingSerializer(data=rating)
+        # serialized_data.is_valid()
+        # serialized_data.validated_data()
+        # serialized_data.save().data()
+        # return Response(serialized_data)
+        
+        # ArticleRatingSerializer
+        # try:
+        #     ArticleRating.objects.create(ipaddress=data['ipaddress'],rating=data['rating'],article=article)
+        # except IntegrityError as e:
+        #     ArticleRating.objects.update(ipaddress=data['ipaddress'],rating=data['rating'],article=article)
+        # except Exception as e:
+        #     pass
+
 
 class ArtigoFrontViewSet(APIView):
     def get(self, request):

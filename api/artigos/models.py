@@ -50,11 +50,11 @@ class Artigo(models.Model):
           return self.titulo
 
 class ArticleRating(models.Model):
-    ipaddress = models.GenericIPAddressField()
+    ipaddress = models.GenericIPAddressField(unpack_ipv4=True)
     rating = models.IntegerField(validators=[validate_rating])
     article = models.ForeignKey(Artigo, related_name='rating', on_delete=models.CASCADE)
 
-    class meta:
+    class Meta:
         constraints = [
             models.UniqueConstraint(fields=['ipaddress','article'], name='unique_rating')
         ]
@@ -90,7 +90,8 @@ class ArtigosCategoryList:
         self.data=data
 
 class ArtigoMainPage:
-    def __init__(self,titulo,descricao,imagem,conteudo,autor,categorias,rating):
+    def __init__(self,id,titulo,descricao,imagem,conteudo,autor,categorias,rating):
+        self.id = id
         self.titulo = titulo
         self.descricao = descricao
         self.imagem = imagem

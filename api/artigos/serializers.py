@@ -1,7 +1,7 @@
 from rest_framework.fields import DictField, IntegerField
 from rest_framework.utils import json
 
-from .models import Categoria, Artigo, ArtigosGeneralPage
+from .models import Categoria, Artigo, ArtigosGeneralPage, ArticleRating
 from rest_framework import serializers
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
@@ -37,6 +37,7 @@ class ArtigoGeneralSerializer(serializers.Serializer):
 
 
 class ArtigoMainSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
     titulo = serializers.CharField(max_length=200)
     descricao = serializers.CharField(max_length=300)
     imagem = serializers.CharField(max_length=300)
@@ -49,4 +50,51 @@ class ArtigoByCategorySerializer(serializers.Serializer):
     name = serializers.CharField(max_length=80)
     icon = serializers.CharField(max_length=200)
     data = serializers.JSONField()
+
+class ArticleRatingSerializer(serializers.Serializer):
+    ipaddress = serializers.IPAddressField()
+    rating = serializers.IntegerField()
+    article = serializers.PrimaryKeyRelatedField(read_only=True)
+
+    # def to_internal_value(self, data):
+    #     ipaddress = data.values('ipaddress')
+    #     rating = data.values('rating')
+    #     article = data.values('article')
+    #
+    #     # Perform the data validation.
+    #     if not ipaddress:
+    #         raise serializers.ValidationError({
+    #             'ipaddress': 'This field is required.'
+    #         })
+    #     if not rating:
+    #         raise serializers.ValidationError({
+    #             'rating': 'This field is required.'
+    #         })
+    #     if not article:
+    #         raise serializers.ValidationError({
+    #             'article': 'May not be more than 10 characters.'
+    #         })
+    #
+    #     return {
+    #         'ipaddress': ipaddress,
+    #         'rating': int(rating),
+    #         'article': int(article)
+    #     }
+    #
+    # def to_representation(self, instance):
+    #     return {
+    #         'ipaddress': instance.ipaddress,
+    #         'rating': instance.rating,
+    #         'article': instance.article
+    #     }
+
+    def create(self, validated_data):
+        return ArticleRating.objects.create(**validated_data)
+
+    def update(self, instance, validated_data):
+        instance.ipaddress = validated_data.get('ipaddress', instance.ipaddress)
+        instance.rating = validated_data.get('rating', instance.rating)
+        instance.article = validated_data.get('article', instance.article)
+        instance.save()
+        return instance
 
