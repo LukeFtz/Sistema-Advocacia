@@ -1,5 +1,5 @@
 from rest_framework.fields import DictField, IntegerField
-from rest_framework.utils import json
+from django.db.models import Avg
 
 from .models import Categoria, Artigo, ArtigosGeneralPage, ArticleRating
 from rest_framework import serializers
@@ -51,42 +51,46 @@ class ArtigoByCategorySerializer(serializers.Serializer):
     icon = serializers.CharField(max_length=200)
     data = serializers.JSONField()
 
+class ArtigoRatingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Artigo
+        fields = ['id']
+
 class ArticleRatingSerializer(serializers.Serializer):
     ipaddress = serializers.IPAddressField()
-    rating = serializers.IntegerField()
+    rating = serializers.DecimalField(max_digits=2, decimal_places=1)
     article = serializers.PrimaryKeyRelatedField(read_only=True)
 
-    # def to_internal_value(self, data):
-    #     ipaddress = data.values('ipaddress')
-    #     rating = data.values('rating')
-    #     article = data.values('article')
-    #
-    #     # Perform the data validation.
-    #     if not ipaddress:
-    #         raise serializers.ValidationError({
-    #             'ipaddress': 'This field is required.'
-    #         })
-    #     if not rating:
-    #         raise serializers.ValidationError({
-    #             'rating': 'This field is required.'
-    #         })
-    #     if not article:
-    #         raise serializers.ValidationError({
-    #             'article': 'May not be more than 10 characters.'
-    #         })
-    #
-    #     return {
-    #         'ipaddress': ipaddress,
-    #         'rating': int(rating),
-    #         'article': int(article)
-    #     }
-    #
-    # def to_representation(self, instance):
-    #     return {
-    #         'ipaddress': instance.ipaddress,
-    #         'rating': instance.rating,
-    #         'article': instance.article
-    #     }
+    def to_internal_value(self, data):
+        ipaddress = data.ipaddress
+        rating = data.rating
+        article = data.article
+
+        # Perform the data validation.
+        if not ipaddress:
+            raise serializers.ValidationError({
+                'ipaddress': 'This field is required.'
+            })
+        if not rating:
+            raise serializers.ValidationError({
+                'rating': 'This field is required.'
+            })
+        if not article:
+            raise serializers.ValidationError({
+                'article': 'May not be more than 10 characters.'
+            })
+
+        return {
+            'ipaddress': ipaddress,
+            'rating': rating,
+            'article': article
+        }
+
+    def to_representation(self, instance):
+        rating = ArticleRating.objects.filter(article=instance.article).aggregate(Avg("rating", default=0))
+        return {
+            'rating':round(rating['rating__avg'],1)
+        }
 
     def create(self, validated_data):
         return ArticleRating.objects.create(**validated_data)

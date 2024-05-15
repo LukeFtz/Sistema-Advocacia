@@ -96,26 +96,27 @@ class ArtigoContentViewSet(APIView):
             print(e)
             return Response(None)
         # raise NotFound(detail="Error 404, data not found", code=404)
-    def post(self, request,artigo):
+
+class ArtigoRatingViewSet(APIView):
+    def post(self, request):
         data = request.data
         article = Artigo.objects.get(id=int(data['id']))
         rating = ArticleRating(ipaddress=data['ipaddress'], rating=data['rating'], article=article)
-        # serialized_data = ArticleRatingSerializer(rating,data=rating).is_valid().save()
-        
-        # serialized_data = ArticleRatingSerializer(data=rating)
-        # serialized_data.is_valid()
-        # serialized_data.validated_data()
-        # serialized_data.save().data()
-        # return Response(serialized_data)
-        
-        # ArticleRatingSerializer
-        # try:
-        #     ArticleRating.objects.create(ipaddress=data['ipaddress'],rating=data['rating'],article=article)
-        # except IntegrityError as e:
-        #     ArticleRating.objects.update(ipaddress=data['ipaddress'],rating=data['rating'],article=article)
-        # except Exception as e:
-        #     pass
 
+        serialized_data = ArticleRatingSerializer(data=rating)
+        try:
+            ArticleRating.objects.create(ipaddress=data['ipaddress'],rating=data['rating'],article=article)
+            serialized_data.is_valid()
+            serialized_data.validated_data
+            serialized_data.save()
+            return Response(serialized_data.data)
+        except IntegrityError:
+            update = ArticleRating.objects.get(ipaddress=data['ipaddress'], article=article)
+            serialized_data = ArticleRatingSerializer(update, data=rating)
+            serialized_data.is_valid()
+            serialized_data.validated_data
+            serialized_data.save()
+            return Response(serialized_data.data)
 
 class ArtigoFrontViewSet(APIView):
     def get(self, request):

@@ -51,7 +51,7 @@ class Artigo(models.Model):
 
 class ArticleRating(models.Model):
     ipaddress = models.GenericIPAddressField(unpack_ipv4=True)
-    rating = models.IntegerField(validators=[validate_rating])
+    rating = models.DecimalField(validators=[validate_rating],max_digits=2,decimal_places=1)
     article = models.ForeignKey(Artigo, related_name='rating', on_delete=models.CASCADE)
 
     class Meta:

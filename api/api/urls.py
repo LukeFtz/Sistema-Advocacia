@@ -7,7 +7,7 @@ from rest_framework import routers
 from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
-    ArtigoFrontViewSet, ArtigoContentViewSet
+    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet
 from atuacao.views import (AreaAtuacaoViewSet,
                            DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
@@ -43,6 +43,7 @@ urlpatterns = [
     path('api/artigos/categoria/<str:category>', ArtigoByCategoryViewSet.as_view()),
     path('api/artigos/frontpage/', ArtigoFrontViewSet.as_view()),
     path('api/artigos/titulo/<str:artigo>', ArtigoContentViewSet.as_view()),
+    path('api/artigos/avaliacao', ArtigoRatingViewSet.as_view()),
 
     path('api/geral/navbar/', NavbarViewSet.as_view()),
     path('api/geral/frontpage/', MainPageFrontViewSet.as_view()),
