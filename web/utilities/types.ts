@@ -258,4 +258,20 @@ export interface articlePage {
   };
   autor: string;
   categorias: categoryList[];
+  rating: number;
+}
+
+export interface ratingRes {
+  rating: number;
+}
+
+export interface ratingData {
+  article: number;
+  rating: number;
+}
+
+export interface ratingReq {
+  ipaddress: string;
+  article: number;
+  rating: number;
 }

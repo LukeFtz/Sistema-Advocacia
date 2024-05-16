@@ -1,5 +1,8 @@
 import React from "react";
-import { getArticlesMainPage } from "@/utilities/requests/layoutRequests";
+import {
+  getArticlesMainPage,
+  postArticlesRating,
+} from "@/utilities/requests/layoutRequests";
 import RenderHeader from "@/components/text/RenderHeader";
 import RenderParagraph from "@/components/text/RenderParagraph";
 import RenderImage from "@/components/text/RenderImage";
@@ -11,6 +14,7 @@ import { Metadata } from "next";
 import logo from "public/geral/logo.jpg";
 import { notFound } from "next/navigation";
 import { Article, WithContext } from "schema-dts";
+import Rating from "./Rating";
 
 type Props = {
   params: { article: string };
@@ -46,6 +50,7 @@ const Page: React.FC<{
   params: { article: string };
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
+
   if (!data) notFound();
 
   const jsonLd: WithContext<Article> = {
@@ -109,6 +114,9 @@ const Page: React.FC<{
         <h1 className="font-raleway font-bold text-custom-orange text-center my-5 text-3xl">
           {data.titulo}
         </h1>
+        {/* <h1 className="font-raleway font-bold text-custom-orange text-center my-5 text-3xl">
+          {request.headers.get("X-Forwarded-For")}
+        </h1> */}
         <h2 className="font-raleway text-lg text-center mb-3 sm:mb-8">
           {data.descricao}
         </h2>
@@ -116,6 +124,7 @@ const Page: React.FC<{
           {data.autor}
         </p>
       </div>
+      <Rating />
       <div className="w-11/12 sm:w-8/12 col-span-8 mx-auto sm:col-span-5">
         {data.conteudo.blocks.map((item, index) => {
           if (item.type === "Header" && item.data.text && item.data.level) {

@@ -31,9 +31,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
               <Link
                 href={
                   "/artigos/" +
-                  _item.name +
+                  encodeURIComponent(_item.name) +
                   "/artigo/" +
-                  _item.data[firstDestaques].titulo
+                  encodeURIComponent(_item.data[firstDestaques].titulo)
                 }
                 className="w-11/12 bg-white mx-auto sm:w-full sm:col-span-2 shadow-card-options sm:hover:scale-102 transition-transform flex flex-col"
               >

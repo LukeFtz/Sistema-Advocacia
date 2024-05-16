@@ -2,6 +2,7 @@ import copy
 import json
 
 from django.contrib.auth.models import User
+from django.db.models import Avg
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 from django.db import IntegrityError
@@ -82,15 +83,15 @@ class ArtigoContentViewSet(APIView):
         try:
             model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
             model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
-            model_rating = ArticleRating.objects.filter(article=model_article['id']).values('id','rating','article').first()
+            model_rating = ArticleRating.objects.filter(article=model_article['id']).aggregate(Avg("rating", default=0))
             autor = User.objects.get(pk=model_article['autor'])
             for item in model_category:
                 item['icone']='/media/'+item['icone']
             article=ArtigoMainPage(id=model_article['id'],titulo=model_article['titulo'],descricao=model_article['descricao'],
                                    imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
                                    autor=autor.first_name+" "+autor.last_name,categorias=model_category,
-                                   rating=model_rating)
-            article_serializer = ArtigoMainSerializer(article).save().data
+                                   rating=round(model_rating['rating__avg'],1))
+            article_serializer = ArtigoMainSerializer(article).data
             return Response(article_serializer)
         except Exception as e:
             print(e)

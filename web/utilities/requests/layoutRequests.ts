@@ -9,6 +9,9 @@ import {
   navbarType,
   atuacaoFrontPage,
   sitemapType,
+  ratingRes,
+  ratingReq,
+  ratingData,
 } from "../types";
 
 export const getNavbarData = async () => {
@@ -213,6 +216,19 @@ export const getArticlesMainPage = async (article: string) => {
     console.log(error);
     return null;
   }
+};
+
+export const postArticlesRating = async (rating: ratingData) => {
+  const response = await fetch("/api/article/rating", {
+    cache: "no-cache",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(rating),
+    method: "POST",
+  });
+  const json = await response.json();
+  return json;
 };
 
 export const getAtuacaoSummary = async () => {
