@@ -219,16 +219,24 @@ export const getArticlesMainPage = async (article: string) => {
 };
 
 export const postArticlesRating = async (rating: ratingData) => {
-  const response = await fetch("/api/article/rating", {
-    cache: "no-cache",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(rating),
-    method: "POST",
-  });
-  const json = await response.json();
-  return json;
+  if (process.env.NEXT_PUBLIC_CLIENT_HOST) {
+    const response = await fetch(
+      process.env.NEXT_PUBLIC_CLIENT_HOST && "/api/article/rating",
+      {
+        cache: "no-cache",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(rating),
+        method: "POST",
+      }
+    );
+    const json = await response.json();
+    return json;
+  } else {
+    console.log("No Server Defined");
+    return null;
+  }
 };
 
 export const getAtuacaoSummary = async () => {

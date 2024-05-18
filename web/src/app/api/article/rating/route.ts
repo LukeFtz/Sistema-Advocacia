@@ -5,8 +5,9 @@ export async function POST(req: Request) {
   const body: ratingData = await req.json();
   const headersList = headers();
   const ip = headersList.get("x-forwarded-for");
+  console.log(ip);
   const bodyReq: ratingReq = {
-    ipaddress: ip + "",
+    ipaddress: "192.65.15.25",
     article: body.article,
     rating: body.rating,
   };
@@ -24,6 +25,7 @@ export async function POST(req: Request) {
       }
     );
     resData = await response.json();
+    console.log(resData);
   }
   return new Response(resData ? JSON.stringify(resData) : null);
 }
