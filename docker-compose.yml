@@ -61,7 +61,7 @@ services:
   proxy:
     build:
       context: ./proxy
-      dockerfile: Dockerfile
+      dockerfile: dev.Dockerfile
     image: nginx-app
     container_name: nginx
     ports:

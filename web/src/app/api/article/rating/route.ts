@@ -1,10 +1,12 @@
 import { headers } from "next/headers";
 import { ratingData, ratingReq, ratingRes } from "@/utilities/types";
+import { NextRequest } from "next/server";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   const body: ratingData = await req.json();
   const headersList = headers();
-  const ip = headersList.get("x-forwarded-for");
+  const ip = req.headers.get("X-Forwarded-For");
+  // const ip = headers().get("x-forwarded-for");
   console.log(ip);
   const bodyReq: ratingReq = {
     ipaddress: "192.65.15.25",

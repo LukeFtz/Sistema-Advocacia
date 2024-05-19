@@ -101,7 +101,6 @@ class ArtigoContentViewSet(APIView):
 class ArtigoRatingViewSet(APIView):
     def post(self, request):
         data = request.data
-        print(data)
         article = Artigo.objects.get(id=int(data['article']))
         rating = ArticleRating(ipaddress=data['ipaddress'], rating=data['rating'], article=article)
 
