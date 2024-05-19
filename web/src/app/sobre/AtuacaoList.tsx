@@ -1,6 +1,5 @@
 import React from "react";
-import { atuacaoFrontPage, iconItems } from "@/utilities/types";
-import { data } from "autoprefixer";
+import { atuacaoFrontPage } from "@/utilities/types";
 import Image from "next/image";
 import Link from "next/link";
 

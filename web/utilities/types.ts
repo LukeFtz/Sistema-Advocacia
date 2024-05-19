@@ -236,7 +236,8 @@ export interface categoryList {
   icone: string;
 }
 
-export interface articlePage {
+export interface articlePage extends ratingRes {
+  id: number;
   titulo: string;
   descricao: string;
   imagem: string;
@@ -258,11 +259,17 @@ export interface articlePage {
   };
   autor: string;
   categorias: categoryList[];
-  rating: number;
 }
 
 export interface ratingRes {
-  rating: number;
+  rating: {
+    count: number;
+    value: number;
+  };
+}
+
+export interface ratingComponent extends ratingRes {
+  article: number;
 }
 
 export interface ratingData {
@@ -274,4 +281,19 @@ export interface ratingReq {
   ipaddress: string;
   article: number;
   rating: number;
+}
+
+export interface starsNumbers {
+  stars:
+    | "NONE"
+    | "HALF"
+    | "ONE"
+    | "ONE_HALF"
+    | "TWO"
+    | "TWO_HALF"
+    | "THREE"
+    | "THREE_HALF"
+    | "FOUR"
+    | "FOUR_HALF"
+    | "FIVE";
 }

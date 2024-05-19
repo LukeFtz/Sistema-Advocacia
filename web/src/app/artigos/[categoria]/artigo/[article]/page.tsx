@@ -124,7 +124,6 @@ const Page: React.FC<{
           {data.autor}
         </p>
       </div>
-      <Rating />
       <div className="w-11/12 sm:w-8/12 col-span-8 mx-auto sm:col-span-5">
         {data.conteudo.blocks.map((item, index) => {
           if (item.type === "Header" && item.data.text && item.data.level) {
@@ -144,6 +143,9 @@ const Page: React.FC<{
           }
           return <div key={item.data.id} />;
         })}
+      </div>
+      <div className="w-10/12 flex justify-end">
+        <Rating article={data.id} rating={data.rating} />
       </div>
       <div className="w-11/12 sm:w-7/12 mx-auto mb-5 ">
         <ArticleCategoryList data={data.categorias} />

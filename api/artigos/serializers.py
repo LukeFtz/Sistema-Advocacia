@@ -35,7 +35,6 @@ class ArtigoGeneralSerializer(serializers.Serializer):
     paginacao = serializers.JSONField()
     categoryList = serializers.JSONField()
 
-
 class ArtigoMainSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     titulo = serializers.CharField(max_length=200)
@@ -88,8 +87,9 @@ class ArticleRatingSerializer(serializers.Serializer):
 
     def to_representation(self, instance):
         rating = ArticleRating.objects.filter(article=instance.article).aggregate(Avg("rating", default=0))
+        count = ArticleRating.objects.filter(article=instance.article).count()
         return {
-            'rating':round(rating['rating__avg'],1)
+            'rating': {'value':round(rating['rating__avg'], 1),'count': count}
         }
 
     def create(self, validated_data):
