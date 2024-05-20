@@ -56,6 +56,7 @@ const Page: React.FC<{
   const jsonLd: WithContext<Article> = {
     "@context": "https://schema.org",
     "@type": "Article",
+    name: data.titulo,
     headline: data.titulo,
     description: data.descricao,
     image: [process.env.API_HOST + data.imagem],
@@ -69,9 +70,16 @@ const Page: React.FC<{
     ],
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "88",
-      bestRating: "100",
-      ratingCount: "20",
+      itemReviewed: {
+        // "@type": "Organization",
+        "@type": "CreativeWorkSeries",
+        name: data.titulo,
+        // headline: data.titulo,
+        description: data.descricao,
+        image: [process.env.API_HOST + data.imagem],
+      },
+      ratingValue: data.rating.value,
+      ratingCount: data.rating.count,
     },
   };
 

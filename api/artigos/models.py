@@ -46,6 +46,8 @@ class Artigo(models.Model):
       )
       autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
+      created_at = models.DateTimeField(auto_now_add=True)
+      updated_at = models.DateTimeField(auto_now=True)
       def __str__(self):
           return self.titulo
 
