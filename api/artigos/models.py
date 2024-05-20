@@ -92,7 +92,7 @@ class ArtigosCategoryList:
         self.data=data
 
 class ArtigoMainPage:
-    def __init__(self,id,titulo,descricao,imagem,conteudo,autor,categorias,rating):
+    def __init__(self,id,titulo,descricao,imagem,conteudo,autor,categorias,rating,created_at,updated_at):
         self.id = id
         self.titulo = titulo
         self.descricao = descricao
@@ -101,6 +101,8 @@ class ArtigoMainPage:
         self.autor = autor
         self.categorias = categorias
         self.rating=rating
+        self.created_at=created_at
+        self.updated_at=updated_at
 
     @property
     def getDict(self):

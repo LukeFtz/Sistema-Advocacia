@@ -259,6 +259,8 @@ export interface articlePage extends ratingRes {
   };
   autor: string;
   categorias: categoryList[];
+  created_at: string;
+  updated_at: string;
 }
 
 export interface ratingRes {

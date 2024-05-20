@@ -3,18 +3,20 @@
   "@type": "Article",
   "name": "Mandado de Segurança em Concurso Público: Quando cabe",
   "headline": "Mandado de Segurança em Concurso Público: Quando cabe",
-  "description": "descricao",
-  "image": ["http://api:8000/media/artigos/aboutus__BF5UOE4.jpg"],
+  "description": "Direito Bancário, golpe da falsa portabilidade, Advogado suspensão dos descontos, advogado especialista, golpe empréstimo",
+  "image": ["http://api:8000/media/artigos/aboutus__AZtZuIC.jpg"],
+  "datePublished": "2024-05-20T22:51:52.375287Z",
+  "dateModified": "2024-05-20T22:55:30.077969Z",
   "author": [{ "@type": "Person", "name": " " }],
   "aggregateRating": {
     "@type": "AggregateRating",
     "itemReviewed": {
       "@type": "CreativeWorkSeries",
       "name": "Mandado de Segurança em Concurso Público: Quando cabe",
-      "description": "descricao",
-      "image": ["http://api:8000/media/artigos/aboutus__BF5UOE4.jpg"]
+      "description": "Direito Bancário, golpe da falsa portabilidade, Advogado suspensão dos descontos, advogado especialista, golpe empréstimo",
+      "image": ["http://api:8000/media/artigos/aboutus__AZtZuIC.jpg"]
     },
-    "ratingValue": 4.3,
-    "ratingCount": 3
+    "ratingValue": 5,
+    "ratingCount": 1
   }
 }

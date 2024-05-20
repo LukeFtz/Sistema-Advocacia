@@ -60,8 +60,8 @@ const Page: React.FC<{
     headline: data.titulo,
     description: data.descricao,
     image: [process.env.API_HOST + data.imagem],
-    // datePublished: "2024-01-05T08:00:00+08:00",
-    // dateModified: "2024-02-05T09:20:00+08:00",
+    datePublished: data.created_at,
+    dateModified: data.updated_at,
     author: [
       {
         "@type": "Person",

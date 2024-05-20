@@ -82,7 +82,8 @@ class ArtigoContentViewSet(APIView):
     def get(self, request,artigo=None):
         try:
             model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
-            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor','imagem').first()
+            model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor',
+                                                                        'imagem','created_at','updated_at').first()
             model_rating = ArticleRating.objects.filter(article=model_article['id']).aggregate(Avg("rating", default=0))
             rating_count = ArticleRating.objects.filter(article=model_article['id']).count()
             autor = User.objects.get(pk=model_article['autor'])
@@ -91,7 +92,9 @@ class ArtigoContentViewSet(APIView):
             article=ArtigoMainPage(id=model_article['id'],titulo=model_article['titulo'],descricao=model_article['descricao'],
                                    imagem='/media/'+model_article['imagem'],conteudo=model_article['conteudo'],
                                    autor=autor.first_name+" "+autor.last_name,categorias=model_category,
-                                   rating={'value':round(model_rating['rating__avg'], 1),'count':rating_count})
+                                   rating={'value':round(model_rating['rating__avg'], 1),'count':rating_count},
+                                   created_at=model_article['created_at'],updated_at=model_article['updated_at']
+                                   )
             article_serializer = ArtigoMainSerializer(article).data
             return Response(article_serializer)
         except Exception as e:
