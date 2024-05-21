@@ -50,8 +50,8 @@ const Page: React.FC<{
   params: { article: string };
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
-
   if (!data) notFound();
+  const created = new Date(data.created_at);
 
   const jsonLd: WithContext<Article> = {
     "@context": "https://schema.org",
@@ -71,10 +71,9 @@ const Page: React.FC<{
     aggregateRating: {
       "@type": "AggregateRating",
       itemReviewed: {
-        // "@type": "Organization",
         "@type": "CreativeWorkSeries",
         name: data.titulo,
-        // headline: data.titulo,
+        headline: data.titulo,
         description: data.descricao,
         image: [process.env.API_HOST + data.imagem],
       },
@@ -82,24 +81,6 @@ const Page: React.FC<{
       ratingCount: data.rating.count,
     },
   };
-
-  // const asdas = {
-  //   "@context": "https://schema.org",
-  //   "@type": "NewsArticle",
-  //   "headline": "Mandado de Segurança em Concurso Público: Quando cabe?",
-  //   "description":
-  //     "“Saiba como utilizar o mandado de segurança para garantir seus direitos em concursos públicos. Conheça as leis envolvidas e as hipóteses de cabimento deste instrumento jurídico, resguardando seus direitos líquidos e certos diante de eventuais irregularidades no processo seletivo.”.",
-  //   "image": "https://www.example.com/catcher-in-the-rye-book-cover.jpg",
-  //   "datePublished": "2024-01-05T08:00:00+08:00",
-  //   "dateModified": "2024-02-05T09:20:00+08:00",
-  //   "author": [{ "@type": "Person", "name": " " }],
-  //   "aggregateRating": {
-  //     "@type": "AggregateRating",
-  //     "ratingValue": "88",
-  //     "bestRating": "100",
-  //     "ratingCount": "20"
-  //   },
-  // };
 
   return (
     <div className="sm:mt-20">
@@ -152,7 +133,15 @@ const Page: React.FC<{
           return <div key={item.data.id} />;
         })}
       </div>
-      <div className="w-10/12 flex justify-end">
+      <div className="w-10/12 mx-auto">
+        <p className="font-noto_sans text-neutral-700 text-end">
+          Publicado em: {data.created_at.split("T")[0]}
+        </p>
+        <p className="font-noto_sans text-neutral-700 text-end">
+          Última modificação: {data.updated_at.split("T")[0]}
+        </p>
+      </div>
+      <div className="w-11/12 sm:w-10/12 flex justify-end my-2">
         <Rating article={data.id} rating={data.rating} />
       </div>
       <div className="w-11/12 sm:w-7/12 mx-auto mb-5 ">

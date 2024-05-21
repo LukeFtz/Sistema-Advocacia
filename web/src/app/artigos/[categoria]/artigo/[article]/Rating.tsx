@@ -304,7 +304,8 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
             {ratingRes.rating.value}
           </p>
           <p className="font-bai_jamjuree text-sm text-neutral-600">
-            &nbsp;- {ratingRes.rating.count} Avaliações
+            &nbsp;- {ratingRes.rating.count}{" "}
+            {ratingRes.rating.count === 1 ? "Avaliação" : "Avaliações"}
           </p>
         </div>
       )}
