@@ -51,7 +51,6 @@ const Page: React.FC<{
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
   if (!data) notFound();
-  const created = new Date(data.created_at);
 
   const jsonLd: WithContext<Article> = {
     "@context": "https://schema.org",

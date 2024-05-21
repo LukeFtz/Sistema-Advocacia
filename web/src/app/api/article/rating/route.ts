@@ -5,11 +5,12 @@ import { NextRequest } from "next/server";
 export async function POST(req: NextRequest) {
   const body: ratingData = await req.json();
   const headersList = headers();
-  const ip = req.headers.get("X-Forwarded-For");
+  const ip = req.headers.get("x-forwarded-for");
+  // const ip = headers().get("x-real-ip");
   // const ip = headers().get("x-forwarded-for");
-  console.log(ip);
+  // console.log(ip);
   const bodyReq: ratingReq = {
-    ipaddress: "192.65.15.25",
+    ipaddress: ip + "",
     article: body.article,
     rating: body.rating,
   };

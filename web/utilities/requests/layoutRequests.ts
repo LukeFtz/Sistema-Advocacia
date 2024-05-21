@@ -12,6 +12,7 @@ import {
   ratingRes,
   ratingReq,
   ratingData,
+  ipRes,
 } from "../types";
 
 export const getNavbarData = async () => {
@@ -218,7 +219,7 @@ export const getArticlesMainPage = async (article: string) => {
   }
 };
 
-export const postArticlesRating = async (rating: ratingData) => {
+export const postArticlesRating = async (rating: ratingReq) => {
   if (process.env.NEXT_PUBLIC_CLIENT_HOST) {
     const response = await fetch(
       process.env.NEXT_PUBLIC_CLIENT_HOST && "/api/article/rating",
@@ -237,6 +238,42 @@ export const postArticlesRating = async (rating: ratingData) => {
     console.log("No Server Defined");
     return null;
   }
+};
+
+// export const postArticlesRating = async (rating: ratingReq) => {
+//   if (process.env.API_HOST && process.env.RATING_END_POINT) {
+//     const response = await fetch(
+//       process.env.API_HOST + process.env.RATING_END_POINT,
+//       {
+//         cache: "no-cache",
+//         headers: {
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify(rating),
+//         method: "POST",
+//       }
+//     );
+//     const resData = await response.json();
+//     return resData;
+//   }
+//   return null;
+// };
+
+export const getClientIP = async () => {
+  if (process.env.PUBLIC_IP_REQ) {
+    const response = await fetch(process.env.PUBLIC_IP_REQ, {
+      cache: "no-cache",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const resData: ipRes = await response.json();
+    return resData;
+  }
+  const returnFail: ipRes = {
+    ip: "0.0.0.0",
+  };
+  return returnFail;
 };
 
 export const getAtuacaoSummary = async () => {

@@ -299,3 +299,7 @@ export interface starsNumbers {
     | "FOUR_HALF"
     | "FIVE";
 }
+
+export interface ipRes {
+  ip: string;
+}

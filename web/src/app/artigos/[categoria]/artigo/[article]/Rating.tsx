@@ -1,6 +1,14 @@
 "use client";
-import { postArticlesRating } from "@/utilities/requests/layoutRequests";
-import { ratingComponent, ratingRes, starsNumbers } from "@/utilities/types";
+import {
+  getClientIP,
+  postArticlesRating,
+} from "@/utilities/requests/layoutRequests";
+import {
+  ipRes,
+  ratingComponent,
+  ratingRes,
+  starsNumbers,
+} from "@/utilities/types";
 import { motion, useMotionValue } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -21,12 +29,24 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
   const [ratingRes, setRatingRes] = useState<ratingRes>({ rating });
 
   let avaliation: number = 0;
+  let { ip }: ipRes = {
+    ip: "0.0.0.0",
+  };
 
   const postRating = async () => {
-    const aux = await postArticlesRating({ article, rating: avaliation });
+    const aux = await postArticlesRating({
+      article,
+      rating: avaliation,
+      ipaddress: ip,
+    });
     // setUserAvaliation(avaliation);
     setUserAvaliation(avaliation);
     setRatingRes(aux);
+  };
+
+  const getIP = async () => {
+    const aux = await getClientIP();
+    ip = aux.ip;
   };
 
   const defineStarsNumbers = ({ stars }: starsNumbers) => {
@@ -232,6 +252,7 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
 
   useEffect(() => {
     defineStars();
+    getIP();
   }, [userAvaliation]);
 
   return (
@@ -294,7 +315,7 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
         </div>
       </div>
 
-      {ratingRes.rating.count === 0 ? (
+      {ratingRes && ratingRes.rating.count === 0 ? (
         <p className="font-bai_jamjuree font-bold text-neutral-600">
           Artigo ainda não avaliado
         </p>
