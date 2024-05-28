@@ -5,6 +5,7 @@ import OthersContacts from "./OthersContacts";
 import WorkingTime from "./WorkingTime";
 import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
+import Location from "./Location";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -37,22 +38,9 @@ const Page: React.FC = () => {
       <div className="w-full">
         <OthersContacts />
       </div>
-      <div className="w-10/12 flex flex-col sm:flex-row mx-auto items-center">
-        <div className="w-full sm:w-1/2 mt-10 sm:mt-0">
-          <p className="font-bai_jamjuree text-xl sm:text-3xl text-start sm:text-center">
-            Se prefirir venha ao nosso escritório
-          </p>
-        </div>
-        <div className="w-full mt-10 sm:mt-0 sm:w-1/2 flex flex-col gap-y-5">
-          <p className="font-bai_jamjuree text-center font-semibold sm:font-normal sm:text-2xl">
-            Estamos localizados no seguinte endereço
-          </p>
-          <p className="font-bai_jamjuree text-center sm:text-xl text-neutral-600">
-            SHS quadra 6 Bloco C, salas 226/227 - Brasil 21 -<br /> Asa Sul,
-            Brasília - DF, 70316-109 - BR
-            <br />
-          </p>
-        </div>
+
+      <div>
+        <Location />
       </div>
       <div>
         <WorkingTime />

@@ -37,7 +37,7 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
     const aux = await postArticlesRating({
       article,
       rating: avaliation,
-      ipaddress: ip,
+      // ipaddress: ip,
     });
     // setUserAvaliation(avaliation);
     setUserAvaliation(avaliation);

@@ -8,19 +8,19 @@ services:
     container_name: next-app
     environment:
       NODE_ENV: development
-    volumes:
-      - ./web/public/:/app/public/
-      - ./web/utilities/:/app/utilities/
-      - ./web/src/:/app/src/
-    # x-develop:
-    #   watch:
-    #     - action: sync
-    #       path: ./web
-    #       target: /app
-    #       ignore:
-    #         - node_modules/
-    #     - action: rebuild
-    #       path: package.json
+    # volumes:
+    #   - ./web/public/:/app/public/
+    #   - ./web/utilities/:/app/utilities/
+    #   - ./web/src/:/app/src/
+    develop:
+      watch:
+        - action: sync
+          path: ./web
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
     restart: on-failure
     ports:
       - 3000:3000

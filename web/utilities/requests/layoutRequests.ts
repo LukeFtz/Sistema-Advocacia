@@ -219,7 +219,7 @@ export const getArticlesMainPage = async (article: string) => {
   }
 };
 
-export const postArticlesRating = async (rating: ratingReq) => {
+export const postArticlesRating = async (rating: ratingData) => {
   if (process.env.NEXT_PUBLIC_CLIENT_HOST) {
     const response = await fetch(
       process.env.NEXT_PUBLIC_CLIENT_HOST && "/api/article/rating",
