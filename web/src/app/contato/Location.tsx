@@ -1,22 +1,44 @@
-import React from "react";
+"use client";
+import React, { useEffect } from "react";
 import { Loader } from "@googlemaps/js-api-loader";
 
+const loader = new Loader({
+  apiKey: "AIzaSyBSjuEoqa8e_9Gvyq6g2PbRcmFgf5E2Krw",
+  version: "weekly",
+});
 const Location: React.FC = () => {
-  const loader = new Loader({
-    apiKey: "AIzaSyBN-zsJqxDM3aeqe8bDVgZgkNbZkl6bcaM",
-    version: "weekly",
-  });
-
-  loader.load().then(async () => {
-    const { Map } = (await google.maps.importLibrary(
-      "maps"
-    )) as google.maps.MapsLibrary;
-    // map = new Map(document.getElementById("map") as HTMLElement, {
-    new Map(document.getElementById("map") as HTMLElement, {
-      center: { lat: -34.397, lng: 150.644 },
-      zoom: 8,
+  //@ts-ignore
+  let map: google.maps.Map;
+  const position = { lat: -15.792025, lng: -47.895228 };
+  const loadMap = async () => {
+    loader.load().then(async () => {
+      //@ts-ignore
+      const { Map } = (await google.maps.importLibrary(
+        "maps"
+        //@ts-ignore
+      )) as google.maps.MapsLibrary;
+      //@ts-ignore
+      const { AdvancedMarkerElement } = (await google.maps.importLibrary(
+        "marker"
+        //@ts-ignore
+      )) as google.maps.MarkerLibrary;
+      map = new Map(document.getElementById("map") as HTMLElement, {
+        // new Map(document.getElementById("map") as HTMLElement, {
+        center: position,
+        zoom: 17,
+        mapId: "e97d5f68bdf89d79",
+      });
+      const marker = new AdvancedMarkerElement({
+        map: map,
+        position: position,
+        title: "NP Advocacia",
+      });
     });
-  });
+  };
+
+  useEffect(() => {
+    loadMap();
+  }, []);
 
   return (
     <div className="w-full h-fit flex flex-col">
@@ -37,7 +59,8 @@ const Location: React.FC = () => {
           </p>
         </div>
       </div>
-      <div id="map" className="w-10/12 h-90h bg-black mx-auto"></div>
+      {/* <div className="w-10/12 h-90h bg-black mx-auto"></div> */}
+      <div id="map" className="w-full h-90h mx-auto my-5"></div>
     </div>
   );
 };

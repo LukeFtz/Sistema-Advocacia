@@ -12,7 +12,7 @@ services:
     #   - ./web/public/:/app/public/
     #   - ./web/utilities/:/app/utilities/
     #   - ./web/src/:/app/src/
-    develop:
+    x-develop:
       watch:
         - action: sync
           path: ./web
