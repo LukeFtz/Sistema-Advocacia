@@ -22,7 +22,7 @@ const ContactHeader: React.FC = () => {
           />
         </div>
         <div className="w-1/3 h-full flex items-end">
-          <div className="font-bebas_neue text-white text-lg sm:text-8xl">
+          <div className="font-bebas_neue text-white text-2xl sm:text-8xl">
             Estamos
             <br />
             prontos
@@ -34,7 +34,7 @@ const ContactHeader: React.FC = () => {
       <div className="w-full flex">
         <div className="w-full sm:w-2/3 sm:ms-10" />
         <div className="w-1/3 h-full flex items-end">
-          <div className="font-bebas_neue text-neutral-700 text-lg sm:text-8xl">
+          <div className="font-bebas_neue text-neutral-700 text-2xl sm:text-8xl">
             Atender
           </div>
         </div>

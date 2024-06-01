@@ -31,6 +31,7 @@ const Location: React.FC = () => {
       const marker = new AdvancedMarkerElement({
         map: map,
         position: position,
+        scale: 2,
         title: "NP Advocacia",
       });
     });
@@ -59,7 +60,6 @@ const Location: React.FC = () => {
           </p>
         </div>
       </div>
-      {/* <div className="w-10/12 h-90h bg-black mx-auto"></div> */}
       <div id="map" className="w-full h-90h mx-auto my-5"></div>
     </div>
   );
