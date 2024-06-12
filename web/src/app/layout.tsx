@@ -81,7 +81,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
-        {/* <Reviews /> */}
+        <Reviews />
         <Footer />
       </body>
     </html>

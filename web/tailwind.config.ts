@@ -45,6 +45,7 @@ const config: Config = {
         half: "40rem",
         negative: "-2rem",
         "negative-large": "-5rem",
+        "negative-35/10": "-3.5rem",
         "negative-very-large": "-20rem",
         "negative-mob": "-3rem",
         positive: "2rem",

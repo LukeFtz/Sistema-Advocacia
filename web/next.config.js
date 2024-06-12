@@ -26,6 +26,12 @@ const nextConfig = {
         port: "443",
         pathname: "/media/**",
       },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "443",
+        pathname: "/a/**",
+      },
     ],
   },
   output: "standalone",
