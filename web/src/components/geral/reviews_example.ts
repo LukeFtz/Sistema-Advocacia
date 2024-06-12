@@ -3,104 +3,104 @@ import { reviewType } from "@/utilities/types";
 export const REVIEWS: reviewType = {
   reviews: [
     {
-      name: "places/ChIJ-fkmjyKuEmsRsYfabieuWho/reviews/ChdDSUhNMG9nS0VJQ0FnSUNqdHNhTThBRRAB",
-      relativePublishTimeDescription: "a month ago",
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChZDSUhNMG9nS0VJQ0FnSURpNnZLbkx3EAE",
+      relativePublishTimeDescription: "3 years ago",
       rating: 5,
       text: {
-        text: "My favourite Mexican place in Sydney. It's vegan, but full of flavour. Their tortilla chips and tacos are all freshly made in-house. Everything is full of flavour. This time, I got to enjoy the 'tuna' tostada, mushroom taco, bowl of nachos and their quesadilla. All very tasty, even my meat loving friends don't miss the meat. Service here is very efficient, professional and not intrusive. Will definitely be back again.",
+        text: "Top",
         languageCode: "en",
       },
       originalText: {
-        text: "My favourite Mexican place in Sydney. It's vegan, but full of flavour. Their tortilla chips and tacos are all freshly made in-house. Everything is full of flavour. This time, I got to enjoy the 'tuna' tostada, mushroom taco, bowl of nachos and their quesadilla. All very tasty, even my meat loving friends don't miss the meat. Service here is very efficient, professional and not intrusive. Will definitely be back again.",
+        text: "Top",
         languageCode: "en",
       },
       authorAttribution: {
-        displayName: "Carlito",
-        uri: "https://www.google.com/maps/contrib/109494349894032546446/reviews",
+        displayName: "games zuera",
+        uri: "https://www.google.com/maps/contrib/118294353883758138293/reviews",
         photoUri:
-          "https://lh3.googleusercontent.com/a/ACg8ocLNCAyEL2NiKi7Dd_v-VyPcaF4PTFQJzgDdlWXi5U2mmPX1sQ=s128-c0x00000000-cc-rp-mo-ba5",
+          "https://lh3.googleusercontent.com/a-/ALV-UjX1fnoVQucVkyZ5JaBt7qAWIm2jvlTgTfhwK8Wv6heCleKq0ONC=s128-c0x00000000-cc-rp-mo",
       },
-      publishTime: "2024-04-21T10:12:45Z",
+      publishTime: "2020-12-01T14:44:09Z",
     },
     {
-      name: "places/ChIJ-fkmjyKuEmsRsYfabieuWho/reviews/ChdDSUhNMG9nS0VJQ0FnSURKNU5fcWl3RRAB",
-      relativePublishTimeDescription: "11 months ago",
-      rating: 4,
-      text: {
-        text: "We didn’t know it’s vegan restaurant before we got there!\nBut the food were still tasty! Nachos were good! The best taco were eggplant one! That was the best flavor!! The others were okay!\nThe atmosphere in the store was good, very chill and not too busy on Tuesday taco night :)\n\nThe last order was 8:30pm and the store closed around 9:30pm",
-        languageCode: "en",
-      },
-      originalText: {
-        text: "We didn’t know it’s vegan restaurant before we got there!\nBut the food were still tasty! Nachos were good! The best taco were eggplant one! That was the best flavor!! The others were okay!\nThe atmosphere in the store was good, very chill and not too busy on Tuesday taco night :)\n\nThe last order was 8:30pm and the store closed around 9:30pm",
-        languageCode: "en",
-      },
-      authorAttribution: {
-        displayName: "weisss",
-        uri: "https://www.google.com/maps/contrib/100990331496891805300/reviews",
-        photoUri:
-          "https://lh3.googleusercontent.com/a/ACg8ocLyoTmnZc9GvGPOnTwdotxsbaOs9pcPIrxQsKFU5udbobgPPGY=s128-c0x00000000-cc-rp-mo-ba6",
-      },
-      publishTime: "2023-07-11T12:03:23Z",
-    },
-    {
-      name: "places/ChIJ-fkmjyKuEmsRsYfabieuWho/reviews/ChZDSUhNMG9nS0VJQ0FnSURaNlpESkxREAE",
-      relativePublishTimeDescription: "8 months ago",
-      rating: 5,
-      text: {
-        text: "I thoroughly enjoyed the food at Bad Hombres even as a non-vegetarian, and didn't miss the meat thanks to the terrific flavours and textures.\nEverything we had was good but special mention goes to the mushroom birria for the memorable textures of the fried mushrooms and deeply flavoured broth.\nService was quick and the rustic, cosy vibes were great for a catch up with friends.",
-        languageCode: "en",
-      },
-      originalText: {
-        text: "I thoroughly enjoyed the food at Bad Hombres even as a non-vegetarian, and didn't miss the meat thanks to the terrific flavours and textures.\nEverything we had was good but special mention goes to the mushroom birria for the memorable textures of the fried mushrooms and deeply flavoured broth.\nService was quick and the rustic, cosy vibes were great for a catch up with friends.",
-        languageCode: "en",
-      },
-      authorAttribution: {
-        displayName: "orange_tree_au",
-        uri: "https://www.google.com/maps/contrib/112219259055454863264/reviews",
-        photoUri:
-          "https://lh3.googleusercontent.com/a-/ALV-UjWMR6E15lFg9TtyhTMJRdKjtyBsnnhqV6lMqjZ1KXMmndvmIHI=s128-c0x00000000-cc-rp-mo-ba6",
-      },
-      publishTime: "2023-10-03T22:19:30Z",
-    },
-    {
-      name: "places/ChIJ-fkmjyKuEmsRsYfabieuWho/reviews/ChdDSUhNMG9nS0VJQ0FnSURUbW9hRTlnRRAB",
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSURUbVo2NWdRRRAB",
       relativePublishTimeDescription: "2 weeks ago",
       rating: 5,
       text: {
-        text: "We were in Sydney for the day with my fiancee, we were lucky to get a spot before flying back to Melbourne.\nWe didn't have a booking but the waiter fit us in straight away despite being busy and fully booked.\nRecommendations were amazing, delicious food and drinks. The creme Brulee is delightful! Atmosphere is also nice, very intimate and with a touch of humour.\nThanks to the team and chef for this mesmerising plant-based dinning experience!",
-        languageCode: "en",
+        text: "Fui atraído com a promessa da carta contemplada na próxima assembleia dia 10 agora e eu tinha que dar uma entrada mais depois de ler esse conteúdo e tbm me certifiquei no reclame aqui a empresa com várias e várias reclamações do golpe da carta contemplada. Muito obrigado",
+        languageCode: "pt",
       },
       originalText: {
-        text: "We were in Sydney for the day with my fiancee, we were lucky to get a spot before flying back to Melbourne.\nWe didn't have a booking but the waiter fit us in straight away despite being busy and fully booked.\nRecommendations were amazing, delicious food and drinks. The creme Brulee is delightful! Atmosphere is also nice, very intimate and with a touch of humour.\nThanks to the team and chef for this mesmerising plant-based dinning experience!",
-        languageCode: "en",
+        text: "Fui atraído com a promessa da carta contemplada na próxima assembleia dia 10 agora e eu tinha que dar uma entrada mais depois de ler esse conteúdo e tbm me certifiquei no reclame aqui a empresa com várias e várias reclamações do golpe da carta contemplada. Muito obrigado",
+        languageCode: "pt",
       },
       authorAttribution: {
-        displayName: "C. Alexis",
-        uri: "https://www.google.com/maps/contrib/108579775229202242132/reviews",
+        displayName: "Rafael Stoupa",
+        uri: "https://www.google.com/maps/contrib/104987171444828230032/reviews",
         photoUri:
-          "https://lh3.googleusercontent.com/a-/ALV-UjVCq917l2EvZPNUHcfnRwNJsfBMRKRQW4SNrjtdLvUMzRhvYO1L=s128-c0x00000000-cc-rp-mo",
+          "https://lh3.googleusercontent.com/a-/ALV-UjUry0epxf7Rgz2c_LCMk9kjErp-Akr2_hIKMisXOYHWGd3eLCh1=s128-c0x00000000-cc-rp-mo",
       },
-      publishTime: "2024-05-24T00:58:44Z",
+      publishTime: "2024-05-25T22:17:24Z",
     },
     {
-      name: "places/ChIJ-fkmjyKuEmsRsYfabieuWho/reviews/ChdDSUhNMG9nS0VJQ0FnSUM5MUpiY2lRRRAB",
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSUM5N2JtTi1RRRAB",
       relativePublishTimeDescription: "3 months ago",
       rating: 5,
       text: {
-        text: "The meals were INCREDIBLE. Probably the best vegan Mexican food I've had at a restaurant, ever. Very authentic tastes.\n\nThe prices are typical for a vegan restaurant, more than you'd like but reasonable. We came in just before the kitchen closed and the staff were still willing to accommodate.\n\nWill definitely come back again!",
-        languageCode: "en",
+        text: "Atendimento excelente em todos os quesitos! Muita respeitoso e interessado, me esclareceu muitas dúvidas a respeito do problema do câmbio Power shift. Eu super recomendo o dr David Nascimento. Não sou do DF, mesmo assim recebi um super Atendimento, muito pontual e esclarecedor.",
+        languageCode: "pt",
       },
       originalText: {
-        text: "The meals were INCREDIBLE. Probably the best vegan Mexican food I've had at a restaurant, ever. Very authentic tastes.\n\nThe prices are typical for a vegan restaurant, more than you'd like but reasonable. We came in just before the kitchen closed and the staff were still willing to accommodate.\n\nWill definitely come back again!",
-        languageCode: "en",
+        text: "Atendimento excelente em todos os quesitos! Muita respeitoso e interessado, me esclareceu muitas dúvidas a respeito do problema do câmbio Power shift. Eu super recomendo o dr David Nascimento. Não sou do DF, mesmo assim recebi um super Atendimento, muito pontual e esclarecedor.",
+        languageCode: "pt",
       },
       authorAttribution: {
-        displayName: "Jack Zacharias",
-        uri: "https://www.google.com/maps/contrib/101957775388379510687/reviews",
+        displayName: "luisa goes",
+        uri: "https://www.google.com/maps/contrib/109716338303597386683/reviews",
         photoUri:
-          "https://lh3.googleusercontent.com/a-/ALV-UjX7MKpo25BMN07lsx9ks5dgeik4kymIa3a7xWyNhbzmQwxD6g=s128-c0x00000000-cc-rp-mo-ba3",
+          "https://lh3.googleusercontent.com/a-/ALV-UjUvq81cs5nMdyEfM2mkpcHa9pobEZbpkTfA0YCx26sCYwbrPqr7=s128-c0x00000000-cc-rp-mo",
       },
-      publishTime: "2024-03-02T21:11:15Z",
+      publishTime: "2024-03-08T17:02:59Z",
+    },
+    {
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChZDSUhNMG9nS0VJQ0FnSUNqc3JhRkZREAE",
+      relativePublishTimeDescription: "a month ago",
+      rating: 5,
+      text: {
+        text: "Especialista em Fraudes fiscais... recebi toda orientação de forma clara e objetiva. Trabalho sério de atuar na orientação de quem caiu em fraude... e quem está desconfiado e quer uma orientação jurídica antes de dar o passo seguinte. RECOMENDO. Parabéns pelo ótimo trabalho.",
+        languageCode: "pt",
+      },
+      originalText: {
+        text: "Especialista em Fraudes fiscais... recebi toda orientação de forma clara e objetiva. Trabalho sério de atuar na orientação de quem caiu em fraude... e quem está desconfiado e quer uma orientação jurídica antes de dar o passo seguinte. RECOMENDO. Parabéns pelo ótimo trabalho.",
+        languageCode: "pt",
+      },
+      authorAttribution: {
+        displayName: "Rafael Xavier",
+        uri: "https://www.google.com/maps/contrib/117691338633081424581/reviews",
+        photoUri:
+          "https://lh3.googleusercontent.com/a/ACg8ocKBAK9HIEhNneskDZjUk3gcFbJCuZJMOygWIUmf9T4hHO-IJQ=s128-c0x00000000-cc-rp-mo",
+      },
+      publishTime: "2024-04-19T18:32:56Z",
+    },
+    {
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSUNUMy1qMG93RRAB",
+      relativePublishTimeDescription: "3 weeks ago",
+      rating: 5,
+      text: {
+        text: "Queria aqui agradecer ao dr Davi que me esclareceu tudo e ainda me ajudou muito com a situação que estou passado, obrigada Dr pela força.",
+        languageCode: "pt",
+      },
+      originalText: {
+        text: "Queria aqui agradecer ao dr Davi que me esclareceu tudo e ainda me ajudou muito com a situação que estou passado, obrigada Dr pela força.",
+        languageCode: "pt",
+      },
+      authorAttribution: {
+        displayName: "Adriana Rodrigues Marques",
+        uri: "https://www.google.com/maps/contrib/111543369113791665080/reviews",
+        photoUri:
+          "https://lh3.googleusercontent.com/a/ACg8ocJjZksBCWB_BCWJMDHIcDFw8RXtgr4FlJBLg53lY1pNxjJtIA=s128-c0x00000000-cc-rp-mo",
+      },
+      publishTime: "2024-05-20T20:07:16Z",
     },
   ],
 };

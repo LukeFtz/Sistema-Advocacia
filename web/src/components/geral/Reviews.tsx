@@ -12,9 +12,9 @@ const Reviews: React.FC = () => {
       </p>
       <div className="gap-x-2 sm:gap-x-4 px-2 grid grid-cols-3">
         {REVIEWS.reviews.map((item, _i) => (
-          <div key={_i} className="sm:w-full flex justify-center flex-col">
-            <div className="w-20 h-20 sm:w-36 sm:h-36 rounded-full overflow-hidden mb-negative sm:mb-negative-35/10 mx-auto">
-              <Image
+          <div key={_i} className="sm:w-full h-full flex flex-col">
+            <div className="w-20 h-20 sm:w-36 sm:h-36 bg-black rounded-full overflow-hidden mb-negative sm:mb-negative-35/10 mx-auto">
+              {/* <Image
                 src={item.authorAttribution.photoUri}
                 alt={"Foto" + item.authorAttribution.displayName}
                 width={20}
@@ -24,9 +24,9 @@ const Reviews: React.FC = () => {
                   width: "100%",
                   height: "auto",
                 }}
-              />
+              /> */}
             </div>
-            <div className="shadow-card w-full sm:pt-14 pt-positive sm:pt-positive-large">
+            <div className="shadow-card w-full h-full sm:pt-14 pt-positive sm:pt-positive-large flex flex-col justify-between">
               <p className="font-raleway font-semibold text-sm sm:text-lg text-center my-3">
                 {item.authorAttribution.displayName}
               </p>
