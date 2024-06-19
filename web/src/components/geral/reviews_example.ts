@@ -24,7 +24,7 @@ export const REVIEWS: reviewType = {
     },
     {
       name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSURUbVo2NWdRRRAB",
-      relativePublishTimeDescription: "2 weeks ago",
+      relativePublishTimeDescription: "3 weeks ago",
       rating: 5,
       text: {
         text: "Fui atraído com a promessa da carta contemplada na próxima assembleia dia 10 agora e eu tinha que dar uma entrada mais depois de ler esse conteúdo e tbm me certifiquei no reclame aqui a empresa com várias e várias reclamações do golpe da carta contemplada. Muito obrigado",
@@ -63,8 +63,28 @@ export const REVIEWS: reviewType = {
       publishTime: "2024-03-08T17:02:59Z",
     },
     {
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSUR6XzctNXZRRRAB",
+      relativePublishTimeDescription: "in the last week",
+      rating: 5,
+      text: {
+        text: "Precisei dos serviços da Dra. Bárbara e fui muito bem atendido por ela. Proatividade, capacidade técnica, segurança no conhecimento e, principalmente, responsabilidade. Recomendo muito.",
+        languageCode: "pt",
+      },
+      originalText: {
+        text: "Precisei dos serviços da Dra. Bárbara e fui muito bem atendido por ela. Proatividade, capacidade técnica, segurança no conhecimento e, principalmente, responsabilidade. Recomendo muito.",
+        languageCode: "pt",
+      },
+      authorAttribution: {
+        displayName: "Victor Lopes",
+        uri: "https://www.google.com/maps/contrib/107943254991051522979/reviews",
+        photoUri:
+          "https://lh3.googleusercontent.com/a-/ALV-UjU2UyYNm4HalNmwH25_OPhSwdrM50pDX4KfHf_wPyec1G5fgAjuyw=s128-c0x00000000-cc-rp-mo-ba3",
+      },
+      publishTime: "2024-06-13T22:14:01Z",
+    },
+    {
       name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChZDSUhNMG9nS0VJQ0FnSUNqc3JhRkZREAE",
-      relativePublishTimeDescription: "a month ago",
+      relativePublishTimeDescription: "2 months ago",
       rating: 5,
       text: {
         text: "Especialista em Fraudes fiscais... recebi toda orientação de forma clara e objetiva. Trabalho sério de atuar na orientação de quem caiu em fraude... e quem está desconfiado e quer uma orientação jurídica antes de dar o passo seguinte. RECOMENDO. Parabéns pelo ótimo trabalho.",
@@ -81,26 +101,6 @@ export const REVIEWS: reviewType = {
           "https://lh3.googleusercontent.com/a/ACg8ocKBAK9HIEhNneskDZjUk3gcFbJCuZJMOygWIUmf9T4hHO-IJQ=s128-c0x00000000-cc-rp-mo",
       },
       publishTime: "2024-04-19T18:32:56Z",
-    },
-    {
-      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSUNUMy1qMG93RRAB",
-      relativePublishTimeDescription: "3 weeks ago",
-      rating: 5,
-      text: {
-        text: "Queria aqui agradecer ao dr Davi que me esclareceu tudo e ainda me ajudou muito com a situação que estou passado, obrigada Dr pela força.",
-        languageCode: "pt",
-      },
-      originalText: {
-        text: "Queria aqui agradecer ao dr Davi que me esclareceu tudo e ainda me ajudou muito com a situação que estou passado, obrigada Dr pela força.",
-        languageCode: "pt",
-      },
-      authorAttribution: {
-        displayName: "Adriana Rodrigues Marques",
-        uri: "https://www.google.com/maps/contrib/111543369113791665080/reviews",
-        photoUri:
-          "https://lh3.googleusercontent.com/a/ACg8ocJjZksBCWB_BCWJMDHIcDFw8RXtgr4FlJBLg53lY1pNxjJtIA=s128-c0x00000000-cc-rp-mo",
-      },
-      publishTime: "2024-05-20T20:07:16Z",
     },
   ],
 };
