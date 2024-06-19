@@ -102,5 +102,25 @@ export const REVIEWS: reviewType = {
       },
       publishTime: "2024-04-19T18:32:56Z",
     },
+    {
+      name: "places/ChIJXQj0UI47WpMRPiy3gZG4KE8/reviews/ChdDSUhNMG9nS0VJQ0FnSURUbVo2NWdRRRAB",
+      relativePublishTimeDescription: "3 weeks ago",
+      rating: 5,
+      text: {
+        text: "Fui atraído com a promessa da carta contemplada na próxima assembleia dia 10 agora e eu tinha que dar uma entrada mais depois de ler esse conteúdo e tbm me certifiquei no reclame aqui a empresa com várias e várias reclamações do golpe da carta contemplada. Muito obrigado",
+        languageCode: "pt",
+      },
+      originalText: {
+        text: "Fui atraído com a promessa da carta contemplada na próxima assembleia dia 10 agora e eu tinha que dar uma entrada mais depois de ler esse conteúdo e tbm me certifiquei no reclame aqui a empresa com várias e várias reclamações do golpe da carta contemplada. Muito obrigado",
+        languageCode: "pt",
+      },
+      authorAttribution: {
+        displayName: "Rafael Stoupa",
+        uri: "https://www.google.com/maps/contrib/104987171444828230032/reviews",
+        photoUri:
+          "https://lh3.googleusercontent.com/a-/ALV-UjUry0epxf7Rgz2c_LCMk9kjErp-Akr2_hIKMisXOYHWGd3eLCh1=s128-c0x00000000-cc-rp-mo",
+      },
+      publishTime: "2024-05-25T22:17:24Z",
+    },
   ],
 };

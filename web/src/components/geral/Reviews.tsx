@@ -1,8 +1,12 @@
+"use client";
 import React from "react";
 import { REVIEWS } from "./reviews_example";
 import Image from "next/image";
+import DisplayRating from "./DisplayRatting";
+import { formatReviewData } from "@/utilities/functions/general";
 
 const Reviews: React.FC = () => {
+  const data = formatReviewData();
   return (
     <div className="flex w-11/12 sm:w-1/2 mx-auto flex-col justify-center gap-x-3 overflow-x-hidden">
       <p className="font-cinzel text-4xl text-center">Avaliações</p>
@@ -11,7 +15,7 @@ const Reviews: React.FC = () => {
         Advogados
       </p>
       <div className="gap-x-2 sm:gap-x-4 px-2 grid grid-cols-3">
-        {REVIEWS.reviews.map((item, _i) => (
+        {data[1].map((item, _i) => (
           <div key={_i} className="sm:w-full h-full flex flex-col">
             <div className="w-20 h-20 sm:w-36 sm:h-36 rounded-full overflow-hidden mb-negative sm:mb-negative-35/10 mx-auto z-10">
               <img
@@ -35,54 +39,7 @@ const Reviews: React.FC = () => {
                 {item.text.text.length > 200 ? "..." : ""}
               </p>
               <div className="flex justify-center mb-3 w-1/2 mx-auto">
-                <svg
-                  width="147"
-                  height="21"
-                  viewBox="0 0 147 21"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M10.5 0L13.2773 6.67739L20.4861 7.25532L14.9937 11.9601L16.6717 18.9947L10.5 15.225L4.32825 18.9947L6.00626 11.9601L0.513906 7.25532L7.72271 6.67739L10.5 0Z"
-                    fill="#F1C644"
-                  />
-                  <path
-                    d="M10.5 0L13.2773 6.67739L20.4861 7.25532L14.9937 11.9601L16.6717 18.9947L10.5 15.225L4.32825 18.9947L6.00626 11.9601L0.513906 7.25532L7.72271 6.67739L10.5 0Z"
-                    stroke="#F1C644"
-                  />
-                  <path
-                    d="M42 0L44.7773 6.67739L51.9861 7.25532L46.4937 11.9601L48.1717 18.9947L42 15.225L35.8283 18.9947L37.5063 11.9601L32.0139 7.25532L39.2227 6.67739L42 0Z"
-                    fill="#F1C644"
-                  />
-                  <path
-                    d="M42 0L44.7773 6.67739L51.9861 7.25532L46.4937 11.9601L48.1717 18.9947L42 15.225L35.8283 18.9947L37.5063 11.9601L32.0139 7.25532L39.2227 6.67739L42 0Z"
-                    stroke="#F1C644"
-                  />
-                  <path
-                    d="M73.5 0L76.2773 6.67739L83.4861 7.25532L77.9937 11.9601L79.6717 18.9947L73.5 15.225L67.3283 18.9947L69.0063 11.9601L63.5139 7.25532L70.7227 6.67739L73.5 0Z"
-                    fill="#F1C644"
-                  />
-                  <path
-                    d="M73.5 0L76.2773 6.67739L83.4861 7.25532L77.9937 11.9601L79.6717 18.9947L73.5 15.225L67.3283 18.9947L69.0063 11.9601L63.5139 7.25532L70.7227 6.67739L73.5 0Z"
-                    stroke="#F1C644"
-                  />
-                  <path
-                    d="M105 0L107.777 6.67739L114.986 7.25532L109.494 11.9601L111.172 18.9947L105 15.225L98.8283 18.9947L100.506 11.9601L95.0139 7.25532L102.223 6.67739L105 0Z"
-                    fill="#F1C644"
-                  />
-                  <path
-                    d="M105 0L107.777 6.67739L114.986 7.25532L109.494 11.9601L111.172 18.9947L105 15.225L98.8283 18.9947L100.506 11.9601L95.0139 7.25532L102.223 6.67739L105 0Z"
-                    stroke="#F1C644"
-                  />
-                  <path
-                    d="M136.5 0L139.277 6.67739L146.486 7.25532L140.994 11.9601L142.672 18.9947L136.5 15.225L130.328 18.9947L132.006 11.9601L126.514 7.25532L133.723 6.67739L136.5 0Z"
-                    fill="#F1C644"
-                  />
-                  <path
-                    d="M136.5 0L139.277 6.67739L146.486 7.25532L140.994 11.9601L142.672 18.9947L136.5 15.225L130.328 18.9947L132.006 11.9601L126.514 7.25532L133.723 6.67739L136.5 0Z"
-                    stroke="#F1C644"
-                  />
-                </svg>
+                <DisplayRating rating={item.rating} />
               </div>
             </div>
           </div>

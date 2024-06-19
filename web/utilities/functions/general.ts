@@ -1,4 +1,5 @@
-import { textClean } from "../types";
+import { reviewItem, reviewType, textClean } from "../types";
+import { REVIEWS } from "./reviews_example";
 
 export const clearText = (text: string) => {
   let data = [] as textClean[];
@@ -50,5 +51,27 @@ export const clearText = (text: string) => {
       }
     });
   }
+  return data;
+};
+
+export const formatReviewData = () => {
+  const resData = REVIEWS;
+  let data: reviewItem[][] = [];
+  let addNewRow: reviewItem[] = [];
+
+  resData.reviews.map((item, _i) => {
+    if (addNewRow.length === 3) {
+      data = [...data, addNewRow];
+      addNewRow = [item];
+      if (_i + 1 === resData.reviews.length) {
+        data = [...data, addNewRow];
+      }
+    } else {
+      addNewRow = [...addNewRow, item];
+      if (_i + 1 === resData.reviews.length) {
+        data = [...data, addNewRow];
+      }
+    }
+  });
   return data;
 };
