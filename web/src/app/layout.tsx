@@ -11,8 +11,8 @@ import {
   Noto_Sans_Display,
 } from "next/font/google";
 import Footer from "@/components/geral/Footer";
-import Reviews from "@/components/geral/Reviews";
 import logo from "public/geral/logo.jpg";
+import ReviewsReq from "@/components/geral/ReviewsReq";
 
 const bai_jamjuree = Bai_Jamjuree({
   subsets: ["latin"],
@@ -81,7 +81,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
-        <Reviews />
+        <ReviewsReq />
         <Footer />
       </body>
     </html>
