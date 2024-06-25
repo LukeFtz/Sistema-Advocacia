@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
 };
 
-const Page: React.FC = () => {
+const Page: React.FC = async () => {
   return (
     <div className="sm:mt-20 w-screen">
       <ContactHeader />
