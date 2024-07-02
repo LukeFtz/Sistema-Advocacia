@@ -23,9 +23,8 @@ export const metadata: Metadata = {
 
 const Page: React.FC = () => {
   return (
-    // <div className="sm:mt-20 w-screen">
-    <div className="w-screen">
-      {/* <ContactHeader /> */}
+    <div className="sm:mt-20 w-screen">
+      <ContactHeader />
       <div className="w-screen sm:w-10/12 mx-auto">
         <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
           Resposta rápida para
