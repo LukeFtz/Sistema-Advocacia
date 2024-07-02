@@ -32,16 +32,14 @@ const Page: React.FC = async () => {
     }
   );
 
-  if (!data) {
-    return <div />;
-  }
-
   return (
     // <div className="sm:mt-20 w-screen">
     <div className=" w-screen">
-      <div className="absolute top-0 w-screen">
-        <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />
-      </div>
+      {data && (
+        <div className="absolute top-0 w-screen">
+          <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />
+        </div>
+      )}
       {/* Take this mt-20 outer div */}
       <div className="sm:mt-20 w-full">
         <ContactHeader />
