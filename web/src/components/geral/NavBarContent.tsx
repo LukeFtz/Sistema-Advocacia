@@ -112,7 +112,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               Sobre
             </Link>
             <Link
-              href={"/contatos"}
+              href={"/contato"}
               className="px-6 hover:bg-blue-900 text-base sm:text-sm lg:text-base h-full flex items-center"
             >
               Contato

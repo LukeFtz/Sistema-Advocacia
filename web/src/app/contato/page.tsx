@@ -21,29 +21,11 @@ export const metadata: Metadata = {
   },
 };
 
-const Page: React.FC = async () => {
-  // const data = await getNavbarData();
-
-  // const DynamicNavbar = dynamic(
-  //   () => import("../../components/geral/NavBarContent"),
-  //   {
-  //     loading: () => <p>Loading ...</p>,
-  //   }
-  // );
-
-  // if (!data) {
-  //   return <div />;
-  // }
-
+const Page: React.FC = () => {
   return (
-    <div className="sm:mt-20 w-screen">
-      {/* <div className=" w-screen">
-        <div className="absolute w-screen">
-        <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />
-      </div> */}
-      {/* Take this mt-20 outer div */}
-      {/* <div className="sm:mt-20 w-full"> */}
-      <ContactHeader />
+    // <div className="sm:mt-20 w-screen">
+    <div className="w-screen">
+      {/* <ContactHeader /> */}
       <div className="w-screen sm:w-10/12 mx-auto">
         <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
           Resposta rápida para
