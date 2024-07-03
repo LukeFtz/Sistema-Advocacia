@@ -38,7 +38,7 @@ class Artigo(models.Model):
                   "config": {
                       "endpoints": {
                           # Your custom backend file uploader endpoint
-                          "byFile": "/images/artigos/"
+                          "byFile": "/media/artigos/"
                       }
                   }
               },
