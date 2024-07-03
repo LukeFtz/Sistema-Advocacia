@@ -69,7 +69,7 @@ services:
   certbot:
     image: certbot
     container_name: certbot
-    command: certbot renew --dry-run
+    command: sudo certbot renew --dry-run
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
