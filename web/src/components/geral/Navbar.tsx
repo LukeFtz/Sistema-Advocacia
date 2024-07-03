@@ -2,6 +2,7 @@
 import React from "react";
 import { getNavbarData } from "../../../utilities/requests/layoutRequests";
 import dynamic from "next/dynamic";
+import NavBarContent from "./NavBarContent";
 
 const Navbar: React.FC = async () => {
   const data = await getNavbarData();
@@ -13,7 +14,8 @@ const Navbar: React.FC = async () => {
   return (
     <div className="w-screen top-0">
       asdasdsad
-      {data && <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />}
+      {data && <NavBarContent artigo={data.artigo} atuacao={data.atuacao} />}
+      {/* {data && <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />} */}
     </div>
   );
 };
