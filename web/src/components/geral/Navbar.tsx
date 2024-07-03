@@ -14,6 +14,7 @@ const Navbar: React.FC = async () => {
   return (
     <div className="w-screen top-0">
       asdasdsad
+      {!data && <p>{data}</p>}
       {data && <NavBarContent artigo={data.artigo} atuacao={data.atuacao} />}
       {/* {data && <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />} */}
     </div>
