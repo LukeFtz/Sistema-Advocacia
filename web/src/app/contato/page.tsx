@@ -6,8 +6,6 @@ import WorkingTime from "./WorkingTime";
 import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
 import Location from "./Location";
-// import { getNavbarData } from "@/utilities/requests/layoutRequests";
-// import dynamic from "next/dynamic";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
   },
 };
 
-const Page: React.FC = () => {
+const Page: React.FC = async () => {
   return (
     <div className="sm:mt-20 w-screen">
       <ContactHeader />

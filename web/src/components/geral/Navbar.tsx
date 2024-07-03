@@ -10,11 +10,12 @@ const Navbar: React.FC = async () => {
     loading: () => <p>Loading ...</p>,
   });
 
-  if (!data) {
-    return <div />;
-  }
-
-  return <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />;
+  return (
+    <div className="w-screen top-0">
+      asdasdsad
+      {data && <DynamicNavbar artigo={data.artigo} atuacao={data.atuacao} />}
+    </div>
+  );
 };
 
 export default Navbar;
