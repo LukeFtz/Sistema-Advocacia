@@ -69,7 +69,7 @@ services:
   certbot:
     image: certbot/certbot:latest
     container_name: certbot
-    # command: sudo certbot renew --dry-run
+    command: sh -c "SLEEPTIME=$(awk 'BEGIN{srand(); print int(rand()*(3600+1))}'); echo "0 0,12 * * * root sleep $SLEEPTIME && certbot renew -q" | sudo tee -a /etc/crontab > /dev/null"
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
