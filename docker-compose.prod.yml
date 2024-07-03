@@ -67,8 +67,9 @@ services:
       - web
       - api
   certbot:
-    image: certbot-img
+    image: certbot-
     container_name: certbot
+    command: certbot renew --dry-run
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
