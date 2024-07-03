@@ -55,7 +55,7 @@ urlpatterns = [
     path('api/areaatuacao/summary', AtuacaoSummaryViewSet.as_view()),
 
     # path('api/editorjs/', include('django_editorjs_fields.urls')),
-    path('editorjs/', include('django_editorjs_fields.urls')),
+    path('media/', include('django_editorjs_fields.urls')),
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
