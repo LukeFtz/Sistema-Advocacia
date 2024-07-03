@@ -67,7 +67,7 @@ services:
       - web
       - api
   certbot:
-    image: certbot
+    image: certbot/certbot:latest
     container_name: certbot
     command: sudo certbot renew --dry-run
     volumes:
