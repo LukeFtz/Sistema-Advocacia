@@ -147,11 +147,12 @@ class ArtigoFrontViewSet(APIView):
             # raise Exception
             return Response(None)
 
-@requires_csrf_token
-def upload_text_image_article(request):
-    f=request.FILES['image']
-    fs=FileSystemStorage()
-    filename=str(f).split('.')[0]
-    file=fs.save('article/'+filename,f)
-    file_url=fs.url(file)
-    return JsonResponse({'success':1,'file':{'url':file_url}})
+class UploadArticleImages(APIView):
+    def post(self, request):
+        print(request)
+        f=request.FILES['image']
+        fs=FileSystemStorage()
+        filename=str(f)
+        file=fs.save('article/'+filename,f)
+        file_url=fs.url(file)
+        return Response({'success':1,'file':{'url':file_url}})

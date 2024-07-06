@@ -2,12 +2,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
+# from django_editorjs_fields.views import ImageUploadView
 from rest_framework import routers
 
 from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
-    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet
+    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet, UploadArticleImages
 from atuacao.views import (AreaAtuacaoViewSet,
                            DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
@@ -58,10 +59,11 @@ urlpatterns = [
     path('api/areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('api/areaatuacao/summary', AtuacaoSummaryViewSet.as_view()),
 
-    # path('api/editorjs/', include('django_editorjs_fields.urls')),
+    path('api/article/upload/', UploadArticleImages.as_view()),
     path('editorjs/', include('django_editorjs_fields.urls')),
+    # path('api/editorjs/', ImageUploadView.as_view()),
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
-]
-# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ]
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

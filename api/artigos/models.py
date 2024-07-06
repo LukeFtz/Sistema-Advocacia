@@ -38,8 +38,9 @@ class Artigo(models.Model):
                   "config": {
                       "endpoints": {
                           # Your custom backend file uploader endpoint
-                          "byFile": "/editorjs/image_upload/",
-                          # "byUrl": 'https://admin.nascimentopeixotoadv.com.br/editorjs',
+                          # "byFile": "/editorjs/image_upload/",
+                          "byFile": "/api/article/upload/",
+                          # "byUrl": 'http://localhost:8000/api/article/upload/',
                       }
                   }
               },
