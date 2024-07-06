@@ -35,6 +35,10 @@ atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 
+admin.site.site_header='NP Advocacia - Admin'
+admin.site.site_title='NP Advocacia'
+admin.site.index_title='NP Admin'
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
@@ -59,5 +63,5 @@ urlpatterns = [
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
-]
-# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ]
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
