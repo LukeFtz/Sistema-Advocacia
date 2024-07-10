@@ -1,7 +1,11 @@
 import "remirror/styles/all.css";
-import { useActive, useCommands } from "@remirror/react";
+import {
+  useActive,
+  useCommands,
+  useRemirror,
+  useRemirrorContext,
+} from "@remirror/react";
 // import { } from "@remirror/extension-image";
-import { useRemirrorContext } from "@remirror/react";
 
 export const BtnHeading = () => {
   const { toggleHeading, focus } = useCommands();
@@ -19,15 +23,21 @@ export const BtnHeading = () => {
 };
 
 export const BtnList = () => {
-  const { toggleBulletList, toggleListItemClosed, tooggleNPBulletList } =
-    useCommands();
+  const { toggleBulletList } = useCommands();
   const { bulletList } = useActive();
-  const { commands } = useRemirrorContext();
+  // const { commands } = useRemirrorContext();
+  const { manager } = useRemirror();
+  // const { commands } = useRemirrorContext({a});
+
+  // const { state, onChange, commands } = useRemirror({
+  //   extensions,
+  //   managerSettings,
+  // });
 
   const print = () => {
     // createInputRules([""])
-    commands.tooggleNPBulletList();
-    console.log(tooggleNPBulletList());
+    // manager.extensionStore.commands commands.np_bulletlist.tooggleNPBulletList();
+    // console.log(tooggleNPBulletList());
   };
 
   return (

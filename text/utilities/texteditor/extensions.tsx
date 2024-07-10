@@ -15,6 +15,7 @@ import {
   PrimitiveSelection,
   toggleMark,
   ExtensionCommandReturn,
+  ValidOptions,
 } from "remirror";
 import {
   command,
@@ -27,20 +28,23 @@ import {
 } from "@remirror/core";
 import { BulletListComponent } from "./extComponents";
 import { BulletListExtension, toggleList } from "remirror/extensions";
-import { NodeSelection } from "@remirror/pm/state";
+import { NodeSelection, Transaction } from "@remirror/pm/state";
 import { ExtensionListTheme } from "@remirror/theme";
 import { NodeType } from "@remirror/pm/model";
+import { Options } from "autoprefixer";
 // import { hasStateChanged } from "remirror/extension-positioner";
 
 interface NPBulletListType {
   // `Static` types can only be provided at instantiation.
   type?: Static<"np_bulletlist">;
-  disableExtraAttributes: true;
-  enableSpine?: Static<boolean>;
-  // `Handlers` are used to represent event handlers.
-  // onChange?: Handler<() => void>;
+  // disableExtraAttributes: true;
+  enableSpine?: boolean;
 
+  // `Handlers` are used to represent event handlers.
+  onChange?: Handler<() => void>;
   // // // to you to integrate them properly.
+  keyBindings: CustomHandler<Record<string, () => boolean>>;
+  // export type CustomHandlerKeyList<Options extends ValidOptions> = Array<CustomHandlerKey<Options>>;
   // keyBindings: CustomHandler<Record<string, () => boolean>>;
 }
 
@@ -83,6 +87,7 @@ interface NPBulletListType {
 //     }
 //   }
 // }
+
 declare global {
   namespace Remirror {
     interface AllExtensions {
@@ -99,7 +104,9 @@ export interface BulletListOptions {
 
 // @extension<NPBulletListType>({
 //   defaultOptions: { enableSpine: false },
-//   staticKeys: ["enableSpine"],
+//   staticKeys: ["type"],
+//   handlerKeys: ["onChange"],
+//   customHandlerKeys: ["keyBindings"],
 // })
 export class NPBulletListExtension extends NodeExtension<NPBulletListType> {
   get name() {
@@ -110,8 +117,39 @@ export class NPBulletListExtension extends NodeExtension<NPBulletListType> {
     return [ExtensionTag.Block, ExtensionTag.ListContainerNode];
   }
 
-  // type: "np_bulletlist";
+  keys() {
+    return {
+      Tab: (props: any) => {
+        const { commands } = props;
+        if (commands.queryNodeIsOfType({ nodeType: "listItem" })) {
+          return commands.updateAttributes("listItem", { indent: "2em" });
+        }
+        return false;
+      },
+    };
+  }
+
+  // type: ;
   ReactComponent: ComponentType<NodeViewComponentProps> = BulletListComponent;
+
+  onTransaction(parameter: StateUpdateLifecycleProps) {
+    // const { state } = parameter;
+    const { tr, state, previousState } = parameter;
+
+    const hasChanged = tr
+      ? hasTransactionChanged(tr)
+      : !state.doc.eq(previousState.doc) ||
+        !state.selection.eq(previousState.selection);
+
+    if (!hasChanged) {
+      return;
+    }
+
+    if (state.doc.textContent.includes("np_bulletlist")) {
+      // Call the handler when certain text is matched
+      this.options.onChange();
+    }
+  }
 
   createNodeViews(): NodeViewMethod | Record<string, never> {
     if (!this.options.enableSpine) {
@@ -231,16 +269,34 @@ export class NPBulletListExtension extends NodeExtension<NPBulletListType> {
   //   return toggleList(this.type, assertGet(this.store.schema.nodes, 'listItem'));
   // }
 
-  // createCommands(): ExtensionCommandReturn {
-  //   return {
-  //     toggleBulletList(): CommandFunction {
-  //       return toggleList(
-  //         NPBulletListExtension,
-  //         assertGet(this.store.schema.nodes, "listItem")
-  //       );
-  //     },
-  //   };
+  // @command()
+  // toggleList(): CommandFunction {
+  //   // return toggleList({ nodeType: this.type},state.schema.nodes.ul)
+  //   return toggleList(
+  //     this.type,
+  //     assertGet(this.store.schema.nodes, "listItem")
+  //   );
   // }
+
+  @command("toggleNPBulletList")
+  toggleNPBulletList: CommandFunction = ({ state, dispatch }) => {
+    return toggleList(state.schema.nodes.bulletList)(state, dispatch);
+  };
+
+  createCommands(): ExtensionCommandReturn {
+    return {
+      toggleNPBulletList(): CommandFunction {
+        return toggleList(
+          this.type,
+          assertGet(this.store.schema.nodes, "listItem")
+        );
+      },
+    };
+  }
+  // @command("toggleNPBulletList", { nodeType: this.type })
+  // toggleNPBulletList: CommandFunction = ({ state, dispatch }) => {
+  //   return toggleList(state.schema.nodes.bulletList)(state, dispatch);
+  // };
 
   // @command()
 }
