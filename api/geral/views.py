@@ -1,10 +1,30 @@
+import os
+
+from django.shortcuts import get_object_or_404
+from rest_framework import viewsets, status
+from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from artigos.models import Categoria, Artigo, ArtigosSitemap
 from atuacao.models import AreaAtuacao, Diretrizes, AtuacaoSitemap
-from geral.models import NavbarItem
-from geral.serializers import NarvbarSerializer, SitemapSerializer
+from geral.models import NavbarItem, ImageManager
+from geral.serializers import NarvbarSerializer, SitemapSerializer, ImageManagerSerializer
+
+class ImageManagerViewSet(viewsets.ModelViewSet):
+    serializer_class = ImageManagerSerializer
+    queryset = ImageManager.objects.all()
+
+    def destroy(self, request, pk=None):
+        picture = ImageManager.objects.get(id=pk)
+
+        try:
+            if picture.image:
+                os.remove(picture.image.path)
+            picture.delete()
+            return Response({"deleted":True}, status=status.HTTP_200_OK)
+        except:
+            return Response({None}, status=status.HTTP_501_NOT_IMPLEMENTED)
 
 
 class NavbarViewSet(APIView):

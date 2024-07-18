@@ -267,6 +267,9 @@ fabric.properties
 # testing
 /coverage
 
+
+.npmrc
+
 # next.js
 /.next/
 /out/

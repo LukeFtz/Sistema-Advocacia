@@ -1,5 +1,12 @@
 from rest_framework import serializers
 
+from geral.models import ImageManager
+
+class ImageManagerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ImageManager
+        fields = ['id', 'image', 'alt', 'title']
+
 class NarvbarSerializer(serializers.Serializer):
     artigo = serializers.JSONField()
     atuacao = serializers.JSONField()

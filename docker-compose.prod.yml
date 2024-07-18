@@ -12,6 +12,7 @@ services:
     ports:
       - 3000:3000
     networks:
+      # Unique nginx network for each app
       nginx:
         ipv4_address: 172.0.50.10
       next-django:

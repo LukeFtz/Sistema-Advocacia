@@ -5,7 +5,7 @@ from django.urls import path, include
 # from django_editorjs_fields.views import ImageUploadView
 from rest_framework import routers
 
-from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet
+from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet, UploadArticleImages
@@ -36,6 +36,8 @@ atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 
+geral_router.register(r'image', ImageManagerViewSet)
+
 admin.site.site_header='NP Advocacia - Admin'
 admin.site.site_title='NP Advocacia'
 admin.site.index_title='NP Admin'
@@ -53,6 +55,7 @@ urlpatterns = [
     path('api/geral/navbar/', NavbarViewSet.as_view()),
     path('api/geral/frontpage/', MainPageFrontViewSet.as_view()),
     path('api/geral/sitemap/', SitemapViewSet.as_view()),
+    path('api/geral/', include(geral_router.urls)),
 
     path('api/areaatuacao/', include(atuacao_router.urls)),
     path('api/areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),

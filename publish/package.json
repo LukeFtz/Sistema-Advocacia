@@ -1,5 +1,5 @@
 {
-  "name": "text",
+  "name": "publish",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -19,7 +19,6 @@
     "@remirror/pm": "^2.0.8",
     "@remirror/react": "^2.0.35",
     "@remirror/styles": "^2.0.7",
-    "@tiptap-pro/extension-file-handler": "^2.10.3",
     "@tiptap/extension-bullet-list": "^2.5.4",
     "@tiptap/extension-image": "^2.5.4",
     "@tiptap/extension-link": "^2.5.4",

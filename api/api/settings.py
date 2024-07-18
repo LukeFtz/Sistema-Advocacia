@@ -47,7 +47,8 @@ INSTALLED_APPS = [
     'django_editorjs_fields',
     'usuarios',
     'artigos',
-    'atuacao'
+    'atuacao',
+    'geral'
 ]
 
 MIDDLEWARE = [

@@ -8,10 +8,6 @@ services:
     container_name: next-app
     environment:
       NODE_ENV: development
-    # volumes:
-    #   - ./web/public/:/app/public/
-    #   - ./web/utilities/:/app/utilities/
-    #   - ./web/src/:/app/src/
     x-develop:
       watch:
         - action: sync
@@ -27,6 +23,29 @@ services:
     networks:
       - next-django
       - nginx
+  publish:
+    build:
+      context: ./publish
+      dockerfile: Dockerfile
+    image: publish-next-app
+    container_name: publish-next-app
+    environment:
+      NODE_ENV: development
+    x-develop:
+      watch:
+        - action: sync
+          path: ./publish
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+    restart: on-failure
+    ports:
+      - 4000:3000
+    networks:
+      - publish-next-django
+      - nginx
   api:
     build: ./api
     image: django-app
@@ -41,6 +60,8 @@ services:
         python3 manage.py migrate atuacao
         python3 manage.py makemigrations artigos
         python3 manage.py migrate artigos
+        python3 manage.py makemigrations geral
+        python3 manage.py migrate geral
         python manage.py runserver 0.0.0.0:8000
     volumes:
       - media:/media
@@ -57,6 +78,7 @@ services:
     networks:
       - django-postgres
       - next-django
+      - publish-next-django
       - nginx
     depends_on:
       db-postgress:
@@ -111,6 +133,8 @@ networks:
   postgres-pgadmin:
     driver: bridge
   next-django:
+    driver: bridge
+  publish-next-django:
     driver: bridge
   django-postgres:
     driver: bridge
