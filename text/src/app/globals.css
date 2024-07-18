@@ -1,3 +1,6 @@
 @tailwind base;
+.zIndex-0 {
+  z-index: 0;
+}
 @tailwind components;
 @tailwind utilities;
