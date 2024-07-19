@@ -33,8 +33,8 @@ export interface link {
 
 export interface pagination {
   paginacao: {
-    prev: null;
-    next: null;
+    prev: null | number;
+    next: null | number;
     current: string;
     range: number | string[];
   };

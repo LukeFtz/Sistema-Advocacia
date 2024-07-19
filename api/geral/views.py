@@ -6,6 +6,7 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from api.pagination import PaginationClass, ViewsetsPagination
 from artigos.models import Categoria, Artigo, ArtigosSitemap
 from atuacao.models import AreaAtuacao, Diretrizes, AtuacaoSitemap
 from geral.models import NavbarItem, ImageManager
@@ -13,7 +14,8 @@ from geral.serializers import NarvbarSerializer, SitemapSerializer, ImageManager
 
 class ImageManagerViewSet(viewsets.ModelViewSet):
     serializer_class = ImageManagerSerializer
-    queryset = ImageManager.objects.all()
+    queryset = ImageManager.objects.all().order_by('id').reverse()
+    pagination_class = ViewsetsPagination
 
     def destroy(self, request, pk=None):
         picture = ImageManager.objects.get(id=pk)
