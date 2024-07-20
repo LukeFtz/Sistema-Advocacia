@@ -5,7 +5,7 @@ import {
   imageType,
   selectImageComponent,
 } from "@/utilities/types";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const SelectImage: React.FC<selectImageComponent> = ({
   setModal,
@@ -14,6 +14,7 @@ const SelectImage: React.FC<selectImageComponent> = ({
   const [images, setImages] = useState<imageGetReq | null>(null);
   const [selectImage, setSelectImage] = useState<imageType | null>(null);
   const formData = new FormData();
+  const refModalWrap = useRef<HTMLDivElement>(null);
 
   const getImages = async () => {
     const auxData = await getImagesList();
@@ -80,6 +81,20 @@ const SelectImage: React.FC<selectImageComponent> = ({
       }
     }
   };
+  const handleClickOutsideModal = (event: any) => {
+    console.log(event.target);
+    if (refModalWrap.current && !refModalWrap.current.contains(event.target)) {
+      resetPage();
+      setModal(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutsideModal);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutsideModal);
+    };
+  }, [refModalWrap]);
 
   useEffect(() => {
     getImages();
@@ -87,7 +102,10 @@ const SelectImage: React.FC<selectImageComponent> = ({
 
   return (
     <div className="w-full h-full absolute backdrop-blur-sm flex justify-center items-center">
-      <div className="w-11/12 h-80vh bg-neutral-100 border border-custom-orange rounded-xl flex flex-col">
+      <div
+        ref={refModalWrap}
+        className="w-11/12 h-80vh bg-neutral-100 border border-custom-orange rounded-xl flex flex-col"
+      >
         <div className="w-full px-10 grid grid-cols-3 mt-5">
           <div className="w-full">
             <input

@@ -10,32 +10,7 @@ class AreaAtuacao(models.Model):
     imagem_page = models.ImageField(upload_to='atuacao/',
                                     verbose_name='Segunda Imagem da Pagina')
     icone = models.FileField(upload_to='atuacao/icons/', validators=[validate_icon_extension])
-    conteudo = EditorJsJSONField(
-        plugins=[
-            "@editorjs/image",
-            "@editorjs/header",
-            "@editorjs/link",
-            "@editorjs/list@latest",
-            "@editorjs/checklist",
-        ],
-        tools={
-            "Gist": {
-                "class": "Gist"  # Include the plugin class. See docs Editor.js plugins
-            },
-            "LinkTool": {
-                "class": "LinkTool",
-            },
-            "Image": {
-                'class': 'ImageTool',
-                "config": {
-                    "endpoints": {
-                        # Your custom backend file uploader endpoint
-                        "byFile": "/media/atuacao/"
-                    }
-                }
-            },
-        }
-    )
+    conteudo = models.JSONField()
 
     def __str__(self):
         return self.nome
@@ -45,32 +20,7 @@ class Diretrizes(models.Model):
     atuacao = models.ForeignKey(AreaAtuacao, on_delete=models.PROTECT, related_name='atuacao')
     descricao = models.CharField(max_length=300)
     imagem = models.ImageField(upload_to='atuacao/diretrizes/')
-    conteudo = EditorJsJSONField(
-        plugins=[
-            "@editorjs/image",
-            "@editorjs/header",
-            "@editorjs/link",
-            "@editorjs/list@latest",
-            "@editorjs/checklist",
-        ],
-        tools={
-            "Gist": {
-                "class": "Gist"  # Include the plugin class. See docs Editor.js plugins
-            },
-            "LinkTool": {
-                "class": "LinkTool",
-            },
-            "Image": {
-                'class': 'ImageTool',
-                "config": {
-                    "endpoints": {
-                        # Your custom backend file uploader endpoint
-                        "byFile": "/media/atuacao/"
-                    }
-                }
-            },
-        }
-    )
+    conteudo = models.JSONField()
 
     def __str__(self):
         return self.nome

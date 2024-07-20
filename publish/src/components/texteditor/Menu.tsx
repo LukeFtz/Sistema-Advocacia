@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useState } from "react";
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBold,
@@ -17,6 +19,9 @@ const Menu: React.FC = () => {
   const { editor } = useCurrentEditor();
   const [image, setImage] = useState<imageType | null>(null);
   const [modal, setModal] = useState<boolean>(false);
+  const [linkInput, setLinkInput] = useState<boolean>(false);
+  const [linkValue, setLinkValue] = useState<string>("");
+  const refLinkWrap = useRef<HTMLDivElement>(null);
 
   const toggleHeadingBtn = () => {
     if (editor) {
@@ -52,16 +57,61 @@ const Menu: React.FC = () => {
     setModal(true);
   };
 
-  const defineNewImage = useCallback(() => {
+  const defineNewImage = () => {
     if (image && editor) {
+      const auxImage = image;
       editor
         .chain()
         .focus()
-        .setImage({ src: image.image, alt: image.alt, title: image.title })
+        .setImage({
+          src: auxImage.image,
+          alt: auxImage.alt,
+          title: auxImage.title,
+        })
         .run();
       setImage(null);
     }
-  }, [editor]);
+  };
+
+  const addLink = () => {
+    setLinkInput(true);
+  };
+
+  const onLinkUpdate = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const auxLink = e.currentTarget.value;
+    setLinkValue(auxLink);
+  };
+
+  const defineLink = () => {
+    if (editor) {
+      editor
+        .chain()
+        .focus()
+        .extendMarkRange("link")
+        .setLink({ href: linkValue, target: "_blank" })
+        .run();
+      setLinkInput(false);
+      setLinkValue("");
+    }
+  };
+
+  const handleClickOutside = (event: any) => {
+    if (
+      linkInput &&
+      refLinkWrap.current &&
+      !refLinkWrap.current.contains(event.target)
+    ) {
+      setLinkInput(false);
+      setLinkValue("");
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [refLinkWrap]);
 
   useEffect(() => {
     if (image) {
@@ -132,9 +182,41 @@ const Menu: React.FC = () => {
       >
         <FontAwesomeIcon icon={faImage} />
       </button>
-      <button className="border border-custom-orange hover:bg-custom-orange hover:text-white py-1 px-4 rounded-lg transition-colors">
-        <FontAwesomeIcon icon={faLink} />
-      </button>
+      <div>
+        <button
+          onClick={addLink}
+          className={
+            editor?.isActive("link")
+              ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
+              : "border border-custom-orange hover:bg-custom-orange hover:text-white py-1 px-4 rounded-lg transition-colors"
+          }
+        >
+          <FontAwesomeIcon icon={faLink} />
+        </button>
+        {linkInput && (
+          <div
+            ref={refLinkWrap}
+            className="absolute bg-white z-10 flex gap-x-2 p-2 mt-1"
+          >
+            <input
+              type="url"
+              className="border border-custom-orange rounded-lg px-2"
+              value={linkValue}
+              onChange={onLinkUpdate}
+            />
+            <button
+              onClick={defineLink}
+              className={
+                linkValue !== ""
+                  ? "bg-custom-orange-btn hover:bg-custom-orange px-2 hover:text-white transition-colors"
+                  : "bg-neutral-500 px-2 text-white transition-colors pointer-events-none"
+              }
+            >
+              OK
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

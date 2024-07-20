@@ -30,7 +30,7 @@ import { EditorProps } from "@remirror/pm/view";
 const editorPropsStyle: EditorProps = {
   attributes: {
     class:
-      "border border-custom-orange my-2 rounded-lg p-5 h-70vh z-0 absolute overflow-auto",
+      "border border-custom-orange my-2 rounded-lg p-5 h-80vh z-0 absolute overflow-auto",
   },
 };
 
@@ -47,7 +47,12 @@ const extensions: Extensions = [
   Text,
   Bold,
   Italic,
-  Link,
+  Link.configure({
+    defaultProtocol: "https",
+    HTMLAttributes: {
+      class: "underline text-blue-800",
+    },
+  }),
   TaskItem.configure({
     nested: true,
     HTMLAttributes: {

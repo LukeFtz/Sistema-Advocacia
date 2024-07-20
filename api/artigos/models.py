@@ -18,34 +18,7 @@ class Artigo(models.Model):
       titulo = models.CharField(max_length=200,unique=True)
       descricao = models.CharField(max_length=300)
       imagem = models.ImageField(upload_to='artigos/')
-      conteudo = EditorJsJSONField(
-          plugins=[
-              "@editorjs/image",
-              "@editorjs/header",
-              "@editorjs/link",
-              "@editorjs/list@latest",
-              "@editorjs/checklist",
-          ],
-          tools={
-              "Gist": {
-                  "class": "Gist"  # Include the plugin class. See docs Editor.js plugins
-              },
-              "LinkTool": {
-                  "class": "LinkTool",
-              },
-              "Image": {
-                  'class': 'ImageTool',
-                  "config": {
-                      "endpoints": {
-                          # Your custom backend file uploader endpoint
-                          # "byFile": "/editorjs/image_upload/",
-                          "byFile": "/api/article/upload/",
-                          # "byUrl": 'http://localhost:8000/api/article/upload/',
-                      }
-                  }
-              },
-          }
-      )
+      conteudo = models.JSONField()
       autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))
       categoria = models.ManyToManyField(Categoria, related_name="categorias")
       created_at = models.DateTimeField(auto_now_add=True)
