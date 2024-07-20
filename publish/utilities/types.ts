@@ -1,5 +1,5 @@
 export interface selectImageComponent {
-  setUrl: (url: string | null) => void;
+  setImage: (image: imageType | null) => void;
   setModal: (modal: boolean) => void;
 }
 
@@ -7,7 +7,7 @@ export interface pagination {
   pagination: {
     prev: null | number;
     next: null | number;
-    current: string;
+    current: number;
     range: number[];
   };
 }
@@ -20,5 +20,5 @@ export interface imageType {
 }
 
 export interface imageGetReq extends pagination {
-  results: imageType;
+  results: imageType[];
 }

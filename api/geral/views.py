@@ -26,7 +26,7 @@ class ImageManagerViewSet(viewsets.ModelViewSet):
             picture.delete()
             return Response({"deleted":True}, status=status.HTTP_200_OK)
         except:
-            return Response({None}, status=status.HTTP_501_NOT_IMPLEMENTED)
+            return Response({"error":True}, status=status.HTTP_501_NOT_IMPLEMENTED)
 
 
 class NavbarViewSet(APIView):

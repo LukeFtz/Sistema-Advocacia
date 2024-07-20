@@ -1,4 +1,7 @@
 import TextEditor from "@/components/texteditor/TextEditor";
+import dynamic from "next/dynamic";
+
+// const TextEditor = dynamic(() => import("../components/texteditor/TextEditor"));
 
 export default function Home() {
   return (

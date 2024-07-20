@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBold,
@@ -11,10 +11,11 @@ import {
 import { faImage } from "@fortawesome/free-regular-svg-icons";
 import { useCurrentEditor } from "@tiptap/react";
 import SelectImage from "./SelectImage";
+import { imageType } from "@/utilities/types";
 
 const Menu: React.FC = () => {
   const { editor } = useCurrentEditor();
-  const [url, setUrl] = useState<string | null>(null);
+  const [image, setImage] = useState<imageType | null>(null);
   const [modal, setModal] = useState<boolean>(false);
 
   const toggleHeadingBtn = () => {
@@ -47,19 +48,34 @@ const Menu: React.FC = () => {
     }
   };
 
-  const addImage = useCallback(() => {
-    const url = window.prompt("URL");
+  const addImage = () => {
+    setModal(true);
+  };
 
-    if (url && editor) {
-      editor.chain().focus().setImage({ src: url }).run();
+  const defineNewImage = useCallback(() => {
+    if (image && editor) {
+      editor
+        .chain()
+        .focus()
+        .setImage({ src: image.image, alt: image.alt, title: image.title })
+        .run();
+      setImage(null);
     }
   }, [editor]);
 
+  useEffect(() => {
+    if (image) {
+      defineNewImage();
+    }
+  }, [image]);
+
   return (
     <div className="flex w-full gap-x-3">
-      <div className="fixed w-screen h-screen top-0 left-0 z-10">
-        <SelectImage setModal={setModal} setUrl={setUrl} />
-      </div>
+      {modal && (
+        <div className="fixed w-screen h-screen top-0 left-0 z-10">
+          <SelectImage setModal={setModal} setImage={setImage} />
+        </div>
+      )}
       <button
         onClick={toggleHeadingBtn}
         className={

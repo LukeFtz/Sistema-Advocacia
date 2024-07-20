@@ -1,7 +1,6 @@
 from rest_framework import pagination
 from rest_framework.response import Response
 
-
 class PaginationClass:
     def __init__(self,prev,next,current,range):
         self.prev=prev
@@ -15,6 +14,7 @@ class PaginationClass:
         return data
 
 class ViewsetsPagination(pagination.PageNumberPagination):
+    page_size = 20
     def get_paginated_response(self, data):
         return Response({
             'pagination':{
