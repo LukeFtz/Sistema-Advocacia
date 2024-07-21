@@ -1,7 +1,9 @@
 from rest_framework.exceptions import NotFound
+from rest_framework.parsers import JSONParser
+from rest_framework.utils import json
 
 from .models import AreaAtuacao, Diretrizes, AtuacaoSummary
-from rest_framework import viewsets
+from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
@@ -18,13 +20,21 @@ class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoGeralSerializer
     pagination_class = None
+
     # permission_classes = [permissions.IsAuthenticated]
 
 class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
-    queryset = AreaAtuacao.objects.all().order_by('nome')
+    # queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaonNavbarSerializer
     pagination_class = None
+    parser_classes = [JSONParser]
     # permission_classes = [permissions.IsAuthenticated]
+    def get_queryset(self):
+        data = AreaAtuacao.objects.all().order_by('nome')
+        for item in data:
+            item['blocks']:json.dumps(item['blocks'])
+        return data
+
 
 class DiretrizViewSet(viewsets.ModelViewSet):
     queryset = Diretrizes.objects.all().order_by('id').reverse()

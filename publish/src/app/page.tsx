@@ -9,7 +9,7 @@ export default function Home() {
       <div className="w-10/12 flex flex-col items-center gap-y-5">
         <div className="w-1/5">
           <Image
-            src={logo_page} //Check Host Side
+            src={logo_page} 
             alt={"Logo"}
             width={100}
             height={100}

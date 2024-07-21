@@ -11,10 +11,12 @@ class AreaAtuacaoSerializer(serializers.ModelSerializer):
         model = AreaAtuacao
         fields = ['id', 'nome', 'imagem', 'imagem_page','icone', 'conteudo']
 
-class AreaAtuacaoGeralSerializer(serializers.ModelSerializer):
+class AreaAtuacaoGeralSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = AreaAtuacao
-        fields = ['id', 'nome', 'imagem']
+        fields = ['id', 'nome','url']
+
+
 class AreaAtuacaonNavbarSerializer(serializers.ModelSerializer):
     class Meta:
         model = AreaAtuacao
@@ -24,7 +26,6 @@ class AreaAtuacaoDiretrizSerializer(serializers.ModelSerializer):
     class Meta:
         model = AreaAtuacao
         fields = ['id', 'nome']
-
 
 class DiretrizSerializer(serializers.ModelSerializer):
     atuacao = AreaAtuacaoDiretrizSerializer()
