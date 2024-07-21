@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { Noto_Sans, Noto_Sans_Display } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+import NavBar from "@/components/geral/Navbar";
 config.autoAddCss = false;
 
 const inter = Inter({ subsets: ["latin"] });
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body
         className={`${inter.className} ${noto_sans.variable} ${noto_sans_display.variable}`}
       >
+        <NavBar />
         {children}
       </body>
     </html>
