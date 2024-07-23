@@ -1,10 +1,14 @@
 "use client";
+import { textEdittComponent } from "@/utilities/types";
 import { useCurrentEditor } from "@tiptap/react";
 import React from "react";
 
 // import { Container } from './styles';
 
-const EditorFooter: React.FC = () => {
+const EditorFooter: React.FC<textEdittComponent> = ({
+  setPost,
+  setTextCont,
+}) => {
   const { editor } = useCurrentEditor();
 
   const sendData = () => {

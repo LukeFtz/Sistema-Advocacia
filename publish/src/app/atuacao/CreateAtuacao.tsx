@@ -1,0 +1,231 @@
+"use client";
+import { Input } from "@/components/geral/Input";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { JSONContent } from "@tiptap/react";
+
+const TextEditor = dynamic(
+  () => import("../../components/texteditor/TextEditor")
+);
+
+const CreateAtuacao: React.FC = () => {
+  const [name, setName] = useState<string>("");
+  const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
+  const [imageSecondPath, setImageSecondPath] = useState<
+    string | ArrayBuffer | null
+  >(null);
+  const [iconPath, setIconPath] = useState<string | ArrayBuffer | null>(null);
+  const [post, setPost] = useState<boolean>(false);
+  const [textContent, setTextCont] = useState<JSONContent | null>(null);
+  const formData = new FormData();
+
+  //   const readerSecondary = new FileReader();
+  //   const readerIcon = new FileReader();
+
+  //   const defineFirstPreview = () => {
+  //     setImagePath(reader.result);
+  //   };
+
+  //   const defineSecondPreview = () => {
+  //     setImageSecondPath(readerSecondary.result);
+  //   };
+
+  //   const defineIconPreview = () => {
+  //     setImagePath(readerIcon.result);
+  //   };
+
+  const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.currentTarget.files) {
+      formData.set("image", e.currentTarget.files[0]);
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        setImagePath(reader.result);
+      });
+
+      reader.readAsDataURL(e.currentTarget.files[0]);
+    }
+  };
+
+  const onImageSecondaryChange = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    if (e.currentTarget.files) {
+      formData.set("image_imagem_page", e.currentTarget.files[0]);
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        setImageSecondPath(reader.result);
+      });
+
+      reader.readAsDataURL(e.currentTarget.files[0]);
+    }
+  };
+
+  const onImageIconChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.currentTarget.files) {
+      formData.set("icone", e.currentTarget.files[0]);
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        setIconPath(reader.result);
+      });
+
+      reader.readAsDataURL(e.currentTarget.files[0]);
+    }
+  };
+
+  //   useEffect(() => {
+  //     reader.addEventListener("load", defineFirstPreview);
+  //     readerSecondary.addEventListener("load", defineSecondPreview);
+  //     readerIcon.addEventListener("load", defineIconPreview);
+  //     return (
+  //       reader.removeEventListener("load", defineFirstPreview),
+  //       readerSecondary.removeEventListener("load", defineSecondPreview),
+  //       readerIcon.removeEventListener("load", defineIconPreview)
+  //     );
+  //   }, []);
+
+  return (
+    <div className="w-full h-full absolute backdrop-blur-sm bg-black-opacity  flex justify-center items-center">
+      <div className="w-11/12 h-90vh bg-white overflow-hidden rounded-xl flex flex-col  py-2">
+        <div className="overflow-y-auto">
+          <div className="w-full px-10 grid grid-cols-3 my-5">
+            <div className="w-full"></div>
+            <div>
+              <p className="font-noto_sans text-center text-2xl text-neutral-600">
+                Adicionar Área de Atuação
+              </p>
+            </div>
+            <div className="w-full flex justify-end">
+              <button
+                //   onClick={closeModal}
+                className="w-8 h-8 border border-red-600 hover:bg-red-600 transition-colors rounded-full text-red-600 hover:text-white"
+              >
+                X
+              </button>
+            </div>
+          </div>
+          <div className="w-11/12 mx-auto">
+            <form className="flex flex-col">
+              <div className="w-11/12 flex flex-col mx-auto gap-y-5">
+                <div className="items-center gap-x-3 grid grid-cols-12 ">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Nome:
+                  </label>
+                  <div className="col-span-10">
+                    <Input
+                      setValue={setName}
+                      name="nome"
+                      value={name}
+                      lenght={80}
+                    />
+                  </div>
+                </div>
+                <div className="items-center gap-x-3 grid grid-cols-12">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Imagem Principal:
+                  </label>
+                  <div className="col-span-10 flex gap-x-10 items-center">
+                    <input
+                      className="hidden"
+                      type="file"
+                      id="image_uploads"
+                      name="image_uploads"
+                      onChange={(e) => onImageChange(e)}
+                      accept="image/png, image/jpeg"
+                    />
+                    <label
+                      className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+                        transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                      htmlFor="image_uploads"
+                    >
+                      +
+                    </label>
+                    {imagePath && (
+                      <div className="">
+                        <img
+                          alt="preview image"
+                          src={imagePath}
+                          object-fit="contain"
+                          className="h-52"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="items-center gap-x-3 grid grid-cols-12">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Imagem Secundária:
+                  </label>
+                  <div className="col-span-10 flex gap-x-10 items-center">
+                    <input
+                      className="hidden"
+                      type="file"
+                      id="image_secondary_uploads"
+                      name="image_secondary_uploads"
+                      onChange={(e) => onImageSecondaryChange(e)}
+                      accept="image/png, image/jpeg"
+                    />
+                    <label
+                      className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+                    transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                      htmlFor="image_secondary_uploads"
+                    >
+                      +
+                    </label>
+                    {imageSecondPath && (
+                      <div className="">
+                        <img
+                          alt="preview image"
+                          src={imageSecondPath}
+                          object-fit="contain"
+                          className="h-52"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="items-center gap-x-3 grid grid-cols-12">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Icone:
+                  </label>
+                  <div className="col-span-10 flex gap-x-10 items-center">
+                    <input
+                      className="hidden"
+                      type="file"
+                      id="icon_uploads"
+                      name="icon_uploads"
+                      onChange={(e) => onImageIconChange(e)}
+                      accept=".svg"
+                    />
+                    <label
+                      className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+                    transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                      htmlFor="icon_uploads"
+                    >
+                      +
+                    </label>
+                    {iconPath && (
+                      <div className="">
+                        <img
+                          alt="preview image"
+                          src={iconPath}
+                          object-fit="contain"
+                          className="h-32"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <div className="w-full mt-10 mb-5">
+                <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
+                <TextEditor setPost={setPost} setTextCont={setTextCont} />
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CreateAtuacao;

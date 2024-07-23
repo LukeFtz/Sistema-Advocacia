@@ -26,11 +26,12 @@ import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import Image from "@tiptap/extension-image";
 import { EditorProps } from "@remirror/pm/view";
+import { textEdittComponent } from "@/utilities/types";
 
 const editorPropsStyle: EditorProps = {
   attributes: {
     class:
-      "border border-custom-orange my-2 rounded-lg p-5 h-80vh z-0 absolute overflow-auto",
+      "border border-custom-orange my-2 rounded-lg p-5 h-80vh w-full z-0 absolute overflow-auto",
   },
 };
 
@@ -80,15 +81,15 @@ const extensions: Extensions = [
   }),
 ];
 
-const TextEditor = () => {
+const TextEditor = ({ setPost, setTextCont }: textEdittComponent) => {
   return (
-    <div className="h-screen">
+    <div className="w-full">
       <EditorProvider
         injectCSS={true}
         extensions={extensions}
         editorProps={editorPropsStyle}
         slotBefore={<Menu />}
-        slotAfter={<EditorFooter />}
+        slotAfter={<EditorFooter setPost={setPost} setTextCont={setTextCont} />}
       />
     </div>
   );
