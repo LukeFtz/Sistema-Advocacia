@@ -1,4 +1,7 @@
-import { LIST_ATUACAO_END_POINT } from "@/utilities/constants";
+import {
+  FULL_ATUACAO_END_POINT,
+  LIST_ATUACAO_END_POINT,
+} from "@/utilities/constants";
 import { NextRequest } from "next/server";
 
 export async function GET() {
@@ -7,7 +10,7 @@ export async function GET() {
       headers: {
         "Content-Type": "application/json",
       },
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     const data = await res.json();
     return Response.json(data);
@@ -20,7 +23,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const auxBody = await req.formData();
-    const res = await fetch(process.env.API_HOST + LIST_ATUACAO_END_POINT, {
+    const res = await fetch(process.env.API_HOST + FULL_ATUACAO_END_POINT, {
       method: "POST",
       body: auxBody,
     });

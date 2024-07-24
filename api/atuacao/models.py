@@ -4,8 +4,6 @@ from .validators import validate_icon_extension
 
 class AreaAtuacao(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
-    home = models.BooleanField()
-    posicao = models.IntegerField(unique=True, verbose_name='Posição', blank=True, null=True)
     imagem = models.ImageField(upload_to='atuacao/')
     imagem_page = models.ImageField(upload_to='atuacao/',
                                     verbose_name='Segunda Imagem da Pagina')

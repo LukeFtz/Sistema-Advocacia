@@ -11,7 +11,6 @@ const PageContent: React.FC = () => {
 
   const getAtuacaoData = async () => {
     const auxData = await getAtuacaoList();
-    console.log(auxData);
     setAtuacaoData(auxData);
   };
 

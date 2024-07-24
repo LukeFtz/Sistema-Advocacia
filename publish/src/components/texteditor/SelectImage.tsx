@@ -82,7 +82,6 @@ const SelectImage: React.FC<selectImageComponent> = ({
     }
   };
   const handleClickOutsideModal = (event: any) => {
-    console.log(event.target);
     if (refModalWrap.current && !refModalWrap.current.contains(event.target)) {
       resetPage();
       setModal(false);
@@ -113,7 +112,7 @@ const SelectImage: React.FC<selectImageComponent> = ({
               type="file"
               id="image_uploads"
               name="image_uploads"
-              onChange={(e) => onImageChange(e)}
+              onChange={onImageChange}
               accept="image/png, image/jpeg"
             />
             <label

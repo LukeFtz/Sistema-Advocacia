@@ -1,32 +1,47 @@
 "use client";
 import { textEdittComponent } from "@/utilities/types";
 import { useCurrentEditor } from "@tiptap/react";
-import React from "react";
+import React, { memo, useEffect } from "react";
 
 // import { Container } from './styles';
+// const TextEditor = memo(function TextEditorComponent({
+//   setTextCont,
+//   content,
+// }: textEdittComponent) {
 
-const EditorFooter: React.FC<textEdittComponent> = ({
-  setPost,
+const EditorFooter = memo(function TextEditorComponent({
+  content,
   setTextCont,
-}) => {
+}: textEdittComponent) {
+  // const EditorFooter: React.FC<textEdittComponent> = ({
+  //   setTextCont,
+  //   content,
+  // }) => {
   const { editor } = useCurrentEditor();
 
   const sendData = () => {
     if (editor) {
-      console.log(editor.getJSON());
+      setTextCont(editor.getJSON());
     }
   };
+
+  useEffect(() => {
+    if (content && editor) {
+      editor.commands.setContent(content, true);
+    }
+  }, [content]);
 
   return (
     <div className="w-full flex justify-end">
       <button
         onClick={sendData}
+        type="submit"
         className="px-8 py-4 bg-custom-orange-btn hover:bg-custom-orange transition-colors hover:text-white"
       >
         Publicar
       </button>
     </div>
   );
-};
+});
 
 export default EditorFooter;

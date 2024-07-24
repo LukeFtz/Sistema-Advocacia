@@ -6,6 +6,7 @@ import {
   EditorProvider,
   Extensions,
   useCurrentEditor,
+  generateHTML,
 } from "@tiptap/react";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
@@ -27,6 +28,7 @@ import TaskList from "@tiptap/extension-task-list";
 import Image from "@tiptap/extension-image";
 import { EditorProps } from "@remirror/pm/view";
 import { textEdittComponent } from "@/utilities/types";
+import { memo } from "react";
 
 const editorPropsStyle: EditorProps = {
   attributes: {
@@ -81,18 +83,22 @@ const extensions: Extensions = [
   }),
 ];
 
-const TextEditor = ({ setPost, setTextCont }: textEdittComponent) => {
+const TextEditor = memo(function TextEditorComponent({
+  setTextCont,
+  content,
+}: textEdittComponent) {
   return (
     <div className="w-full">
       <EditorProvider
         injectCSS={true}
+        autofocus={true}
         extensions={extensions}
         editorProps={editorPropsStyle}
         slotBefore={<Menu />}
-        slotAfter={<EditorFooter setPost={setPost} setTextCont={setTextCont} />}
+        slotAfter={<EditorFooter setTextCont={setTextCont} content={content} />}
       />
     </div>
   );
-};
+});
 
 export default TextEditor;

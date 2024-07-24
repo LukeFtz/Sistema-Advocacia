@@ -128,6 +128,7 @@ const Menu: React.FC = () => {
       )}
       <button
         onClick={toggleHeadingBtn}
+        type="button"
         className={
           editor?.isActive("heading", { level: 2 })
             ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -138,6 +139,7 @@ const Menu: React.FC = () => {
       </button>
       <button
         onClick={toggleBoldBtn}
+        type="button"
         className={
           editor?.isActive("bold")
             ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -148,6 +150,7 @@ const Menu: React.FC = () => {
       </button>
       <button
         onClick={toggleItalicBtn}
+        type="button"
         className={
           editor?.isActive("italic")
             ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -158,6 +161,7 @@ const Menu: React.FC = () => {
       </button>
       <button
         onClick={toggleListBtn}
+        type="button"
         className={
           editor?.isActive("bulletList")
             ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -168,6 +172,7 @@ const Menu: React.FC = () => {
       </button>
       <button
         onClick={toggleTaskListBtn}
+        type="button"
         className={
           editor?.isActive("taskList")
             ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -178,6 +183,7 @@ const Menu: React.FC = () => {
       </button>
       <button
         onClick={addImage}
+        type="button"
         className="border border-custom-orange hover:bg-custom-orange hover:text-white py-1 px-4 rounded-lg transition-colors"
       >
         <FontAwesomeIcon icon={faImage} />
@@ -185,6 +191,7 @@ const Menu: React.FC = () => {
       <div>
         <button
           onClick={addLink}
+          type="button"
           className={
             editor?.isActive("link")
               ? "border border-custom-orange bg-custom-orange text-white py-1 px-4 rounded-lg transition-colors"
@@ -206,6 +213,7 @@ const Menu: React.FC = () => {
             />
             <button
               onClick={defineLink}
+              type="button"
               className={
                 linkValue !== ""
                   ? "bg-custom-orange-btn hover:bg-custom-orange px-2 hover:text-white transition-colors"

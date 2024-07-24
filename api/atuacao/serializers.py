@@ -2,14 +2,10 @@ from rest_framework.utils import json
 from .models import AreaAtuacao, Diretrizes
 from rest_framework import serializers
 
-class AreaAtuacaoSerializer(serializers.ModelSerializer):
-    conteudo = serializers.SerializerMethodField()
-
-    def get_conteudo(self, obj):
-        return json.loads(obj.conteudo)
+class AreaAtuacaoSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = AreaAtuacao
-        fields = ['id', 'nome', 'imagem', 'imagem_page','icone', 'conteudo']
+        fields = ['id', 'nome', 'imagem', 'imagem_page','icone', 'conteudo','url']
 
 class AreaAtuacaoGeralSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:

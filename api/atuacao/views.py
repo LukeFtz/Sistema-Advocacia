@@ -24,16 +24,16 @@ class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     # permission_classes = [permissions.IsAuthenticated]
 
 class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
-    # queryset = AreaAtuacao.objects.all().order_by('nome')
+    queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaonNavbarSerializer
     pagination_class = None
-    parser_classes = [JSONParser]
     # permission_classes = [permissions.IsAuthenticated]
-    def get_queryset(self):
-        data = AreaAtuacao.objects.all().order_by('nome')
-        for item in data:
-            item['blocks']:json.dumps(item['blocks'])
-        return data
+
+    # def get_queryset(self):
+    #     data = AreaAtuacao.objects.all().order_by('nome')
+    #     for item in data:
+    #         item['blocks']:json.dumps(item['blocks'])
+    #     return data
 
 
 class DiretrizViewSet(viewsets.ModelViewSet):

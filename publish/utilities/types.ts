@@ -6,7 +6,7 @@ export interface selectImageComponent {
 }
 
 export interface textEdittComponent {
-  setPost: (post: boolean) => void;
+  content: JSONContent | null;
   setTextCont: (textContent: JSONContent | null) => void;
 }
 
@@ -41,4 +41,30 @@ export interface inputType {
   name: string;
   value: string;
   setValue: (texvalue: string) => void;
+}
+
+export interface atuacaoContent {
+  id: number;
+  nome: string;
+  imagem: string;
+  imagem_page: string;
+  icone: string;
+  url: string;
+  conteudo: JSONContent;
+}
+
+export interface createAtuacaoComponent {
+  setAtuacaoCreated: (atuacaoCreated: atuacaoListReq | null) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface updateAtuacaoComponent {
+  atuacaoSelected: atuacaoListReq;
+  setAtuacaoUpdated: (atuacaoUpdated: atuacaoListReq | null) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface btnClickComponent {
+  valid: boolean;
+  setClick: (click: boolean) => void;
 }
