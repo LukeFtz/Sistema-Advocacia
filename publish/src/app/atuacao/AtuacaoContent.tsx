@@ -1,5 +1,5 @@
 "use client";
-import { atuacaoListReq } from "@/utilities/types";
+import { atuacaoContentType, atuacaoListReq } from "@/utilities/types";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,7 +9,10 @@ import SelectButton from "@/components/geral/Button";
 const CreateAtuacao = dynamic(() => import("./CreateAtuacao"));
 const UpdateAtuacao = dynamic(() => import("./UpdateAtuacao"));
 
-const PageContent: React.FC<{ data: atuacaoListReq[] | null }> = ({ data }) => {
+const PageContent: React.FC<atuacaoContentType> = ({
+  data,
+  setAtuacaoSelectedReq,
+}) => {
   const [dataList, setDataList] = useState<atuacaoListReq[] | null>(null);
   const [atuacaoSelected, setAtuacaoSelected] = useState<atuacaoListReq | null>(
     null
@@ -60,6 +63,13 @@ const PageContent: React.FC<{ data: atuacaoListReq[] | null }> = ({ data }) => {
       setAtuacaoUpdated(null);
     }
   }, [atuacaoUpdated, dataList]);
+
+  useEffect(() => {
+    if (atuacaoPick && atuacaoSelected) {
+      setAtuacaoSelectedReq(atuacaoSelected);
+      setAtuacaoPick(false);
+    }
+  }, [atuacaoPick, atuacaoSelected]);
 
   useEffect(() => {
     setDataList(data);

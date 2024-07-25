@@ -24,14 +24,20 @@ class AreaAtuacaoDiretrizSerializer(serializers.ModelSerializer):
         fields = ['id', 'nome']
 
 class DiretrizSerializer(serializers.ModelSerializer):
-    atuacao = AreaAtuacaoDiretrizSerializer()
-    conteudo = serializers.SerializerMethodField()
-    def get_conteudo(self,obj):
-        return json.loads(obj.conteudo)
+    # atuacao = AreaAtuacaoDiretrizSerializer()
+    # conteudo = serializers.SerializerMethodField()
+    # def get_conteudo(self,obj):
+    #     return json.loads(obj.conteudo)
 
     class Meta:
         model = Diretrizes
         fields = ['id', 'nome', 'atuacao', 'descricao', 'imagem', 'conteudo']
+
+
+class DiretrizListSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Diretrizes
+        fields = ['id', 'nome', 'url']
 
 class AtuacaoSummarySerializer(serializers.Serializer):
     count = serializers.IntegerField()

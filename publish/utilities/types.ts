@@ -36,6 +36,12 @@ export interface atuacaoListReq {
   url: string;
 }
 
+export interface diretrizListReq {
+  id: number;
+  nome: string;
+  url: string;
+}
+
 export interface inputType {
   lenght: number;
   name: string;
@@ -53,6 +59,15 @@ export interface atuacaoContent {
   conteudo: JSONContent;
 }
 
+export interface diretrizContent {
+  id: number;
+  nome: string;
+  atuacao: number;
+  descricao: string;
+  imagem: string;
+  conteudo: JSONContent;
+}
+
 export interface createAtuacaoComponent {
   setAtuacaoCreated: (atuacaoCreated: atuacaoListReq | null) => void;
   setModal: (modal: boolean) => void;
@@ -64,7 +79,28 @@ export interface updateAtuacaoComponent {
   setModal: (modal: boolean) => void;
 }
 
+export interface updateDiretrizComponent {
+  diretrizSelected: diretrizListReq;
+  setDiretrizUpdated: (diretrizSelected: diretrizListReq | null) => void;
+}
+
 export interface btnClickComponent {
   valid: boolean;
   setClick: (click: boolean) => void;
+}
+
+export interface atuacaoContentType {
+  data: atuacaoListReq[] | null;
+  setAtuacaoSelectedReq: (atuacaoSelectedReq: atuacaoListReq | null) => void;
+}
+
+export interface diretrizContentType {
+  data: atuacaoListReq[] | null;
+  diretrizSelected: diretrizListReq | null;
+  setDiretrizSelected: (diretrizSelected: diretrizListReq | null) => void;
+  updateData: diretrizContent | null;
+  setUpdateData: (updateData: diretrizContent | null) => void;
+  diretrizUpdateBtn: boolean;
+  setDiretrizUpdateBtn: (diretrizUpdateBtn: boolean) => void;
+  // atuacaoSelectedReq: atuacaoListReq
 }

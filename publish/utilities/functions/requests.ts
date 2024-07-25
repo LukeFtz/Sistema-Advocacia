@@ -1,6 +1,8 @@
 import {
   atuacaoContent,
   atuacaoListReq,
+  diretrizContent,
+  diretrizListReq,
   imageGetReq,
   imageType,
 } from "../types";
@@ -59,5 +61,38 @@ export const pathAtuacao = async (body: FormData, id: number) => {
     body,
   });
   const data: atuacaoContent | null = await res.json();
+  return data;
+};
+
+export const getDiretrizList = async (atuacao: number) => {
+  const res = await fetch("/api/atuacao/diretriz?atuacao=" + atuacao, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: diretrizListReq[] | null = await res.json();
+  return data;
+};
+
+export const getDiretrizItem = async (id: number) => {
+  const res = await fetch("/api/atuacao/diretriz/item?id=" + id, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: diretrizContent | null = await res.json();
+
+  if (process.env.NODE_ENV == "development" && data) {
+    data.imagem = data.imagem.replace("http://api", "http://localhost");
+  }
+  return data;
+};
+
+export const pathDiretriz = async (body: FormData, id: number) => {
+  const res = await fetch("/api/atuacao/diretriz/item?id=" + id, {
+    method: "PATCH",
+    body,
+  });
+  const data: diretrizContent | null = await res.json();
   return data;
 };

@@ -7,7 +7,8 @@ from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
-                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer, AtuacaoSummarySerializer)
+                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer, AtuacaoSummarySerializer,
+                          DiretrizListSerializer)
 from rest_framework.response import Response
 
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
@@ -41,6 +42,14 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     serializer_class = DiretrizSerializer
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
+
+    def list(self, request):
+        requested_atuacao = int(request.query_params['atuacao'])
+        atuacao = AreaAtuacao.objects.get(id=requested_atuacao)
+        queryset = Diretrizes.objects.filter(atuacao=atuacao)
+        serializer_class = DiretrizListSerializer(queryset,many=True,context = {'request': request}).data
+        return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
+
 
 class AtuacaoPageViewSet(APIView):
     def get(self, request, atuacao=None):
