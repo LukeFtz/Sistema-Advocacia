@@ -5,6 +5,7 @@ import {
   diretrizListReq,
   imageGetReq,
   imageType,
+  resDelete,
 } from "../types";
 
 export const getImagesList = async () => {
@@ -55,6 +56,17 @@ export const getAtuacaoItem = async (id: number) => {
   return data;
 };
 
+export const deleteAtuacaoItem = async (id: number) => {
+  const res = await fetch("/api/atuacao/item?id=" + id, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: resDelete | null = await res.json();
+  return data;
+};
+
 export const pathAtuacao = async (body: FormData, id: number) => {
   const res = await fetch("/api/atuacao/item?id=" + id, {
     method: "PATCH",
@@ -94,5 +106,25 @@ export const pathDiretriz = async (body: FormData, id: number) => {
     body,
   });
   const data: diretrizContent | null = await res.json();
+  return data;
+};
+
+export const postDiretriz = async (body: FormData) => {
+  const res = await fetch("/api/atuacao/diretriz", {
+    method: "POST",
+    body,
+  });
+  const data: diretrizContent | null = await res.json();
+  return data;
+};
+
+export const deleteDiretriz = async (id: number) => {
+  const res = await fetch("/api/atuacao/diretriz/item?id=" + id, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: resDelete | null = await res.json();
   return data;
 };

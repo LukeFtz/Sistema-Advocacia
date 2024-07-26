@@ -17,6 +17,11 @@ class AreaAtuacaoViewSet(viewsets.ModelViewSet):
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
 
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
 class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoGeralSerializer
@@ -49,6 +54,11 @@ class DiretrizViewSet(viewsets.ModelViewSet):
         queryset = Diretrizes.objects.filter(atuacao=atuacao)
         serializer_class = DiretrizListSerializer(queryset,many=True,context = {'request': request}).data
         return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
+
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
 
 
 class AtuacaoPageViewSet(APIView):

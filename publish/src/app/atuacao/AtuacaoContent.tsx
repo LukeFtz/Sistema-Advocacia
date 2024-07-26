@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import SelectButton from "@/components/geral/Button";
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { deleteAtuacaoItem } from "@/utilities/functions/requests";
 
 const CreateAtuacao = dynamic(() => import("./CreateAtuacao"));
 const UpdateAtuacao = dynamic(() => import("./UpdateAtuacao"));
@@ -37,6 +39,18 @@ const PageContent: React.FC<atuacaoContentType> = ({
 
   const openUpdate = () => {
     setModalUpdate(true);
+  };
+
+  const deleteItem = async () => {
+    if (atuacaoSelected) {
+      const auxData = await deleteAtuacaoItem(atuacaoSelected.id);
+      if (auxData && dataList) {
+        let auxList = dataList.filter((item) => {
+          return item.id !== auxData.id;
+        });
+        setDataList(auxList);
+      }
+    }
   };
 
   useEffect(() => {
@@ -99,13 +113,14 @@ const PageContent: React.FC<atuacaoContentType> = ({
           <h2 className="text-3xl font-noto_sans">Área de Atuação</h2>
           <div className="flex gap-x-3 items-center">
             <p className="font-noto_sans">Adicionar nova Área de Atuação</p>
-            <div
+            <button
+              type="button"
               onClick={openCreate}
-              className="px-6 py-1 hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+              className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                 transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
             >
               +
-            </div>
+            </button>
           </div>
         </div>
         <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
@@ -128,14 +143,14 @@ const PageContent: React.FC<atuacaoContentType> = ({
           <div className="flex gap-x-3 items-center">
             <button
               type="button"
-              onClick={openUpdate}
+              onClick={deleteItem}
               className={
                 atuacaoSelected
-                  ? "px-6 py-1 hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                  : "pointer-events-none px-6 py-1 hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
               }
             >
-              <FontAwesomeIcon icon={faPenToSquare} />
+              <FontAwesomeIcon icon={faTrash} />
             </button>
             <p
               className={
@@ -144,14 +159,38 @@ const PageContent: React.FC<atuacaoContentType> = ({
                   : "font-noto_sans text-neutral-500"
               }
             >
-              Editar
+              Excluir
             </p>
           </div>
-          <div>
-            <SelectButton
-              valid={atuacaoSelected ? true : false}
-              setClick={setAtuacaoPick}
-            />
+          <div className="flex gap-x-10">
+            <div className="flex gap-x-3 items-center">
+              <button
+                type="button"
+                onClick={openUpdate}
+                className={
+                  atuacaoSelected
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                }
+              >
+                <FontAwesomeIcon icon={faPenToSquare} />
+              </button>
+              <p
+                className={
+                  atuacaoSelected
+                    ? "font-noto_sans"
+                    : "font-noto_sans text-neutral-500"
+                }
+              >
+                Editar
+              </p>
+            </div>
+            <div>
+              <SelectButton
+                valid={atuacaoSelected ? true : false}
+                setClick={setAtuacaoPick}
+              />
+            </div>
           </div>
         </div>
       </div>

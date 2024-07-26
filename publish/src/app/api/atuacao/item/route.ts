@@ -41,3 +41,21 @@ export async function PATCH(req: NextRequest) {
     return Response.json(null);
   }
 }
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const searchParams = req.nextUrl.searchParams;
+    const id = searchParams.get("id");
+    const res = await fetch(
+      process.env.API_HOST + FULL_ATUACAO_END_POINT + id + "/",
+      {
+        method: "DELETE",
+      }
+    );
+    const data = await res.json();
+    return Response.json(data);
+  } catch (e) {
+    console.log(e);
+    return Response.json(null);
+  }
+}

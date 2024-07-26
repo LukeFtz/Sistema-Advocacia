@@ -25,6 +25,21 @@ export async function GET(req: NextRequest) {
   }
 }
 
+export async function POST(req: NextRequest) {
+  try {
+    const auxBody = await req.formData();
+    const res = await fetch(process.env.API_HOST + LIST_DIRETRIZ_END_POINT, {
+      method: "POST",
+      body: auxBody,
+    });
+    const data = await res.json();
+    return Response.json(data);
+  } catch (e) {
+    console.log(e);
+    return Response.json(null);
+  }
+}
+
 export async function PATCH(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams;

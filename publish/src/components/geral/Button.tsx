@@ -12,8 +12,8 @@ const SelectButton: React.FC<btnClickComponent> = ({ valid, setClick }) => {
       onClick={handleClick}
       className={
         valid
-          ? "w-40 h-12 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
-          : "pointer-events-none w-40 h-12 flex justify-center items-center border border-neutral-500 transition-colors rounded-lg text-lg font-noto_sans text-neutral-500"
+          ? "w-40 h-11 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+          : "pointer-events-none w-40 h-11 flex justify-center items-center border border-neutral-500 transition-colors rounded-lg text-lg font-noto_sans text-neutral-500"
       }
     >
       Selecionar

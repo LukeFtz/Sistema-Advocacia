@@ -65,6 +65,7 @@ export interface diretrizContent {
   atuacao: number;
   descricao: string;
   imagem: string;
+  url: string;
   conteudo: JSONContent;
 }
 
@@ -82,6 +83,11 @@ export interface updateAtuacaoComponent {
 export interface updateDiretrizComponent {
   diretrizSelected: diretrizListReq;
   setDiretrizUpdated: (diretrizSelected: diretrizListReq | null) => void;
+}
+
+export interface createDiretrizComponent {
+  atuacaoSelected: atuacaoListReq;
+  setDiretrizCreated: (diretrizCreated: diretrizListReq | null) => void;
 }
 
 export interface btnClickComponent {
@@ -102,5 +108,9 @@ export interface diretrizContentType {
   setUpdateData: (updateData: diretrizContent | null) => void;
   diretrizUpdateBtn: boolean;
   setDiretrizUpdateBtn: (diretrizUpdateBtn: boolean) => void;
-  // atuacaoSelectedReq: atuacaoListReq
+  atuacaoSelectedReq: atuacaoListReq;
+}
+
+export interface resDelete {
+  id: number;
 }

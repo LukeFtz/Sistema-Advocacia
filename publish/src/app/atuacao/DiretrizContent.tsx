@@ -4,8 +4,11 @@ import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { deleteDiretriz } from "@/utilities/functions/requests";
 
 const UpdateDiretriz = dynamic(() => import("./UpdateDiretriz"));
+const CreateDiretriz = dynamic(() => import("./CreateDiretriz"));
 
 const DiretrizContent: React.FC<diretrizContentType> = ({
   data,
@@ -15,28 +18,58 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
   updateData,
   diretrizUpdateBtn,
   setDiretrizUpdateBtn,
-  //   atuacaoSelectedReq,
+  atuacaoSelectedReq,
 }) => {
   const [dataList, setDataList] = useState<diretrizListReq[] | null>(null);
   const [diretrizUpdated, setDiretrizUpdated] =
     useState<diretrizListReq | null>(null);
+  const [diretrizCreated, setDiretrizCreated] =
+    useState<diretrizListReq | null>(null);
+
+  const [diretrizCreateBtn, setDiretrizCreateBtn] = useState<boolean>(false);
+  const [diretrizPick, setDiretrizPick] = useState<diretrizListReq | null>(
+    null
+  );
 
   const selectItem = (item: diretrizListReq) => {
-    setDiretrizSelected(item);
+    setDiretrizPick(item);
+  };
+
+  const deleteItem = async () => {
+    if (diretrizPick) {
+      const auxData = await deleteDiretriz(diretrizPick.id);
+      if (auxData && dataList) {
+        let auxList = dataList.filter((item) => {
+          return item.id !== auxData.id;
+        });
+        setDataList(auxList);
+      }
+    }
   };
 
   const updateItem = () => {
+    setDiretrizCreateBtn(false);
+    setDiretrizSelected(diretrizPick);
     setDiretrizUpdateBtn(true);
   };
 
-  // useEffect(() => {
-  //     if (atuacaoCreated && dataList) {
-  //       const auxData = [...dataList];
-  //       auxData.unshift(atuacaoCreated);
-  //       setDataList(auxData);
-  //       setAtuacaoCreated(null);
-  //     }
-  //   }, [atuacaoCreated, dataList]);
+  const createItem = () => {
+    setDiretrizPick(null);
+    setDiretrizUpdateBtn(false);
+    setDiretrizCreateBtn(true);
+    setUpdateData(null);
+    setDiretrizSelected(null);
+  };
+
+  useEffect(() => {
+    if (diretrizCreated && dataList) {
+      const auxData = [...dataList];
+      auxData.unshift(diretrizCreated);
+      setDataList(auxData);
+      setDiretrizCreated(null);
+      setDiretrizCreateBtn(false);
+    }
+  }, [diretrizCreated, dataList]);
 
   useEffect(() => {
     if (diretrizUpdated && dataList) {
@@ -55,13 +88,6 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
     }
   }, [diretrizUpdated, dataList]);
 
-  // useEffect(() => {
-  //   if (atuacaoPick && atuacaoSelected) {
-  //     setAtuacaoSelectedReq(atuacaoSelected);
-  //     setAtuacaoPick(false);
-  //   }
-  // }, [atuacaoPick, atuacaoSelected]);
-
   useEffect(() => {
     setDataList(data);
   }, [data]);
@@ -79,7 +105,7 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
                 key={item.id}
                 onClick={() => selectItem(item)}
                 className={
-                  diretrizSelected?.id === item.id
+                  diretrizPick?.id === item.id
                     ? "font-noto_sans py-2 h-full bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
                     : "font-noto_sans py-2 h-full hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
                 }
@@ -92,33 +118,57 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
           <div className="flex gap-x-3 items-center">
             <button
               type="button"
-              onClick={updateItem}
+              onClick={deleteItem}
               className={
-                diretrizSelected
-                  ? "px-6 py-1 hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                  : "pointer-events-none px-6 py-1 hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                diretrizPick
+                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
               }
             >
-              <FontAwesomeIcon icon={faPenToSquare} />
+              <FontAwesomeIcon icon={faTrash} />
             </button>
             <p
               className={
-                diretrizSelected
+                diretrizPick
                   ? "font-noto_sans"
                   : "font-noto_sans text-neutral-500"
               }
             >
-              Editar
+              Excluir
             </p>
           </div>
-          <div className="flex gap-x-3 items-center">
-            <p className="font-noto_sans">Adicionar nova Área de Atuação</p>
-            <div
-              //   onClick={openCreate}
-              className="px-6 py-1 hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+          <div className="flex gap-x-10">
+            <div className="flex gap-x-3 items-center">
+              <button
+                type="button"
+                onClick={updateItem}
+                className={
+                  diretrizPick
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                }
+              >
+                <FontAwesomeIcon icon={faPenToSquare} />
+              </button>
+              <p
+                className={
+                  diretrizPick
+                    ? "font-noto_sans"
+                    : "font-noto_sans text-neutral-500"
+                }
+              >
+                Editar
+              </p>
+            </div>
+            <div className="flex gap-x-3 items-center">
+              <p className="font-noto_sans">Criar diretriz</p>
+              <div
+                onClick={createItem}
+                className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                 transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-            >
-              +
+              >
+                +
+              </div>
             </div>
           </div>
         </div>
@@ -126,6 +176,12 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
           <UpdateDiretriz
             diretrizSelected={diretrizSelected}
             setDiretrizUpdated={setDiretrizUpdated}
+          />
+        )}
+        {diretrizCreateBtn && atuacaoSelectedReq && (
+          <CreateDiretriz
+            atuacaoSelected={atuacaoSelectedReq}
+            setDiretrizCreated={setDiretrizCreated}
           />
         )}
       </div>

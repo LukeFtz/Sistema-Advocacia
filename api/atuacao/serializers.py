@@ -31,7 +31,7 @@ class DiretrizSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Diretrizes
-        fields = ['id', 'nome', 'atuacao', 'descricao', 'imagem', 'conteudo']
+        fields = ['id', 'nome','url', 'atuacao', 'descricao', 'imagem', 'conteudo']
 
 
 class DiretrizListSerializer(serializers.HyperlinkedModelSerializer):

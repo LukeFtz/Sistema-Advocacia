@@ -53,6 +53,9 @@ const PageContent: React.FC = () => {
 
   useEffect(() => {
     if (atuacaoSelectedReq) {
+      setUpdateDiretrizData(null);
+      setDiretrizSelected(null);
+      setDiretrizoData(null);
       getDiretrizData();
     }
   }, [atuacaoSelectedReq]);
@@ -61,7 +64,7 @@ const PageContent: React.FC = () => {
     if (diretrizUpdateBtn) {
       getDiretrizItemData();
     }
-  }, [diretrizUpdateBtn]);
+  }, [diretrizUpdateBtn, diretrizSelected]);
 
   useEffect(() => {
     getAtuacaoData();
@@ -75,7 +78,7 @@ const PageContent: React.FC = () => {
           setAtuacaoSelectedReq={setAtuacaoSelectedReq}
         />
       </div>
-      {diretrizData && (
+      {diretrizData && atuacaoSelectedReq && (
         <div className="w-9/12 mx-auto mt-16">
           <DiretrizContent
             data={diretrizData}
@@ -85,6 +88,7 @@ const PageContent: React.FC = () => {
             updateData={updateDiretrizData}
             setDiretrizUpdateBtn={setDiretrizUpdateBtn}
             diretrizUpdateBtn={diretrizUpdateBtn}
+            atuacaoSelectedReq={atuacaoSelectedReq}
             // data={atuacaoData}
             // setAtuacaoSelectedReq={setAtuacaoSelectedReq}
           />

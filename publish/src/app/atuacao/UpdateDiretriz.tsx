@@ -3,7 +3,7 @@ import { Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
-import { getDiretrizItem, pathAtuacao } from "@/utilities/functions/requests";
+import { getDiretrizItem, pathDiretriz } from "@/utilities/functions/requests";
 import {
   diretrizContent,
   diretrizListReq,
@@ -27,6 +27,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
 
   const getData = async () => {
     const auxData = await getDiretrizItem(diretrizSelected.id);
+    console.log(auxData);
     setData(auxData);
   };
 
@@ -65,12 +66,13 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
       formData.set("nome", nome);
     }
     if (data && descricao !== data.descricao) {
-      formData.set("nome", nome);
+      formData.set("descricao", descricao);
     }
     if (data && textContent !== data.conteudo) {
       formData.set("conteudo", JSON.stringify(textContent));
     }
-    const res = await pathAtuacao(formData, diretrizSelected.id);
+    const res = await pathDiretriz(formData, diretrizSelected.id);
+
     if (res) {
       const auxData: diretrizListReq = {
         id: res.id,
@@ -96,7 +98,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
     <div className="w-full h-full flex flex-col items-center">
       <div className="w-8/12 mx-auto">
         <p className="text-center text-xl font-bold mt-10 mb-5">
-          Editar Diretriz: {diretrizSelected.nome}
+          Editar Diretriz: {data && data.nome}
         </p>
       </div>
       <form className="flex flex-col w-full" onSubmit={handleSubmit}>
