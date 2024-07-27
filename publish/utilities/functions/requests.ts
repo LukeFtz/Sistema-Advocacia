@@ -1,6 +1,9 @@
 import {
+  artigoListReq,
   atuacaoContent,
   atuacaoListReq,
+  categoriaContent,
+  categoriaListReq,
   diretrizContent,
   diretrizListReq,
   imageGetReq,
@@ -126,5 +129,67 @@ export const deleteDiretriz = async (id: number) => {
     },
   });
   const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const getCategoriaList = async () => {
+  const res = await fetch("/api/categoria", {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: categoriaListReq[] | null = await res.json();
+  return data;
+};
+
+export const postCategoria = async (body: FormData) => {
+  const res = await fetch("/api/categoria", {
+    method: "POST",
+    body,
+  });
+  const data: categoriaListReq | null = await res.json();
+  return data;
+};
+
+export const getCategoriaItem = async (id: number) => {
+  const res = await fetch("/api/categoria/item?id=" + id, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: categoriaContent | null = await res.json();
+  if (process.env.NODE_ENV == "development" && data) {
+    data.icone = data.icone.replace("http://api", "http://localhost");
+  }
+  return data;
+};
+
+export const patchCategoria = async (body: FormData, id: number) => {
+  const res = await fetch("/api/categoria/item?id=" + id, {
+    method: "PATCH",
+    body,
+  });
+  const data: categoriaContent | null = await res.json();
+  return data;
+};
+
+export const deleteCategoriaItem = async (id: number) => {
+  const res = await fetch("/api/categoria/item?id=" + id, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const getArtigoList = async (categoria: number) => {
+  const res = await fetch("/api/categoria/artigo?categoria=" + categoria, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: artigoListReq[] | null = await res.json();
   return data;
 };

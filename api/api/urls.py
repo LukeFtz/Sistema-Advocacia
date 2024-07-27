@@ -26,7 +26,7 @@ geral_router = routers.DefaultRouter()
 router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
 
-artigos_router.register(r'categorias', CategoriaViewSet)
+artigos_router.register(r'category', CategoriaViewSet)
 artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 # artigos_router.register(r'frontpage', ArtigoFrontViewSet.as_view(), basename='artigo')
 # artigos_router.register(r'artigo/<int:category>/', ArtigoByCategoryViewSet.as_view(), basename='artigo')
@@ -46,7 +46,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
 
-    # path('api/artigos/', include(artigos_router.urls)),
+    path('api/artigos/', include(artigos_router.urls)),
     path('api/artigos/categoria/<str:category>', ArtigoByCategoryViewSet.as_view()),
     path('api/artigos/frontpage/', ArtigoFrontViewSet.as_view()),
     path('api/artigos/titulo/<str:artigo>', ArtigoContentViewSet.as_view()),

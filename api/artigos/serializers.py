@@ -6,14 +6,24 @@ from rest_framework import serializers
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
-        fields = ['id','nome','icone']
+        fields = ['id','nome','url','icone']
+
+class CategoriaListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Categoria
+        fields = ['id','nome','url']
 
 
-# class ArtigoSerializer(serializers.ModelSerializer):
-#     categoria = CategoriaSerializer(many=True)
-#     class Meta:
-#         model = Artigo
-#         fields = ['id', 'titulo', 'categoria','imagem']
+class ArtigoPublishSerializer(serializers.ModelSerializer):
+    categoria = CategoriaListSerializer(many=True)
+    class Meta:
+        model = Artigo
+        fields = ['id', 'titulo', 'categoria','imagem','conteudo','autor']
+
+class ArtigoPublishListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Artigo
+        fields = ['id', 'titulo', 'url']
 
 class ArtigoSerializer(serializers.ModelSerializer):
     id = serializers.IntegerField()

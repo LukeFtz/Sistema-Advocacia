@@ -42,6 +42,18 @@ export interface diretrizListReq {
   url: string;
 }
 
+export interface categoriaListReq {
+  id: number;
+  nome: string;
+  url: string;
+}
+
+export interface artigoListReq {
+  id: number;
+  titulo: string;
+  url: string;
+}
+
 export interface inputType {
   lenght: number;
   name: string;
@@ -59,12 +71,30 @@ export interface atuacaoContent {
   conteudo: JSONContent;
 }
 
+export interface categoriaContent {
+  id: number;
+  nome: string;
+  url: string;
+  icone: string;
+}
+
 export interface diretrizContent {
   id: number;
   nome: string;
   atuacao: number;
   descricao: string;
   imagem: string;
+  url: string;
+  conteudo: JSONContent;
+}
+
+export interface artigoContent {
+  id: number;
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  autor: number;
+  categoria: number[];
   url: string;
   conteudo: JSONContent;
 }
@@ -95,6 +125,10 @@ export interface btnClickComponent {
   setClick: (click: boolean) => void;
 }
 
+export interface btnSubmitComponent {
+  valid: boolean;
+}
+
 export interface atuacaoContentType {
   data: atuacaoListReq[] | null;
   setAtuacaoSelectedReq: (atuacaoSelectedReq: atuacaoListReq | null) => void;
@@ -111,6 +145,34 @@ export interface diretrizContentType {
   atuacaoSelectedReq: atuacaoListReq;
 }
 
+export interface artigoContentType {
+  data: artigoListReq[] | null;
+  artigoSelected: artigoListReq | null;
+  setArtigoSelected: (artigoSelected: artigoListReq | null) => void;
+  updateData: artigoContent | null;
+  setUpdateData: (updateData: artigoContent | null) => void;
+  artigoUpdateBtn: boolean;
+  setArtigoUpdateBtn: (artigoUpdateBtn: boolean) => void;
+  categoriaSelectedReq: categoriaListReq;
+}
+
+export interface categoriaContentType {
+  data: categoriaListReq[] | null;
+  setCategoriaSelectedReq: (
+    categoriaSelectedReq: categoriaListReq | null
+  ) => void;
+}
+
+export interface createCategoriaComponent {
+  setCategoriaCreated: (categoriaCreated: categoriaListReq | null) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface updateCategoriaComponent {
+  categoriaSelected: categoriaListReq;
+  setCategoriaUpdated: (categoriaUpdated: categoriaListReq | null) => void;
+  setModal: (modal: boolean) => void;
+}
 export interface resDelete {
   id: number;
 }

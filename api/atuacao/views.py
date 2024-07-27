@@ -43,7 +43,7 @@ class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
 
 
 class DiretrizViewSet(viewsets.ModelViewSet):
-    queryset = Diretrizes.objects.all().order_by('id').reverse()
+    queryset = Diretrizes.objects.all().order_by('nome')
     serializer_class = DiretrizSerializer
     pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
@@ -51,7 +51,7 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     def list(self, request):
         requested_atuacao = int(request.query_params['atuacao'])
         atuacao = AreaAtuacao.objects.get(id=requested_atuacao)
-        queryset = Diretrizes.objects.filter(atuacao=atuacao)
+        queryset = Diretrizes.objects.filter(atuacao=atuacao).order_by('nome')
         serializer_class = DiretrizListSerializer(queryset,many=True,context = {'request': request}).data
         return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
 

@@ -11,11 +11,11 @@ from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
     ArticleRating
-from rest_framework import viewsets, pagination
+from rest_framework import viewsets, pagination, status
 from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer, ArticleRatingSerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer
 from django.views.decorators.csrf import ensure_csrf_cookie, requires_csrf_token
 from django.core.files.storage import FileSystemStorage
 from django.http import JsonResponse
@@ -25,12 +25,25 @@ from django.core.paginator import Paginator
 class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.all().order_by('nome')
     serializer_class = CategoriaSerializer
+    pagination_class = None
     # permission_classes = [permissions.IsAuthenticated]
 
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
 class ArtigoViewSet(viewsets.ModelViewSet):
-    queryset = Artigo.objects.all().order_by('id').reverse()
-    serializer_class = ArtigoSerializer
+    queryset = Artigo.objects.all().order_by('titulo')
+    serializer_class = ArtigoPublishSerializer
     # permission_classes = [permissions.IsAuthenticated]
+
+    def list(self, request):
+        requested_categoria = int(request.query_params['categoria'])
+        categoria = Categoria.objects.get(id=requested_categoria)
+        queryset = Artigo.objects.filter(categoria=categoria).order_by('titulo')
+        serializer_class = ArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
+        return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
