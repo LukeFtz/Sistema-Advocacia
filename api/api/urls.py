@@ -4,8 +4,9 @@ from django.contrib import admin
 from django.urls import path, include
 # from django_editorjs_fields.views import ImageUploadView
 from rest_framework import routers
+from rest_framework.authtoken.views import obtain_auth_token
 
-from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet
+from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet, AuthTokenPublish
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
     ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet, UploadArticleImages
@@ -44,6 +45,7 @@ admin.site.index_title='NP Admin'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/', AuthTokenPublish.as_view()),
     path('api/', include(router.urls)),
 
     path('api/artigos/', include(artigos_router.urls)),

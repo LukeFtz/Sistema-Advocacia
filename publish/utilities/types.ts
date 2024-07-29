@@ -61,6 +61,10 @@ export interface inputType {
   setValue: (texvalue: string) => void;
 }
 
+export interface inputServerType {
+  name: string;
+}
+
 export interface atuacaoContent {
   id: number;
   nome: string;
@@ -175,4 +179,13 @@ export interface updateCategoriaComponent {
 }
 export interface resDelete {
   id: number;
+}
+
+export interface reqAuth {
+  username: string;
+  password: string;
+}
+
+export interface resAuth {
+  token: string;
 }

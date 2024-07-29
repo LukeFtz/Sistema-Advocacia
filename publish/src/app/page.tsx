@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import logo_page from "public/svg/logo_page.svg";
 
-export default function Home() {
+export default async function Home() {
   return (
     <main className="w-screen flex flex-col items-center justify-between mt-10">
       <div className="w-10/12 flex flex-col items-center gap-y-5">
         <div className="w-1/5">
           <Image
-            src={logo_page} 
+            src={logo_page}
             alt={"Logo"}
             width={100}
             height={100}
@@ -45,6 +45,7 @@ export default function Home() {
             Artigos
           </Link>
         </div>
+        {/* <Login /> */}
       </div>
     </main>
   );

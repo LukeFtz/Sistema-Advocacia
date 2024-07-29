@@ -1,5 +1,7 @@
 "use client";
 import { btnClickComponent, btnSubmitComponent } from "@/utilities/types";
+import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 
 const SelectButton: React.FC<btnClickComponent> = ({ valid, setClick }) => {
@@ -47,6 +49,30 @@ export const AtualizarButton: React.FC<btnSubmitComponent> = ({ valid }) => {
       }
     >
       Atualizar
+    </button>
+  );
+};
+
+export const SigninButton: React.FC = () => {
+  return (
+    <button
+      type="submit"
+      className="w-40 h-11 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+    >
+      Entrar
+    </button>
+  );
+};
+
+export const SignoutButton: React.FC = () => {
+  return (
+    <button
+      type="submit"
+      className="px-5 flex gap-x-2 h-11 justify-center items-center  hover:bg-custom-orange transition-colors 
+       rounded-lg text-lg font-noto_sans text-white"
+    >
+      <p>Logout</p>
+      <FontAwesomeIcon icon={faRightFromBracket} />
     </button>
   );
 };

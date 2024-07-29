@@ -1,3 +1,4 @@
+import { User } from "next-auth";
 import {
   artigoListReq,
   atuacaoContent,
@@ -8,8 +9,34 @@ import {
   diretrizListReq,
   imageGetReq,
   imageType,
+  reqAuth,
+  resAuth,
   resDelete,
 } from "../types";
+import { AUTH_END_POINT } from "../constants";
+
+export const userAuth = async (body: reqAuth) => {
+  try {
+    const res = await fetch(process.env.API_HOST + AUTH_END_POINT, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+    const data: User = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
+  // const res = await fetch("/api/auth/token", {
+  //   method: "POST",
+  //   body: JSON.stringify(body),
+  // });
+  // const data: User = await res.json();
+  // return data;
+};
 
 export const getImagesList = async () => {
   const res = await fetch("/api/image", {
