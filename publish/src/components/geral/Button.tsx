@@ -53,11 +53,15 @@ export const AtualizarButton: React.FC<btnSubmitComponent> = ({ valid }) => {
   );
 };
 
-export const SigninButton: React.FC = () => {
+export const SigninButton: React.FC<{ pending: boolean }> = ({ pending }) => {
   return (
     <button
       type="submit"
-      className="w-40 h-11 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+      className={
+        pending
+          ? "pointer-events-none w-40 h-11 flex justify-center items-center border opacity-75 border-custom-orange-btn transition-colors rounded-lg text-lg font-noto_sans text-custom-orange-btn"
+          : "w-40 h-11 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+      }
     >
       Entrar
     </button>

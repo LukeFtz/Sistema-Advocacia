@@ -1,8 +1,9 @@
 "use server";
-import { signIn } from "@/root/auth";
+import { signIn, handlers } from "@/root/auth";
 import { redirect } from "next/navigation";
 import { LINK_AUTH_SIGNIN } from "../constants";
 import { AuthError } from "@auth/core/errors";
+import { isRedirectError } from "next/dist/client/components/redirect";
 
 export const handleSubmit = async (prevState: any, formData: FormData) => {
   // export const handleSubmit = async (username: string, password: string) => {
@@ -14,9 +15,13 @@ export const handleSubmit = async (prevState: any, formData: FormData) => {
     //   password,
     // });
   } catch (e) {
-    // const { name, type } = e as AuthError;
-    console.log(e);
+    if (isRedirectError(e)) {
+      redirect("/");
+    }
     return { message: "Erro de authenticação" };
     // return redirect("/");
   }
+  // } finally {
+  //   redirect("/");
+  // }
 };

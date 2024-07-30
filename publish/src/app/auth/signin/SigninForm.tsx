@@ -6,19 +6,14 @@ import logo_page from "public/svg/logo_page.svg";
 import {
   InputClient,
   InputPasswordClient,
-  // InputPasswordServer,
-  // InputServer,
 } from "@/root/src/components/geral/Input";
 import { SigninButton } from "@/root/src/components/geral/Button";
-// import { LINK_AUTH_SIGNIN } from "@/root/utilities/constants";
-// import { redirect } from "next/navigation";
-// import { signIn } from "@/root/auth";
 import { handleSubmit } from "@/root/utilities/functions/serverFunctions";
-import { useFormState } from "react-dom";
-// import { signIn } from "next-auth/react";
+import { useFormState, useFormStatus } from "react-dom";
 
 const SigninForm: React.FC = () => {
   const [errorMessage, dispatch] = useFormState(handleSubmit, undefined);
+  const { pending } = useFormStatus();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
@@ -85,7 +80,7 @@ const SigninForm: React.FC = () => {
           {errorMessage && "* " + errorMessage.message}
         </p>
         <div className="mt-3 mx-auto">
-          <SigninButton />
+          <SigninButton pending={pending} />
         </div>
       </form>
     </main>

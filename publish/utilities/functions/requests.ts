@@ -33,7 +33,7 @@ export const userAuth = async (body: reqAuth) => {
     console.log(e);
     return null;
   }
-  // const res = await fetch("/api/auth/token", {
+  // const res = await fetch("/api/authentication/token", {
   //   method: "POST",
   //   body: JSON.stringify(body),
   // });

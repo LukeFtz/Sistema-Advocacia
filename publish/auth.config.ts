@@ -3,6 +3,7 @@ import type { NextAuthConfig, User } from "next-auth";
 import { userAuth } from "./utilities/functions/requests";
 import { AUTH_END_POINT, LINK_AUTH_SIGNIN } from "./utilities/constants";
 import { signInSchema } from "./utilities/lib/zod";
+import { use } from "react";
 
 // export default { providers: [Credentials] } satisfies NextAuthConfig;
 export default {
@@ -12,10 +13,10 @@ export default {
       id: "credentials",
       // You can specify which fields should be submitted, by adding keys to the `credentials` object.
       // e.g. domain, username, password, 2FA token, etc.
-      // credentials: {
-      //   username: { label: "username", type: "text", placeholder: "jsmith" },
-      //   password: { label: "password", type: "password" },
-      // },
+      credentials: {
+        username: {},
+        password: {},
+      },
       authorize: async (credentials) => {
         try {
           let user: User | null = null;
@@ -49,7 +50,6 @@ export default {
         } catch (error) {
           console.log("error");
           console.log(error);
-          // if (error instanceof ZodError) {
           // Return `null` to indicate that the credentials are invalid
           return null;
           // }
@@ -66,11 +66,7 @@ export default {
   callbacks: {
     authorized: async ({ auth }) => {
       // Logged in users are authenticated, otherwise redirect to login page
-      console.log("auth:");
-      console.log(auth);
       if (!auth) {
-        console.log("unauthtorized");
-        console.log(auth);
         return false;
       }
       return !!auth;
@@ -84,19 +80,19 @@ export default {
     async redirect({ url, baseUrl }) {
       return baseUrl;
     },
-    async session({ session, token, user }) {
-      // console.log(session);
-      // console.log("##########");
-      // console.log(user);
-      // console.log("*******");
-      // console.log(token);
+    async session({ session, token }) {
+      if (token.sub && session.user && token.access_token && token.user_id) {
+        session.user.id = token.sub;
+        session.user.access_token = token.access_token + "";
+        session.user.user_id = Number(token.user_id);
+      }
       return session;
     },
-    async jwt({ token, user, account, profile, isNewUser }) {
-      if (account && profile) {
-        token.accessToken = account.access_token;
-        token.id = account.id_token;
-        console.log(token.accessToken);
+    async jwt({ token, user }) {
+      if (user) {
+        token.access_token = user.access_token;
+        token.user_id = user.user_id;
+        // token.id = account.id_token;
       }
       return token;
     },
