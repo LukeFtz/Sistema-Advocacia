@@ -1,7 +1,7 @@
 import Credentials from "next-auth/providers/credentials";
 import type { NextAuthConfig, User } from "next-auth";
 import { userAuth } from "./utilities/functions/requests";
-import { LINK_AUTH_SIGNIN } from "./utilities/constants";
+import { AUTH_END_POINT, LINK_AUTH_SIGNIN } from "./utilities/constants";
 import { signInSchema } from "./utilities/lib/zod";
 
 // export default { providers: [Credentials] } satisfies NextAuthConfig;
@@ -12,10 +12,10 @@ export default {
       id: "credentials",
       // You can specify which fields should be submitted, by adding keys to the `credentials` object.
       // e.g. domain, username, password, 2FA token, etc.
-      credentials: {
-        username: {},
-        password: {},
-      },
+      // credentials: {
+      //   username: { label: "username", type: "text", placeholder: "jsmith" },
+      //   password: { label: "password", type: "password" },
+      // },
       authorize: async (credentials) => {
         try {
           let user: User | null = null;
@@ -28,21 +28,26 @@ export default {
           //   username,
           //   password,
           // });
+
           user = await userAuth({
             username: credentials.username + "",
             password: credentials.password + "",
           });
 
-          if (!user || user.not_found) {
-            // No user found, so this is their first attempt to login
-            // meaning this is also the place you could do registration
-            // throw LINK_AUTH_SIGNIN
-            return null;
+          if (user) {
+            // return user object with their profile data
+
+            return user;
           }
 
-          // return user object with their profile data
-          return user;
+          // if (!user) {
+          // No user found, so this is their first attempt to login
+          // meaning this is also the place you could do registration
+          // throw LINK_AUTH_SIGNIN
+          throw new Error("Provided credentials are invalid.");
+          // }
         } catch (error) {
+          console.log("error");
           console.log(error);
           // if (error instanceof ZodError) {
           // Return `null` to indicate that the credentials are invalid
@@ -56,18 +61,21 @@ export default {
   session: {
     strategy: "jwt",
   },
+  basePath: AUTH_END_POINT,
   // basePath: "/auth",
   callbacks: {
     authorized: async ({ auth }) => {
       // Logged in users are authenticated, otherwise redirect to login page
-
-      // if (!!auth && auth.user && auth.user.access_token) {
-      //   return !!auth.user.access_token;
-      // }
+      console.log("auth:");
+      console.log(auth);
+      if (!auth) {
+        console.log("unauthtorized");
+        console.log(auth);
+        return false;
+      }
       return !!auth;
     },
     async signIn({ user, account, profile, email, credentials }) {
-      console.log("*******");
       if (user && user.access_token) {
         return true;
       }
@@ -95,6 +103,6 @@ export default {
   },
   pages: {
     signIn: LINK_AUTH_SIGNIN,
-    error: "/auth/unauthenticated",
+    error: LINK_AUTH_SIGNIN,
   },
 } satisfies NextAuthConfig;

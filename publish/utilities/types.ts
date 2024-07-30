@@ -1,4 +1,5 @@
 import { JSONContent } from "@tiptap/react";
+import { ChangeEvent } from "react";
 
 export interface selectImageComponent {
   setImage: (image: imageType | null) => void;
@@ -59,6 +60,12 @@ export interface inputType {
   name: string;
   value: string;
   setValue: (texvalue: string) => void;
+}
+
+export interface inputClientType {
+  name: string;
+  value: string;
+  handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
 export interface inputServerType {

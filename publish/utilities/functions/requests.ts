@@ -25,6 +25,9 @@ export const userAuth = async (body: reqAuth) => {
       body: JSON.stringify(body),
     });
     const data: User = await res.json();
+    if (data.not_found) {
+      return null;
+    }
     return data;
   } catch (e) {
     console.log(e);

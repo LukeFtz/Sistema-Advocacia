@@ -1,4 +1,4 @@
-import { inputServerType, inputType } from "@/utilities/types";
+import { inputClientType, inputServerType, inputType } from "@/utilities/types";
 import { ChangeEvent } from "react";
 
 export const Input = ({ setValue, value, lenght, name }: inputType) => {
@@ -21,6 +21,21 @@ export const Input = ({ setValue, value, lenght, name }: inputType) => {
   );
 };
 
+export const InputClient = ({ name, handleChange, value }: inputClientType) => {
+  return (
+    <div className="w-full">
+      <input
+        type="text"
+        name={name}
+        className="w-full py-2 rounded-xl border border-custom-orange px-3"
+        placeholder={name}
+        value={value}
+        onChange={handleChange}
+      />
+    </div>
+  );
+};
+
 export const InputServer = ({ name }: inputServerType) => {
   return (
     <div className="w-full">
@@ -29,6 +44,25 @@ export const InputServer = ({ name }: inputServerType) => {
         name={name}
         className="w-full py-2 rounded-xl border border-custom-orange px-3"
         placeholder={name}
+      />
+    </div>
+  );
+};
+
+export const InputPasswordClient = ({
+  name,
+  handleChange,
+  value,
+}: inputClientType) => {
+  return (
+    <div className="w-full">
+      <input
+        type="password"
+        name={name}
+        className="w-full py-2 rounded-xl border border-custom-orange px-3"
+        placeholder={name}
+        value={value}
+        onChange={handleChange}
       />
     </div>
   );
