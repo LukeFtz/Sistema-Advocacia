@@ -9,7 +9,7 @@ from rest_framework.authtoken.views import obtain_auth_token
 from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet, AuthTokenPublish
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
-    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet, UploadArticleImages
+    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet
 from atuacao.views import (AreaAtuacaoViewSet,
                            DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
@@ -64,7 +64,7 @@ urlpatterns = [
     path('api/areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('api/areaatuacao/summary', AtuacaoSummaryViewSet.as_view()),
 
-    path('api/article/upload/', UploadArticleImages.as_view()),
+    # path('api/article/upload/', UploadArticleImages.as_view()),
     path('editorjs/', include('django_editorjs_fields.urls')),
     # path('api/editorjs/', ImageUploadView.as_view()),
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())

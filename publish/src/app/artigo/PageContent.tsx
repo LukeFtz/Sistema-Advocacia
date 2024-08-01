@@ -1,5 +1,6 @@
 "use client";
 import {
+  getArtigoItem,
   getArtigoList,
   getAtuacaoList,
   getCategoriaList,
@@ -50,12 +51,12 @@ const PageContent: React.FC = () => {
     }
   };
 
-  // const getDiretrizItemData = async () => {
-  //   if (diretrizSelected) {
-  //     const auxData = await getDiretrizItem(diretrizSelected.id);
-  //     setUpdateDiretrizData(auxData);
-  //   }
-  // };
+  const getDiretrizItemData = async () => {
+    if (artigoSelected) {
+      const auxData = await getArtigoItem(artigoSelected.id);
+      setUpdateArtigoData(auxData);
+    }
+  };
 
   useEffect(() => {
     if (categoriaSelectedReq) {
@@ -66,11 +67,11 @@ const PageContent: React.FC = () => {
     }
   }, [categoriaSelectedReq]);
 
-  // useEffect(() => {
-  //   if (diretrizUpdateBtn) {
-  //     getDiretrizItemData();
-  //   }
-  // }, [diretrizUpdateBtn, diretrizSelected]);
+  useEffect(() => {
+    if (artigoUpdateBtn) {
+      getDiretrizItemData();
+    }
+  }, [artigoUpdateBtn, artigoSelected]);
 
   useEffect(() => {
     getCategoriaData();

@@ -6,7 +6,6 @@ import {
   patchCategoria,
 } from "@/utilities/functions/requests";
 import {
-  atuacaoListReq,
   categoriaContent,
   categoriaListReq,
   updateCategoriaComponent,

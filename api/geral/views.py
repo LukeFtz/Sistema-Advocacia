@@ -29,7 +29,7 @@ class AuthTokenPublish(ObtainAuthToken):
                 'name': user.first_name
             }, status=status.HTTP_200_OK)
         except:
-            return Response({'not_found':True}, status=status.HTTP_200_OK)
+            return Response({'not_found':True}, status=status.HTTP_404_NOT_FOUND)
 
 class ImageManagerViewSet(viewsets.ModelViewSet):
     serializer_class = ImageManagerSerializer
@@ -45,7 +45,7 @@ class ImageManagerViewSet(viewsets.ModelViewSet):
             picture.delete()
             return Response({"deleted":True}, status=status.HTTP_200_OK)
         except:
-            return Response({"error":True}, status=status.HTTP_501_NOT_IMPLEMENTED)
+            return Response({"error":True}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
 class NavbarViewSet(APIView):
@@ -89,9 +89,9 @@ class MainPageFrontViewSet(APIView):
             response['atuacao']=front_data
             response['artigos']=data
 
-            return Response(response)
+            return Response(response, status=status.HTTP_200_OK)
         except Exception:
-            return  Response(None)
+            return Response(None, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         # return Response(front_data)
 
 class SitemapViewSet(APIView):
@@ -116,7 +116,7 @@ class SitemapViewSet(APIView):
 
             sitemap_serializer = SitemapSerializer(serializer_data).data
 
-            return Response(sitemap_serializer)
+            return Response(sitemap_serializer,status=status.HTTP_200_OK)
         except Exception as e:
             print(e)
-            return Response(None)
+            return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)

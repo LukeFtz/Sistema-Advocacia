@@ -1,5 +1,6 @@
 import { User } from "next-auth";
 import {
+  artigoContent,
   artigoListReq,
   atuacaoContent,
   atuacaoListReq,
@@ -221,5 +222,28 @@ export const getArtigoList = async (categoria: number) => {
     },
   });
   const data: artigoListReq[] | null = await res.json();
+  return data;
+};
+
+export const getArtigoItem = async (id: number) => {
+  const res = await fetch("/api/categoria/artigo/item?id=" + id, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: artigoContent | null = await res.json();
+
+  if (process.env.NODE_ENV == "development" && data) {
+    data.imagem = data.imagem.replace("http://api", "http://localhost");
+  }
+  return data;
+};
+
+export const patchArtigo = async (body: FormData, id: number) => {
+  const res = await fetch("/api/categoria/artigo/item?id=" + id, {
+    method: "PATCH",
+    body,
+  });
+  const data: artigoContent | null = await res.json();
   return data;
 };

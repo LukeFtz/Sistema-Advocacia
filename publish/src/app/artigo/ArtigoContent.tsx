@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteDiretriz } from "@/utilities/functions/requests";
+import UpdateArtigo from "./UpdateArtigo";
 
 // const UpdateDiretriz = dynamic(() => import("./UpdateDiretriz"));
 // const CreateDiretriz = dynamic(() => import("./CreateDiretriz"));
@@ -111,8 +112,8 @@ const ArtigoContent: React.FC<artigoContentType> = ({
                 onClick={() => selectItem(item)}
                 className={
                   artigoPick?.id === item.id
-                    ? "font-noto_sans py-2 h-full bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
-                    : "font-noto_sans py-2 h-full hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                    ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                    : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
                 }
               >
                 {item.titulo}
@@ -166,7 +167,7 @@ const ArtigoContent: React.FC<artigoContentType> = ({
               </p>
             </div>
             <div className="flex gap-x-3 items-center">
-              <p className="font-noto_sans">Criar diretriz</p>
+              <p className="font-noto_sans">Criar artigo</p>
               <div
                 onClick={createItem}
                 className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
@@ -177,12 +178,12 @@ const ArtigoContent: React.FC<artigoContentType> = ({
             </div>
           </div>
         </div>
-        {/* {diretrizUpdateBtn && updateData && diretrizSelected && (
-          <UpdateDiretriz
-            diretrizSelected={diretrizSelected}
-            setDiretrizUpdated={setDiretrizUpdated}
+        {artigoUpdateBtn && updateData && artigoSelected && (
+          <UpdateArtigo
+            artigoSelected={artigoSelected}
+            setArtigoUpdated={setArtigoUpdated}
           />
-        )} */}
+        )}
         {/* {diretrizCreateBtn && atuacaoSelectedReq && (
           <CreateDiretriz
             atuacaoSelected={atuacaoSelectedReq}

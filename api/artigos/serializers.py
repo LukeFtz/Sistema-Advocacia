@@ -1,8 +1,16 @@
+from django.contrib.auth.models import User
 from rest_framework.fields import DictField, IntegerField
 from django.db.models import Avg
 
-from .models import Categoria, Artigo, ArtigosGeneralPage, ArticleRating
+from .models import Categoria, Artigo, ArticleRating
 from rest_framework import serializers
+
+class UserSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name']
+
+
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
@@ -13,12 +21,19 @@ class CategoriaListSerializer(serializers.ModelSerializer):
         model = Categoria
         fields = ['id','nome','url']
 
-
 class ArtigoPublishSerializer(serializers.ModelSerializer):
-    categoria = CategoriaListSerializer(many=True)
+    autor = UserSerializer()
+    destaque_id = serializers.SerializerMethodField()
+    def get_destaque_id(self, obj):
+        category=Categoria.objects.get(nome="Destaques")
+        try:
+            return category.id
+        except:
+            return None
+
     class Meta:
         model = Artigo
-        fields = ['id', 'titulo', 'categoria','imagem','conteudo','autor']
+        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','destaque_id']
 
 class ArtigoPublishListSerializer(serializers.ModelSerializer):
     class Meta:

@@ -111,7 +111,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
           </div>
           <div className="items-center gap-x-3 grid grid-cols-12 ">
             <label className="font-noto_sans text-end col-span-2">
-              descricao:
+              Descricao:
             </label>
             <div className="col-span-10">
               <Input

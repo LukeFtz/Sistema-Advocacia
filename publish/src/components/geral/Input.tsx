@@ -1,4 +1,9 @@
-import { inputClientType, inputServerType, inputType } from "@/utilities/types";
+import {
+  checkboxType,
+  inputClientType,
+  inputServerType,
+  inputType,
+} from "@/utilities/types";
 import { ChangeEvent } from "react";
 
 export const Input = ({ setValue, value, lenght, name }: inputType) => {
@@ -16,6 +21,26 @@ export const Input = ({ setValue, value, lenght, name }: inputType) => {
         value={value}
         placeholder="..."
         onChange={(e) => onValueChange(e)}
+      />
+    </div>
+  );
+};
+
+export const Checkbox = ({ setValue, value }: checkboxType) => {
+  const changeValue = () => {
+    setValue(!value);
+  };
+  return (
+    <div
+      onClick={changeValue}
+      className="w-6 h-6 hover:cursor-pointer flex items-center justify-center rounded-full border border-custom-orange"
+    >
+      <div
+        className={
+          value
+            ? "w-4 h-4 rounded-full bg-custom-orange transition-colors"
+            : "w-4 h-4 rounded-full transition-colors"
+        }
       />
     </div>
   );

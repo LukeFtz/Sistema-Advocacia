@@ -43,7 +43,7 @@ class ArtigoViewSet(viewsets.ModelViewSet):
         categoria = Categoria.objects.get(id=requested_categoria)
         queryset = Artigo.objects.filter(categoria=categoria).order_by('titulo')
         serializer_class = ArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
-        return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
+        return Response(serializer_class,status=status.HTTP_200_OK)
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
@@ -86,9 +86,9 @@ class ArtigoByCategoryViewSet(APIView):
                     articles_dict.append(_item)
                 generalpage = ArtigosGeneralPage(category,_icon,articles_dict,_pagination,model_category_list)
                 general_serializer = ArtigoGeneralSerializer(generalpage).data
-                return Response(general_serializer)
+                return Response(general_serializer,status=status.HTTP_200_OK)
         except Exception as e:
-            Response(None)
+            Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         # raise NotFound(detail="Error 404, data not found", code=404)
 
 class ArtigoContentViewSet(APIView):
@@ -109,10 +109,10 @@ class ArtigoContentViewSet(APIView):
                                    created_at=model_article['created_at'],updated_at=model_article['updated_at']
                                    )
             article_serializer = ArtigoMainSerializer(article).data
-            return Response(article_serializer)
+            return Response(article_serializer,status=status.HTTP_200_OK)
         except Exception as e:
             print(e)
-            return Response(None)
+            return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         # raise NotFound(detail="Error 404, data not found", code=404)
 
 class ArtigoRatingViewSet(APIView):
@@ -134,7 +134,7 @@ class ArtigoRatingViewSet(APIView):
             serialized_data.is_valid()
             serialized_data.validated_data
             serialized_data.save()
-            return Response(serialized_data.data)
+            return Response(serialized_data.data,status=status.HTTP_200_OK)
 
 class ArtigoFrontViewSet(APIView):
     def get(self, request):
@@ -155,17 +155,17 @@ class ArtigoFrontViewSet(APIView):
                 responseData.append(categories_articles)
             print(responseData)
             response = ArtigoByCategorySerializer(responseData,many=True).data
-            return Response(response)
+            return Response(response,status=status.HTTP_200_OK)
         except Exception:
             # raise Exception
-            return Response(None)
+            return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-class UploadArticleImages(APIView):
-    def post(self, request):
-        print(request)
-        f=request.FILES['image']
-        fs=FileSystemStorage()
-        filename=str(f)
-        file=fs.save('article/'+filename,f)
-        file_url=fs.url(file)
-        return Response({'success':1,'file':{'url':file_url}})
+# class UploadArticleImages(APIView):
+#     def post(self, request):
+#         print(request)
+#         f=request.FILES['image']
+#         fs=FileSystemStorage()
+#         filename=str(f)
+#         file=fs.save('article/'+filename,f)
+#         file_url=fs.url(file)
+#         return Response({'success':1,'file':{'url':file_url}})

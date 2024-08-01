@@ -106,8 +106,8 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
                 onClick={() => selectItem(item)}
                 className={
                   diretrizPick?.id === item.id
-                    ? "font-noto_sans py-2 h-full bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
-                    : "font-noto_sans py-2 h-full hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                    ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                    : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
                 }
               >
                 {item.nome}

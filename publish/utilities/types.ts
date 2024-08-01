@@ -62,6 +62,11 @@ export interface inputType {
   setValue: (texvalue: string) => void;
 }
 
+export interface checkboxType {
+  value: boolean;
+  setValue: (value: boolean) => void;
+}
+
 export interface inputClientType {
   name: string;
   value: string;
@@ -104,9 +109,13 @@ export interface artigoContent {
   titulo: string;
   descricao: string;
   imagem: string;
-  autor: number;
+  autor: {
+    first_name: string;
+    last_name: string;
+  };
   categoria: number[];
   url: string;
+  destaque_id: number;
   conteudo: JSONContent;
 }
 
@@ -195,4 +204,9 @@ export interface reqAuth {
 
 export interface resAuth {
   token: string;
+}
+
+export interface updateArtigoComponent {
+  artigoSelected: artigoListReq;
+  setArtigoUpdated: (artigoSelected: artigoListReq | null) => void;
 }

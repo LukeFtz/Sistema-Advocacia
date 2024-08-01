@@ -1,6 +1,6 @@
 import {
   FULL_ATUACAO_END_POINT,
-  LIST_ARTIGO_END_POINT,
+  ARTIGO_END_POINT,
   LIST_DIRETRIZ_END_POINT,
 } from "@/utilities/constants";
 import { NextRequest } from "next/server";
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   const categoria = searchParams.get("categoria");
   try {
     const res = await fetch(
-      process.env.API_HOST + LIST_ARTIGO_END_POINT + "?categoria=" + categoria,
+      process.env.API_HOST + ARTIGO_END_POINT + "?categoria=" + categoria,
       {
         headers: {
           "Content-Type": "application/json",
