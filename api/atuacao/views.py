@@ -1,5 +1,5 @@
 from rest_framework.exceptions import NotFound
-from rest_framework.parsers import JSONParser
+from rest_framework.parsers import JSONParser, FileUploadParser, MultiPartParser
 from rest_framework.utils import json
 
 from .models import AreaAtuacao, Diretrizes, AtuacaoSummary

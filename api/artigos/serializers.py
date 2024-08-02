@@ -1,3 +1,5 @@
+import json
+
 from django.contrib.auth.models import User
 from rest_framework.fields import DictField, IntegerField
 from django.db.models import Avg
@@ -17,19 +19,12 @@ class CategoriaSerializer(serializers.ModelSerializer):
         fields = ['id','nome','url','icone']
 
 class CategoriaListSerializer(serializers.ModelSerializer):
-    def get_destaque_id(self, obj):
-        category=Categoria.objects.get(nome="Destaques")
-        try:
-            return category.id
-        except:
-            return None
-
     class Meta:
         model = Categoria
-        fields = ['id','nome','url','destaque_id']
+        fields = ['id','nome','url']
 
 class ArtigoPublishSerializer(serializers.ModelSerializer):
-    autor = UserSerializer()
+    # autor = UserSerializer()
     destaque_id = serializers.SerializerMethodField()
     def get_destaque_id(self, obj):
         category=Categoria.objects.get(nome="Destaques")
@@ -38,8 +33,35 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
         except:
             return None
 
+    def to_internal_value(self, data):
+        titulo = data.get("titulo")
+        categoria = data.get("categoria")
+        descricao = data.get("descricao")
+        imagem = data.get("imagem")
+        conteudo = data.get("conteudo")
+        # autor = data.autor
+
+        data={}
+
+        if titulo:
+            data.update({'titulo': titulo})
+        if categoria:
+            cat=categoria.strip('[').rstrip(']').split(',')
+            int_list=[int(x) for x in cat]
+            data.update({'categoria': int_list})
+        if descricao:
+            data.update({'descricao': descricao})
+        if imagem:
+            data.update({'imagem': imagem})
+        if conteudo:
+            data.update({'conteudo': json.loads(conteudo)})
+        # if autor:
+        #     data.update({'autor': autor})
+
+        return data
     class Meta:
         model = Artigo
+        # fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','destaque_id']
         fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','destaque_id']
 
 class ArtigoPublishListSerializer(serializers.ModelSerializer):

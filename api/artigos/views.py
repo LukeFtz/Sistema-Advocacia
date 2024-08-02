@@ -6,6 +6,7 @@ from django.db.models import Avg
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 from django.db import IntegrityError
+from rest_framework.parsers import MultiPartParser
 
 from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
@@ -36,6 +37,7 @@ class CategoriaViewSet(viewsets.ModelViewSet):
 class ArtigoViewSet(viewsets.ModelViewSet):
     queryset = Artigo.objects.all().order_by('titulo')
     serializer_class = ArtigoPublishSerializer
+    # parser_classes = [MultiPartParsers]
     # permission_classes = [permissions.IsAuthenticated]
 
     def list(self, request):
