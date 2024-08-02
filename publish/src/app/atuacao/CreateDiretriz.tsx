@@ -1,19 +1,10 @@
 "use client";
 import { Input } from "@/components/geral/Input";
-import React, { FormEvent, useEffect, useState } from "react";
+import React, { FormEvent, useState } from "react";
 import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
-import {
-  getDiretrizItem,
-  pathDiretriz,
-  postDiretriz,
-} from "@/utilities/functions/requests";
-import {
-  createDiretrizComponent,
-  diretrizContent,
-  diretrizListReq,
-  updateDiretrizComponent,
-} from "@/utilities/types";
+import { postDiretriz } from "@/utilities/functions/requests";
+import { createDiretrizComponent, diretrizListReq } from "@/utilities/types";
 
 const TextEditor = dynamic(
   () => import("../../components/texteditor/TextEditor")
@@ -52,12 +43,8 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     formData.set("atuacao", atuacaoSelected.id + "");
-    // if (nome !== "") {
     formData.set("nome", nome);
-    // }
-    // if (descricao !== "") {
     formData.set("descricao", nome);
-    // }
     formData.set("conteudo", JSON.stringify(textContent));
     const res = await postDiretriz(formData);
     console.log(res);

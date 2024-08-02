@@ -45,6 +45,11 @@ class ArtigoViewSet(viewsets.ModelViewSet):
         serializer_class = ArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
         return Response(serializer_class,status=status.HTTP_200_OK)
 
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
         try:

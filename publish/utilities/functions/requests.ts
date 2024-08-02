@@ -247,3 +247,23 @@ export const patchArtigo = async (body: FormData, id: number) => {
   const data: artigoContent | null = await res.json();
   return data;
 };
+
+export const postArtigo = async (body: FormData) => {
+  const res = await fetch("/api/categoria/artigo", {
+    method: "POST",
+    body,
+  });
+  const data: artigoContent | null = await res.json();
+  return data;
+};
+
+export const deleteArtigo = async (id: number) => {
+  const res = await fetch("/api/categoria/artigo/item?id=" + id, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: resDelete | null = await res.json();
+  return data;
+};

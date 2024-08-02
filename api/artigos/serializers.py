@@ -17,9 +17,16 @@ class CategoriaSerializer(serializers.ModelSerializer):
         fields = ['id','nome','url','icone']
 
 class CategoriaListSerializer(serializers.ModelSerializer):
+    def get_destaque_id(self, obj):
+        category=Categoria.objects.get(nome="Destaques")
+        try:
+            return category.id
+        except:
+            return None
+
     class Meta:
         model = Categoria
-        fields = ['id','nome','url']
+        fields = ['id','nome','url','destaque_id']
 
 class ArtigoPublishSerializer(serializers.ModelSerializer):
     autor = UserSerializer()

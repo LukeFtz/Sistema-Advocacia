@@ -47,6 +47,7 @@ export interface categoriaListReq {
   id: number;
   nome: string;
   url: string;
+  destaque_id: number;
 }
 
 export interface artigoListReq {
@@ -209,4 +210,9 @@ export interface resAuth {
 export interface updateArtigoComponent {
   artigoSelected: artigoListReq;
   setArtigoUpdated: (artigoSelected: artigoListReq | null) => void;
+}
+
+export interface createArtigoComponent {
+  categoriaSelected: categoriaListReq;
+  setArtigoCreated: (artigoCreated: artigoListReq | null) => void;
 }

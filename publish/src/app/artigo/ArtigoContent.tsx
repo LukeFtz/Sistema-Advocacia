@@ -1,20 +1,14 @@
 "use client";
-import {
-  artigoContentType,
-  artigoListReq,
-  diretrizContentType,
-  diretrizListReq,
-} from "@/utilities/types";
+import { artigoContentType, artigoListReq } from "@/utilities/types";
 import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
-import { deleteDiretriz } from "@/utilities/functions/requests";
-import UpdateArtigo from "./UpdateArtigo";
+import { deleteArtigo } from "@/utilities/functions/requests";
 
-// const UpdateDiretriz = dynamic(() => import("./UpdateDiretriz"));
-// const CreateDiretriz = dynamic(() => import("./CreateDiretriz"));
+const UpdateArtigo = dynamic(() => import("./UpdateArtigo"));
+const CreateArtigo = dynamic(() => import("./CreateArtigo"));
 
 const ArtigoContent: React.FC<artigoContentType> = ({
   data,
@@ -43,7 +37,7 @@ const ArtigoContent: React.FC<artigoContentType> = ({
 
   const deleteItem = async () => {
     if (artigoPick) {
-      const auxData = await deleteDiretriz(artigoPick.id);
+      const auxData = await deleteArtigo(artigoPick.id);
       if (auxData && dataList) {
         let auxList = dataList.filter((item) => {
           return item.id !== auxData.id;
@@ -184,12 +178,12 @@ const ArtigoContent: React.FC<artigoContentType> = ({
             setArtigoUpdated={setArtigoUpdated}
           />
         )}
-        {/* {diretrizCreateBtn && atuacaoSelectedReq && (
-          <CreateDiretriz
-            atuacaoSelected={atuacaoSelectedReq}
-            setDiretrizCreated={setDiretrizCreated}
+        {artigoCreateBtn && categoriaSelectedReq && (
+          <CreateArtigo
+            categoriaSelected={categoriaSelectedReq}
+            setArtigoCreated={setArtigoCreated}
           />
-        )} */}
+        )}
       </div>
     </div>
   );

@@ -87,7 +87,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
       if (!data.categoria.includes(data.destaque_id)) {
         let category = data.categoria;
         category = [...category, data.destaque_id];
-        console.log(category)
+        console.log(category);
         formData.set("categoria", JSON.stringify(category));
       }
     } else if (data && !destaque) {
@@ -95,7 +95,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
         let category = data.categoria;
         const index = category.indexOf(data.destaque_id);
         category.splice(index, 1);
-        formData.set("categoria", category + "");
+        formData.set("categoria", JSON.stringify(category));
       }
     }
     const res = await patchArtigo(formData, artigoSelected.id);
@@ -125,7 +125,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     <div className="w-full h-full flex flex-col items-center">
       <div className="w-8/12 mx-auto">
         <p className="text-center text-xl font-bold mt-10 mb-5">
-          Editar Diretriz: {data && data.titulo}
+          Editar Artigo: {data && data.titulo}
         </p>
       </div>
       <p className="text-end w-full my-3 font-bold">
