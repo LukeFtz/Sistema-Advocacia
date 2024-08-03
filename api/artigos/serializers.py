@@ -40,6 +40,7 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
         imagem = data.get("imagem")
         conteudo = data.get("conteudo")
         # autor = data.autor
+        user = self.context['request'].user
 
         data={}
 
@@ -55,8 +56,9 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
             data.update({'imagem': imagem})
         if conteudo:
             data.update({'conteudo': json.loads(conteudo)})
-        # if autor:
-        #     data.update({'autor': autor})
+        if user:
+            autor=User.objects.get(id=user.pk)
+            data.update({'autor': autor})
 
         return data
     class Meta:

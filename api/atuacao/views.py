@@ -1,6 +1,5 @@
+from rest_framework.authentication import TokenAuthentication
 from rest_framework.exceptions import NotFound
-from rest_framework.parsers import JSONParser, FileUploadParser, MultiPartParser
-from rest_framework.utils import json
 
 from .models import AreaAtuacao, Diretrizes, AtuacaoSummary
 from rest_framework import viewsets, status
@@ -14,8 +13,9 @@ from rest_framework.response import Response
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
-    # permission_classes = [permissions.IsAuthenticated]
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()
@@ -25,28 +25,25 @@ class AreaAtuacaoViewSet(viewsets.ModelViewSet):
 class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoGeralSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
-    # permission_classes = [permissions.IsAuthenticated]
 
 class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaonNavbarSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
-    # permission_classes = [permissions.IsAuthenticated]
-
-    # def get_queryset(self):
-    #     data = AreaAtuacao.objects.all().order_by('nome')
-    #     for item in data:
-    #         item['blocks']:json.dumps(item['blocks'])
-    #     return data
 
 
 class DiretrizViewSet(viewsets.ModelViewSet):
     queryset = Diretrizes.objects.all().order_by('nome')
     serializer_class = DiretrizSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
-    # permission_classes = [permissions.IsAuthenticated]
 
     def list(self, request):
         requested_atuacao = int(request.query_params['atuacao'])
