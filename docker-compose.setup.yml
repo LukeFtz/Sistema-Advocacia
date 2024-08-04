@@ -12,8 +12,20 @@ services:
     ports:
       - 3000:3000
     networks:
-      - next-django
-      - nginx
+      - nginx-web
+  publish:
+    build:
+      context: ./publish
+      dockerfile: prod.Dockerfile
+    image: publish-next-app
+    container_name: publish-next-app
+    environment:
+      NODE_ENV: production
+    restart: on-failure
+    ports:
+      - 4000:3000
+    networks:
+      - nginx-publish
   api:
     build:
       context: ./api
@@ -42,8 +54,7 @@ services:
       retries: 5
     networks:
       - django-postgres
-      - next-django
-      - nginx
+      - nginx-api
     depends_on:
       db-postgress:
         condition: service_healthy
@@ -65,7 +76,10 @@ services:
       - 80:80
       - 443:443
     networks:
-      - nginx
+      - nginx-web
+      - nginx-publish
+      - nginx-api
+      - nginx-pgadmin
     depends_on:
       - web
       - api
@@ -73,7 +87,7 @@ services:
     image: certbot/certbot:latest
     container_name: certbot
     # command: certonly --webroot -w /var/www/certbot --force-renewal --email nascimentopeixotoadvogados@gmail.com -d nascimentopeixotoadv.com.br --agree-tos
-    command: certonly --email nascimentopeixotoadvogados@gmail.com --agree-tos --force-renewal --webroot --cert-name nascimentopeixotoadv.com.br -w /var/www/certbot -d nascimentopeixotoadv.com.br --cert-name admin.nascimentopeixotoadv.com.br -w /var/www/certbot -d admin.nascimentopeixotoadv.com.br
+    command: certonly --email nascimentopeixotoadvogados@gmail.com --agree-tos --force-renewal --webroot --cert-name nascimentopeixotoadv.com.br -w /var/www/certbot -d nascimentopeixotoadv.com.br --cert-name publicacao.nascimentopeixotoadv.com.br -w /var/www/certbot -d publicacao.nascimentopeixotoadv.com.br --cert-name pgadmin.nascimentopeixotoadv.com.br -w /var/www/certbot -d pgadmin.nascimentopeixotoadv.com.br --cert-name admin.nascimentopeixotoadv.com.br -w /var/www/certbot -d admin.nascimentopeixotoadv.com.br
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
@@ -104,21 +118,26 @@ services:
     container_name: pgadmin
     environment:
       - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
-      - PGADMIN_DEFAULT_PASSWORD=admin123
+      - PGADMIN_DEFAULT_PASSWORD=NAurN5l882CA+0IG6FLmbmWPXNRsC+qIh1TGLz8GI8or
     ports:
       - "5000:80"
     depends_on:
       - db-postgress
     networks:
       - postgres-pgadmin
+      - nginx-pgadmin
 networks:
   postgres-pgadmin:
     driver: bridge
-  next-django:
-    driver: bridge
   django-postgres:
     driver: bridge
-  nginx:
+  nginx-web:
+    driver: bridge
+  nginx-api:
+    driver: bridge
+  nginx-publish:
+    driver: bridge
+  nginx-pgadmin:
     driver: bridge
 volumes:
   np-data:

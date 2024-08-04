@@ -6,18 +6,27 @@ services:
       dockerfile: prod.Dockerfile
     image: next-app
     container_name: next
-    env_file:
-      - .env
     restart: on-failure
     ports:
       - 3000:3000
     networks:
-      # Unique nginx network for each app
-      nginx:
+      nginx-web:
         ipv4_address: 172.0.50.10
       next-django:
     depends_on:
       - api
+  publish:
+    build:
+      context: ./publish
+      dockerfile: prod.Dockerfile
+    image: publish-next-app
+    container_name: publish-next-app
+    restart: on-failure
+    ports:
+      - 4000:3000
+    networks:
+      nginx-publish:
+        ipv4_address: 172.0.70.10
   api:
     build:
       context: ./api
@@ -39,9 +48,11 @@ services:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
     networks:
-      - django-postgres
-      - next-django
-      - nginx
+      nginx-api:
+        ipv4_address: 172.0.60.10
+      django-postgres:
+      next-django:
+
     depends_on:
       db-postgress:
         condition: service_healthy
@@ -63,7 +74,10 @@ services:
       - 80:80
       - 443:443
     networks:
-      - nginx
+      - nginx-web
+      - nginx-api
+      - nginx-publish
+      - nginx-pgadmin
     depends_on:
       - web
       - api
@@ -99,13 +113,15 @@ services:
     container_name: pgadmin
     environment:
       - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
-      - PGADMIN_DEFAULT_PASSWORD=admin123
+      - PGADMIN_DEFAULT_PASSWORD=NAurN5l882CA+0IG6FLmbmWPXNRsC+qIh1TGLz8GI8or
     ports:
       - "5000:80"
     depends_on:
       - db-postgress
     networks:
-      - postgres-pgadmin
+      nginx-pgadmin:
+        ipv4_address: 172.0.80.10
+      postgres-pgadmin:
 networks:
   postgres-pgadmin:
     driver: bridge
@@ -113,13 +129,34 @@ networks:
     driver: bridge
   django-postgres:
     driver: bridge
-  nginx:
+  nginx-web:
     driver: bridge
-    name: nginx
+    name: nginx-web
     ipam:
       config:
-        - subnet: "172.0.50.0/24"
+        - subnet: 172.0.50.0/24
           ip_range: 172.0.50.0/24
+  nginx-api:
+    driver: bridge
+    name: nginx-api
+    ipam:
+      config:
+        - subnet: 172.0.60.0/24
+          ip_range: 172.0.60.0/24
+  nginx-publish:
+    driver: bridge
+    name: nginx-publish
+    ipam:
+      config:
+        - subnet: 172.0.70.0/24
+          ip_range: 172.0.70.0/24
+  nginx-pgadmin:
+    driver: bridge
+    name: nginx-pgadmin
+    ipam:
+      config:
+        - subnet: 172.0.80.0/24
+          ip_range: 172.0.80.0/24
 volumes:
   np-data:
     external: true
