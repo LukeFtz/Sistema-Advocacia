@@ -330,15 +330,48 @@ export interface reviewType {
   reviews: reviewItem[];
 }
 
-export type JSONContent = {
-  type?: string;
-  attrs?: Record<string, any>;
+export interface JSONAttrs {
+  checked?: boolean;
+  alt?: string;
+  src?: string;
+  title?: string;
+}
+
+export interface marksAttrs {
+  rel: string;
+  href: string;
+  class: string;
+  target: string;
+}
+
+export interface JSONText {
+  marks?: {
+    type: "bold" | "italic" | "link";
+    attrs?: marksAttrs;
+    [key: string]: any;
+  }[];
+  text: string;
+}
+
+export interface JSONContent {
+  type?:
+    | "doc"
+    | "heading"
+    | "text"
+    | "paragraph"
+    | "bulletList"
+    | "listItem"
+    | "taskList"
+    | "taskItem"
+    | "image";
+  attrs?: JSONAttrs;
   content?: JSONContent[];
   marks?: {
-    type: string;
-    attrs?: Record<string, any>;
+    type: "bold" | "italic" | "link";
+    // attrs?: Record<string, any>;
+    attrs?: marksAttrs;
     [key: string]: any;
   }[];
   text?: string;
   [key: string]: any;
-};
+}

@@ -2,16 +2,12 @@ import React from "react";
 import { getAtuacaoMainPage } from "@/utilities/requests/layoutRequests";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import RenderParagraph from "@/components/text/RenderParagraph";
-import RenderHeader from "@/components/text/RenderHeader";
-import RenderCheackList from "@/components/text/RenderCheackList";
 import ListDiretrizes from "./ListDiretrizes";
 import Contact from "@/components/geral/Contact";
 import ListAtuacoes from "./ListAtuacoes";
-import RenderImage from "@/components/text/RenderImage";
-import RenderLink from "@/components/text/RenderLink";
 import { Metadata } from "next";
 import logo from "public/geral/logo.jpg";
+import RenderDoc from "@/components/text/RenderDoc";
 
 type Props = {
   params: { atuacao: string };
@@ -90,33 +86,8 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
           </div>
           <div className="w-full flex justify-center">
             <div className="w-11/12 sm:w-3/5">
-              {/* {data.atuacao.conteudo.blocks.map((item, index) => {
-                if (
-                  item.type === "Header" &&
-                  item.data.text &&
-                  item.data.level
-                ) {
-                  return <RenderHeader key={item.data.id} data={item.data} />;
-                }
-                if (item.type === "paragraph" && item.data.text) {
-                  return (
-                    <RenderParagraph key={item.data.id} data={item.data} />
-                  );
-                }
-                if (item.type === "Checklist" && item.data.items) {
-                  return (
-                    <RenderCheackList key={item.data.id} data={item.data} />
-                  );
-                }
-                if (item.type === "Image" && item.data.file) {
-                  return <RenderImage key={item.data.id} data={item.data} />;
-                }
-                <div>{item.type}</div>;
-                if (item.type === "LinkTool" && item.data.file) {
-                  return <RenderLink key={item.data.id} data={item.data} />;
-                }
-                return <div key={item.data.id} />;
-              })} */}
+              <RenderDoc data={data.atuacao.conteudo} />
+
               <div className="w-full sm:w-11/12 flex mx-auto flex-col">
                 <div className="text-center text-2xl font-raleway my-10">
                   Atuamos nas segintes diretrizes

@@ -3,11 +3,6 @@ import {
   getArticlesMainPage,
   postArticlesRating,
 } from "@/utilities/requests/layoutRequests";
-import RenderHeader from "@/components/text/RenderHeader";
-import RenderParagraph from "@/components/text/RenderParagraph";
-import RenderImage from "@/components/text/RenderImage";
-import RenderLink from "@/components/text/RenderLink";
-import RenderCheackList from "@/components/text/RenderCheackList";
 import Image from "next/image";
 import ArticleCategoryList from "@/components/geral/ArticleCategoryList";
 import { Metadata } from "next";
@@ -15,6 +10,7 @@ import logo from "public/geral/logo.jpg";
 import { notFound } from "next/navigation";
 import { Article, WithContext } from "schema-dts";
 import Rating from "./Rating";
+import RenderDoc from "@/components/text/RenderDoc";
 
 type Props = {
   params: { article: string };
@@ -113,24 +109,7 @@ const Page: React.FC<{
         </p>
       </div>
       <div className="w-11/12 sm:w-8/12 col-span-8 mx-auto sm:col-span-5">
-        {data.conteudo.blocks.map((item, index) => {
-          if (item.type === "Header" && item.data.text && item.data.level) {
-            return <RenderHeader key={item.data.id} data={item.data} />;
-          }
-          if (item.type === "paragraph" && item.data.text) {
-            return <RenderParagraph key={item.data.id} data={item.data} />;
-          }
-          if (item.type === "Checklist" && item.data.items) {
-            return <RenderCheackList key={item.data.id} data={item.data} />;
-          }
-          if (item.type === "Image" && item.data.file) {
-            return <RenderImage key={item.data.id} data={item.data} />;
-          }
-          if (item.type === "LinkTool" && item.data.file) {
-            return <RenderLink key={item.data.id} data={item.data} />;
-          }
-          return <div key={item.data.id} />;
-        })}
+        <RenderDoc data={data.conteudo} />
       </div>
       <div className="w-10/12 mx-auto">
         <p className="font-noto_sans text-neutral-700 text-end">

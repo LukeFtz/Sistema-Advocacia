@@ -47,7 +47,7 @@ const bebas_neue = Bebas_Neue({
 const noto_sans = Noto_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "600", "700"],
+  weight: ["300", "400", "600", "900"],
   style: ["normal", "italic"],
   variable: "--font-noto_sans",
 });
