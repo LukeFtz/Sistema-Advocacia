@@ -44,7 +44,7 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
     e.preventDefault();
     formData.set("atuacao", atuacaoSelected.id + "");
     formData.set("nome", nome);
-    formData.set("descricao", nome);
+    formData.set("descricao", descricao);
     formData.set("conteudo", JSON.stringify(textContent));
     const res = await postDiretriz(formData);
     console.log(res);

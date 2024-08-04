@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 from rest_framework import permissions
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
                           AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer, AtuacaoSummarySerializer,
-                          DiretrizListSerializer)
+                          DiretrizListSerializer, AreaAtuacaoWebGeralSerializer)
 from rest_framework.response import Response
 
 class AreaAtuacaoViewSet(viewsets.ModelViewSet):
@@ -27,6 +27,10 @@ class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     serializer_class = AreaAtuacaoGeralSerializer
     authentication_classes = [TokenAuthentication]
     permission_classes = [permissions.IsAuthenticated]
+    pagination_class = None
+class AreaAtuacaoGeralWebPageViewSet(viewsets.ModelViewSet):
+    queryset = AreaAtuacao.objects.all().order_by('nome')
+    serializer_class = AreaAtuacaoWebGeralSerializer
     pagination_class = None
 
 
@@ -61,7 +65,7 @@ class DiretrizViewSet(viewsets.ModelViewSet):
 class AtuacaoPageViewSet(APIView):
     def get(self, request, atuacao=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
-        areaAtuacaoList = AreaAtuacao.objects.filter(home=True).order_by('posicao').values('id','nome', 'posicao','icone')
+        areaAtuacaoList = AreaAtuacao.objects.order_by('?').values('id','nome', 'icone')[:8]
         if (model_category):
             _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values('id', 'nome',
                                                                                        'imagem','imagem_page',
@@ -88,7 +92,7 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
     def get(self, request, atuacao=None, diretriz=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
         diretriz = Diretrizes.objects.filter(nome=diretriz).first()
-        areaAtuacaoList = AreaAtuacao.objects.filter(home=True).order_by('posicao').values('id', 'nome','icone')
+        areaAtuacaoList = AreaAtuacao.objects.order_by('?').values('id', 'nome','icone')[:8]
         if (diretriz and model_category):
             _diretriz = Diretrizes.objects.filter(nome=diretriz).values('id', 'nome',
                                                                         'imagem', 'descricao', 'conteudo').first()
@@ -111,7 +115,7 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
 class AtuacaoSummaryViewSet(APIView):
     def get(self, request):
         try:
-            atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
+            atuacao = AreaAtuacao.objects.order_by('?').values('id','nome','icone')[:8]
 
             for item in atuacao:
                 item['icone'] ='/media/' + item['icone']

@@ -67,7 +67,7 @@ class NavbarViewSet(APIView):
 class MainPageFrontViewSet(APIView):
     def get(self, request):
         try:
-            atuacao = AreaAtuacao.objects.filter(home=True).values('id','nome','icone').order_by('posicao')[:8]
+            atuacao = AreaAtuacao.objects.all().values('id','nome','icone').order_by('nome')[:8]
 
             for item in atuacao:
                 item['icone'] ='/media/' + item['icone']

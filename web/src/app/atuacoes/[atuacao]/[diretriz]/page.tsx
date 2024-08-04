@@ -59,7 +59,7 @@ const Diretriz: React.FC<{
       <div className="w-full flex items-center flex-col">
         <div className="w-full h-64 sm:h-96 overflow-y-hidden ">
           <Image
-            src={process.env.API_HOST + data.diretriz.imagem}
+            src={process.env.API_HOST_CLIENT + data.diretriz.imagem} //Check Host Side
             width={1732}
             height={550}
             alt={"Image de capa" + data.diretriz.nome}
@@ -82,7 +82,7 @@ const Diretriz: React.FC<{
         </div>
         <div className="w-full sm:w-3/4 grid grid-cols-8  mt-2">
           <div className="w-11/12 col-span-8 mx-auto sm:col-span-5">
-            {data.diretriz.conteudo.blocks.map((item, index) => {
+            {/* {data.diretriz.conteudo.blocks.map((item, index) => {
               if (item.type === "Header" && item.data.text && item.data.level) {
                 return <RenderHeader key={item.data.id} data={item.data} />;
               }
@@ -99,7 +99,7 @@ const Diretriz: React.FC<{
                 return <RenderLink key={item.data.id} data={item.data} />;
               }
               return <div key={item.data.id} />;
-            })}
+            })} */}
           </div>
           <div className="col-span-8 mx-1 sm:col-span-3">
             <div className="h-full">

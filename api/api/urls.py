@@ -14,7 +14,7 @@ from atuacao.views import (AreaAtuacaoViewSet,
                            DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
                            AreaAtuacaoGeralViewSet,
-                           AtuacaoPageViewSet, AtuacaoSummaryViewSet)
+                           AtuacaoPageViewSet, AtuacaoSummaryViewSet, AreaAtuacaoGeralWebPageViewSet)
 # from django.views.decorators.csrf import csrf_protect, csrf_exempt
 # from django.conf.urls.static import static
 # from django.conf import settings
@@ -34,6 +34,7 @@ artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 # geral_router.register(r'navbar', NavbarViewSet.as_view())
 
 atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
+atuacao_router.register(r'web/geral', AreaAtuacaoGeralWebPageViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
 atuacao_router.register(r'diretriz', DiretrizViewSet)
 

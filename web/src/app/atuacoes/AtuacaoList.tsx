@@ -66,18 +66,33 @@ const AtuacaoList: React.FC<{ atuacaoList: atuacaoGeral[] }> = ({
             onMouseLeave={() => removingHover(index)}
           >
             <div className="w-full h-24 sm:h-32 lg:h-40 xl:h-60 overflow-y-hidden">
-              <Image
-                src={item.imagem}
-                alt={"imagem " + item.nome}
-                width={503}
-                height={335}
-                sizes="100vh"
-                style={{
-                  width: "100%",
-                  height: "auto",
-                }}
-                unoptimized
-              />
+              {process.env.NODE_ENV == "development" ? (
+                <Image
+                  src={item.imagem.replace("http://api", "http://localhost")}
+                  alt={"imagem " + item.nome}
+                  width={503}
+                  height={335}
+                  sizes="100vh"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
+                  unoptimized
+                />
+              ) : (
+                <Image
+                  src={item.imagem}
+                  alt={"imagem " + item.nome}
+                  width={503}
+                  height={335}
+                  sizes="100vh"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
+                  unoptimized
+                />
+              )}
             </div>
             <h2 className="font-raleway font-bold text-center sm:text-lg mb-2 sm:mb-5">
               {item.nome}

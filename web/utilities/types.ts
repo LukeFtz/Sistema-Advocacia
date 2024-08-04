@@ -138,20 +138,21 @@ export interface AtuacaoMainPageType {
   imagem: string;
   imagem_page: string;
   icone: string;
-  conteudo: {
-    blocks: [
-      {
-        type:
-          | "paragraph"
-          | "Header"
-          | "List"
-          | "Checklist"
-          | "LinkTool"
-          | "Image";
-        data: dataContent;
-      }
-    ];
-  };
+  conteudo: JSONContent;
+  // conteudo: {
+  //   blocks: [
+  //     {
+  //       type:
+  //         | "paragraph"
+  //         | "Header"
+  //         | "List"
+  //         | "Checklist"
+  //         | "LinkTool"
+  //         | "Image";
+  //       data: dataContent;
+  //     }
+  //   ];
+  // };
 }
 
 export interface textClean {
@@ -177,20 +178,21 @@ export interface diretrizMainContentType {
   nome: string;
   imagem: string;
   descricao: string;
-  conteudo: {
-    blocks: [
-      {
-        type:
-          | "paragraph"
-          | "Header"
-          | "List"
-          | "Checklist"
-          | "LinkTool"
-          | "Image";
-        data: dataContent;
-      }
-    ];
-  };
+  conteudo: JSONContent;
+  // conteudo: {
+  //   blocks: [
+  //     {
+  //       type:
+  //         | "paragraph"
+  //         | "Header"
+  //         | "List"
+  //         | "Checklist"
+  //         | "LinkTool"
+  //         | "Image";
+  //       data: dataContent;
+  //     }
+  //   ];
+  // };
 }
 
 export interface DiretrizMainPage {
@@ -327,3 +329,16 @@ export interface reviewItem {
 export interface reviewType {
   reviews: reviewItem[];
 }
+
+export type JSONContent = {
+  type?: string;
+  attrs?: Record<string, any>;
+  content?: JSONContent[];
+  marks?: {
+    type: string;
+    attrs?: Record<string, any>;
+    [key: string]: any;
+  }[];
+  text?: string;
+  [key: string]: any;
+};

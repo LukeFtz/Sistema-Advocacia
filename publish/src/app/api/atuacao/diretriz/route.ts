@@ -20,6 +20,7 @@ export async function GET(req: NextRequest) {
       {
         headers: {
           "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
         },
         cache: "no-store",
       }

@@ -76,7 +76,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </h1>
             </div>
             <Image
-              src={process.env.API_HOST + data.atuacao.imagem}
+              src={process.env.API_HOST_CLIENT + data.atuacao.imagem} //Check Host Side
               width={1732}
               height={550}
               alt={"Image de capa" + data.atuacao.nome}
@@ -90,7 +90,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
           </div>
           <div className="w-full flex justify-center">
             <div className="w-11/12 sm:w-3/5">
-              {data.atuacao.conteudo.blocks.map((item, index) => {
+              {/* {data.atuacao.conteudo.blocks.map((item, index) => {
                 if (
                   item.type === "Header" &&
                   item.data.text &&
@@ -116,7 +116,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
                   return <RenderLink key={item.data.id} data={item.data} />;
                 }
                 return <div key={item.data.id} />;
-              })}
+              })} */}
               <div className="w-full sm:w-11/12 flex mx-auto flex-col">
                 <div className="text-center text-2xl font-raleway my-10">
                   Atuamos nas segintes diretrizes
@@ -132,7 +132,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
             <div className="w-screen h-screen sm:h-90h overflow-y-hidden absolute">
               <div className="invisible absolute sm:visible sm:relative">
                 <Image
-                  src={process.env.API_HOST + data.atuacao.imagem_page}
+                  src={process.env.API_HOST_CLIENT + data.atuacao.imagem_page} //Check Host Side
                   width={1797}
                   height={944}
                   alt={"Image de fundo pra contato" + data.atuacao.nome}
@@ -146,7 +146,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
               </div>
               <div className="visible relative sm:hidden h-screen">
                 <Image
-                  src={process.env.API_HOST + data.atuacao.imagem_page}
+                  src={process.env.API_HOST_CLIENT + data.atuacao.imagem_page} //Check Host Side
                   width={852}
                   height={393}
                   alt={"Image de fundo pra contato" + data.atuacao.nome}
