@@ -96,11 +96,7 @@ const Menu: React.FC = () => {
   };
 
   const handleClickOutside = (event: any) => {
-    if (
-      linkInput &&
-      refLinkWrap.current &&
-      !refLinkWrap.current.contains(event.target)
-    ) {
+    if (refLinkWrap.current && !refLinkWrap.current.contains(event.target)) {
       setLinkInput(false);
       setLinkValue("");
     }

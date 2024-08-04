@@ -63,25 +63,26 @@ const Page: React.FC<{
         name: data.autor,
       },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      itemReviewed: {
-        "@type": "CreativeWorkSeries",
-        name: data.titulo,
-        headline: data.titulo,
-        description: data.descricao,
-        image: [process.env.API_HOST + data.imagem],
-      },
-      ratingValue: data.rating.value,
-      ratingCount: data.rating.count,
-    },
+    // aggregateRating: {
+    //   "@type": "AggregateRating",
+    //   itemReviewed: {
+    //     "@type": "CreativeWorkSeries",
+    //     name: data.titulo,
+    //     headline: data.titulo,
+    //     description: data.descricao,
+    //     image: [process.env.API_HOST + data.imagem],
+    //   },
+    //   ratingValue: data.rating.value,
+    //   ratingCount: data.rating.count,
+    // },
   };
 
   return (
     <div className="sm:mt-20">
-      <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:mt-5">
+      <div className="w-full sm:w-8/12 mx-auto sm:h-fit overflow-y-hidden sm:pt-10">
         <Image
-          src={process.env.API_HOST + data.imagem}
+          // src={process.env.API_HOST + data.imagem}
+          src={process.env.API_HOST_CLIENT + data.imagem}
           width={1732}
           height={550}
           alt={"Image de capa" + data.titulo}
@@ -119,9 +120,9 @@ const Page: React.FC<{
           Última modificação: {data.updated_at.split("T")[0]}
         </p>
       </div>
-      <div className="w-11/12 sm:w-10/12 flex justify-end my-2">
+      {/* <div className="w-11/12 sm:w-10/12 flex justify-end my-2">
         <Rating article={data.id} rating={data.rating} />
-      </div>
+      </div> */}
       <div className="w-11/12 sm:w-7/12 mx-auto mb-5 ">
         <ArticleCategoryList data={data.categorias} />
       </div>

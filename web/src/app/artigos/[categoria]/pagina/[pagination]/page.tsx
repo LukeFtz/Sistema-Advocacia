@@ -65,7 +65,8 @@ const Page: React.FC<{
           <div className="shadow-card-options hover:scale-102 transition-transform">
             <div className="h-30h sm:h-128 overflow-y-hidden">
               <Image
-                src={process.env.API_HOST + data.artigos[0].imagem}
+                // src={process.env.API_HOST + data.artigos[0].imagem}
+                src={process.env.API_HOST_CLIENT + data.artigos[0].imagem}
                 alt={"Imagem " + data.artigos[0].titulo}
                 width={100}
                 height={100}
@@ -96,7 +97,8 @@ const Page: React.FC<{
                 >
                   <div className="w-2/5 sm:w-full h-30 sm:h-56 overflow-y-hidden">
                     <Image
-                      src={process.env.API_HOST + item.imagem}
+                      // src={process.env.API_HOST + item.imagem}
+                      src={process.env.API_HOST_CLIENT + item.imagem}
                       alt={"Imagem " + item.titulo}
                       width={100}
                       height={100}

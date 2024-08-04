@@ -67,7 +67,7 @@ class NavbarViewSet(APIView):
 class MainPageFrontViewSet(APIView):
     def get(self, request):
         try:
-            atuacao = AreaAtuacao.objects.all().values('id','nome','icone').order_by('nome')[:8]
+            atuacao = AreaAtuacao.objects.order_by('?').values('id','nome','icone')[:8]
 
             for item in atuacao:
                 item['icone'] ='/media/' + item['icone']
@@ -78,7 +78,8 @@ class MainPageFrontViewSet(APIView):
             front_data['count'] = count
             front_data['atuacao'] = atuacao
 
-            data = Artigo.objects.all().values('id','titulo','imagem','categoria').order_by('id').reverse()[:3]
+            destaque = Categoria.objects.get(nome="Destaques")
+            data = Artigo.objects.filter(categoria=destaque).values('id','titulo','imagem','categoria').order_by('id').reverse()[:3]
 
             for item in data:
                 article_category=Categoria.objects.filter(id=item['categoria']).values('nome').first()

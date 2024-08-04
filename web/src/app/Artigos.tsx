@@ -49,7 +49,8 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
             >
               <div className="invisible absolute xl:visible xl:relative h-48 overflow-y-hidden sm:w-full">
                 <Image
-                  src={process.env.API_HOST + item.imagem}
+                  // src={process.env.API_HOST + item.imagem}
+                  src={process.env.API_HOST_CLIENT + item.imagem}
                   alt={item.titulo}
                   width={315}
                   height={210}
@@ -63,7 +64,8 @@ const Artigos: React.FC<{ data: artigosFrontPage[] }> = ({ data }) => {
               </div>
               <div className="h-36 sm:h-28 lg:h-36 xl:hidden overflow-y-hidden w-mobile-articles sm:w-full">
                 <Image
-                  src={process.env.API_HOST + item.imagem}
+                  // src={process.env.API_HOST + item.imagem}
+                  src={process.env.API_HOST_CLIENT + item.imagem}
                   alt={item.titulo}
                   width={315}
                   height={210}

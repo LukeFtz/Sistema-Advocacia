@@ -47,9 +47,12 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
         if titulo:
             data.update({'titulo': titulo})
         if categoria:
-            cat=categoria.strip('[').rstrip(']').split(',')
-            int_list=[int(x) for x in cat]
-            data.update({'categoria': int_list})
+            try:
+                cat=categoria.strip('[').rstrip(']').split(',')
+                int_list=[int(x) for x in cat]
+                data.update({'categoria': int_list})
+            except:
+                data.update({'categoria': categoria})
         if descricao:
             data.update({'descricao': descricao})
         if imagem:

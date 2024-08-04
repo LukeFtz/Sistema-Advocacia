@@ -8,6 +8,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
   let firstDestaques = -1;
   let secondDestaques = -1;
   let thirdDestaques = -1;
+  console.log(data[0].data);
   return (
     <div className="w-full my-5">
       {data
@@ -40,7 +41,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                 <div className="h-50h overflow-y-hidden">
                   <Image
                     src={
-                      process.env.API_HOST + _item.data[firstDestaques].imagem
+                      // process.env.API_HOST + _item.data[firstDestaques].imagem
+                      process.env.API_HOST_CLIENT +
+                      _item.data[firstDestaques].imagem
                     }
                     alt={"Imagem " + _item.data[firstDestaques].titulo}
                     width={660}
@@ -79,7 +82,8 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                   <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden">
                     <Image
                       src={
-                        process.env.API_HOST +
+                        // process.env.API_HOST +
+                        process.env.API_HOST_CLIENT +
                         _item.data[secondDestaques].imagem
                       }
                       alt={"Imagem " + _item.data[secondDestaques].titulo}
@@ -112,7 +116,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                   <div className="w-mobile-articles sm:w-full h-20h overflow-y-hidden snap-always snap-center">
                     <Image
                       src={
-                        process.env.API_HOST + _item.data[thirdDestaques].imagem
+                        // process.env.API_HOST + _item.data[thirdDestaques].imagem
+                        process.env.API_HOST_CLIENT +
+                        _item.data[thirdDestaques].imagem
                       }
                       alt={"Imagem " + _item.data[thirdDestaques].titulo}
                       width={660}
@@ -191,7 +197,8 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
                     >
                       <div className="h-52 overflow-y-hidden w-mobile-articles sm:w-full">
                         <Image
-                          src={process.env.API_HOST + artigo.imagem}
+                          // src={process.env.API_HOST + artigo.imagem}
+                          src={process.env.API_HOST_CLIENT + artigo.imagem}
                           alt={"Imagem do artigo" + artigo.titulo}
                           width={253}
                           height={170}
