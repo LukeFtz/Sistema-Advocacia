@@ -22,7 +22,7 @@ services:
       - 3000:3000
     networks:
       - next-django
-      - nginx
+      - nginx-web
   publish:
     build:
       context: ./publish
@@ -44,8 +44,7 @@ services:
     ports:
       - 4000:3000
     networks:
-      - publish-next-django
-      - nginx
+      - nginx-publish
   api:
     build: ./api
     image: django-app
@@ -79,7 +78,7 @@ services:
       - django-postgres
       - next-django
       - publish-next-django
-      - nginx
+      - nginx-api
     depends_on:
       db-postgress:
         condition: service_healthy
@@ -93,7 +92,10 @@ services:
     ports:
       - 80:80
     networks:
-      - nginx
+      - nginx-web
+      - nginx-api
+      - nginx-publish
+      - nginx-pgadmin
     depends_on:
       - web
       - api
@@ -129,6 +131,7 @@ services:
       - db-postgress
     networks:
       - postgres-pgadmin
+      - nginx-pgadmin
 networks:
   postgres-pgadmin:
     driver: bridge
@@ -138,7 +141,13 @@ networks:
     driver: bridge
   django-postgres:
     driver: bridge
-  nginx:
+  nginx-web:
+    driver: bridge
+  nginx-api:
+    driver: bridge
+  nginx-publish:
+    driver: bridge
+  nginx-pgadmin:
     driver: bridge
 volumes:
   np-data:
