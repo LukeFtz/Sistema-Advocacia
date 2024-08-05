@@ -83,6 +83,8 @@ services:
     depends_on:
       - web
       - api
+      - publish
+      - pgadmin
   certbot:
     image: certbot/certbot:latest
     container_name: certbot
