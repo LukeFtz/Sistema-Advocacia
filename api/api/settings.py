@@ -33,7 +33,6 @@ DEBUG = False
 ALLOWED_HOSTS = ["nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br",
                  "publicacao.nascimentopeixotoadv.com.br"]
 
-
 # Application definition
 
 INSTALLED_APPS = [
