@@ -27,6 +27,8 @@ services:
     networks:
       nginx-publish:
         ipv4_address: 172.0.70.10
+    depends_on:
+      - api
   api:
     build:
       context: ./api
@@ -117,7 +119,7 @@ services:
       - PGADMIN_DEFAULT_EMAIL=luke.ftzp@gmail.com
       - PGADMIN_DEFAULT_PASSWORD=NAurN5l882CA+0IG6FLmbmWPXNRsC+qIh1TGLz8GI8or
     ports:
-      - "5000:80"
+      - 5000:80
     depends_on:
       - db-postgress
     networks:

@@ -26,6 +26,8 @@ services:
       - 4000:3000
     networks:
       - nginx-publish
+    depends_on:
+      - api
   api:
     build:
       context: ./api
