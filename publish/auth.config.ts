@@ -2,8 +2,6 @@ import Credentials from "next-auth/providers/credentials";
 import type { NextAuthConfig, User } from "next-auth";
 import { userAuth } from "./utilities/functions/requests";
 import { AUTH_END_POINT, LINK_AUTH_SIGNIN } from "./utilities/constants";
-import { signInSchema } from "./utilities/lib/zod";
-import { use } from "react";
 
 // export default { providers: [Credentials] } satisfies NextAuthConfig;
 export default {
