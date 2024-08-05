@@ -57,7 +57,6 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=4000
 
 # Don't run production as root
 RUN addgroup --system --gid 1001 nodejs
