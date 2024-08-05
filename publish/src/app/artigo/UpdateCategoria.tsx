@@ -68,6 +68,7 @@ const UpdateCategoria: React.FC<updateCategoriaComponent> = ({
       const auxData: categoriaListReq = {
         id: res.id,
         nome: res.nome,
+        destaque_id: categoriaSelected.destaque_id,
         url: res.url,
       };
       setCategoriaUpdated(auxData);
