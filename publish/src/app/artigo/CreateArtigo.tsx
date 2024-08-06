@@ -50,7 +50,7 @@ const CreateArtigo: React.FC<createArtigoComponent> = ({
     formData.set("conteudo", JSON.stringify(textContent));
     if (destaque) {
       let category = [categoriaSelected.id, categoriaSelected.destaque_id];
-      console.log(category);
+      // console.log(categoriaSelected);
       formData.set("categoria", JSON.stringify(category));
     } else if (!destaque) {
       let category = [categoriaSelected.id];

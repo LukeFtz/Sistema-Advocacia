@@ -14,9 +14,16 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
 
 
 class CategoriaSerializer(serializers.ModelSerializer):
+    destaque_id = serializers.SerializerMethodField()
+    def get_destaque_id(self, obj):
+        category = Categoria.objects.get(nome="Destaques")
+        try:
+            return category.id
+        except:
+            return None
     class Meta:
         model = Categoria
-        fields = ['id','nome','url','icone']
+        fields = ['id','nome','url','icone','destaque_id']
 
 class CategoriaListSerializer(serializers.ModelSerializer):
     class Meta:

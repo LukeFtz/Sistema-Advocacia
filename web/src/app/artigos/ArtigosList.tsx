@@ -8,7 +8,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
   let firstDestaques = -1;
   let secondDestaques = -1;
   let thirdDestaques = -1;
-  console.log(data[0].data);
+  // console.log(data[0].data);
   return (
     <div className="w-full my-5">
       {data

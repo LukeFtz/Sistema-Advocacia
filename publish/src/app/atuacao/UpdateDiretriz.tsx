@@ -27,7 +27,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
 
   const getData = async () => {
     const auxData = await getDiretrizItem(diretrizSelected.id);
-    console.log(auxData);
+    // console.log(auxData);
     setData(auxData);
   };
 
