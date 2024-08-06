@@ -45,6 +45,7 @@ services:
       - 4000:3000
     networks:
       - nginx-publish
+      - publish-next-django
     depends_on:
       - api
   api:

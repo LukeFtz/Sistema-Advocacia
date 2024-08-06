@@ -1,7 +1,8 @@
 import os
 
 from django.shortcuts import get_object_or_404
-from rest_framework import viewsets, status
+from rest_framework import viewsets, status, permissions
+from rest_framework.authentication import TokenAuthentication
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -34,6 +35,8 @@ class AuthTokenPublish(ObtainAuthToken):
 class ImageManagerViewSet(viewsets.ModelViewSet):
     serializer_class = ImageManagerSerializer
     queryset = ImageManager.objects.all().order_by('id').reverse()
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
     pagination_class = ViewsetsPagination
 
     def destroy(self, request, pk=None):
