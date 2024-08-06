@@ -160,6 +160,7 @@ CORS_ALLOWED_ORIGINS = [
 
 # CORS_ALLOWED_ORIGINS = [
 #     "http://web:3000",
+#     "http://publish:4000",
 #     "http://apiserver",
 #     "http://localhost:3000",
 #     "http://localhost:8000",
