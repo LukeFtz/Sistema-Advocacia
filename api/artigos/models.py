@@ -18,7 +18,7 @@ class Artigo(models.Model):
       imagem = models.ImageField(upload_to='artigos/')
       conteudo = models.JSONField()
       autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))
-      categoria = models.ManyToManyField(Categoria, related_name="categorias")
+      categoria = models.ManyToManyField(Categoria)
       created_at = models.DateTimeField(auto_now_add=True)
       updated_at = models.DateTimeField(auto_now=True)
       def __str__(self):

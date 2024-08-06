@@ -96,7 +96,7 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
     <div className="w-full ">
       <div>
         <div className="w-full flex justify-start items-center">
-          <h2 className="text-3xl font-noto_sans">Área de Atuação</h2>
+          <h2 className="text-3xl font-noto_sans">Diretriz</h2>
         </div>
         <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
           {dataList &&
