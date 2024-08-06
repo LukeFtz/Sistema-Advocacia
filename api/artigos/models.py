@@ -1,7 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import User
-from django.db.models import UniqueConstraint
-from django_editorjs_fields import EditorJsJSONField
 
 from artigos.validators import validate_rating
 from atuacao.validators import validate_icon_extension

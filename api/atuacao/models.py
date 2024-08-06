@@ -1,5 +1,4 @@
 from django.db import models
-from django_editorjs_fields import EditorJsJSONField
 from .validators import validate_icon_extension
 
 class AreaAtuacao(models.Model):

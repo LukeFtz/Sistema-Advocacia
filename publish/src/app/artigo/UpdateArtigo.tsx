@@ -35,7 +35,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
 
   const getData = async () => {
     const auxData = await getArtigoItem(artigoSelected.id);
-    console.log(auxData);
+    // console.log(auxData);
     setData(auxData);
   };
 
@@ -53,7 +53,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
-      formData.append("imagem", e.currentTarget.files[0]);
+      formData.set("imagem", e.currentTarget.files[0]);
 
       const reader = new FileReader();
       reader.addEventListener("load", () => {
@@ -87,7 +87,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
       if (!data.categoria.includes(data.destaque_id)) {
         let category = data.categoria;
         category = [...category, data.destaque_id];
-        console.log(category);
+        // console.log(category);
         formData.set("categoria", JSON.stringify(category));
       }
     } else if (data && !destaque) {

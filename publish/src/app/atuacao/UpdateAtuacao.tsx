@@ -50,7 +50,7 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
-      formData.append("imagem", e.currentTarget.files[0]);
+      formData.set("imagem", e.currentTarget.files[0]);
 
       const reader = new FileReader();
       reader.addEventListener("load", () => {
@@ -65,7 +65,7 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     if (e.currentTarget.files) {
-      formData.append("imagem_page", e.currentTarget.files[0]);
+      formData.set("imagem_page", e.currentTarget.files[0]);
       const reader = new FileReader();
       reader.addEventListener("load", () => {
         setImageSecondPath(reader.result);
@@ -77,7 +77,7 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
 
   const onImageIconChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
-      formData.append("icone", e.currentTarget.files[0]);
+      formData.set("icone", e.currentTarget.files[0]);
       const reader = new FileReader();
       reader.addEventListener("load", () => {
         setIconPath(reader.result);

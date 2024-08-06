@@ -22,7 +22,7 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
-      formData.append("imagem", e.currentTarget.files[0]);
+      formData.set("imagem", e.currentTarget.files[0]);
 
       const reader = new FileReader();
       reader.addEventListener("load", () => {
@@ -47,7 +47,7 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
     formData.set("descricao", descricao);
     formData.set("conteudo", JSON.stringify(textContent));
     const res = await postDiretriz(formData);
-    console.log(res);
+
     if (res) {
       const auxData: diretrizListReq = {
         id: res.id,

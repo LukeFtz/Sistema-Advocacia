@@ -2,9 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
-# from django_editorjs_fields.views import ImageUploadView
 from rest_framework import routers
-# from rest_framework.authtoken.views import obtain_auth_token
 
 from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet, AuthTokenPublish
 from usuarios import views

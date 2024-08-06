@@ -38,7 +38,7 @@ const UpdateCategoria: React.FC<updateCategoriaComponent> = ({
 
   const onImageIconChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
-      formData.append("icone", e.currentTarget.files[0]);
+      formData.set("icone", e.currentTarget.files[0]);
       const reader = new FileReader();
       reader.addEventListener("load", () => {
         setIconPath(reader.result);
