@@ -36,7 +36,7 @@ export interface pagination {
     prev: null | number;
     next: null | number;
     current: string;
-    range: number | string[];
+    range: number | string[] | string[];
   };
 }
 

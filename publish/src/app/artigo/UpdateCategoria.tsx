@@ -133,15 +133,15 @@ const UpdateCategoria: React.FC<updateCategoriaComponent> = ({
                     <input
                       className="hidden"
                       type="file"
-                      id="icon_uploads"
-                      name="icon_uploads"
+                      id="icon_uploads_update_article"
+                      name="icon_uploads_update_article"
                       onChange={(e) => onImageIconChange(e)}
                       accept=".svg"
                     />
                     <label
                       className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                     transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                      htmlFor="icon_uploads"
+                      htmlFor="icon_uploads_update_article"
                     >
                       +
                     </label>

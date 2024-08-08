@@ -167,15 +167,15 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
               <input
                 className="hidden"
                 type="file"
-                id="image_uploads"
-                name="image_uploads"
+                id="image_uploads_update_article"
+                name="image_uploads_update_article"
                 onChange={(e) => onImageChange(e)}
                 accept="image/png, image/jpeg"
               />
               <label
                 className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                         transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                htmlFor="image_uploads"
+                htmlFor="image_uploads_update_article"
               >
                 +
               </label>

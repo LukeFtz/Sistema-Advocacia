@@ -1,4 +1,5 @@
 export const IMAGES_END_POINT = "/api/geral/image/";
+export const IMAGES_END_POINT_PAGINATION = "/api/geral/image/?page=";
 export const LIST_ATUACAO_END_POINT = "/api/areaatuacao/geral/";
 export const FULL_ATUACAO_END_POINT = "/api/areaatuacao/atuacao/";
 export const LIST_DIRETRIZ_END_POINT = "/api/areaatuacao/diretriz/";

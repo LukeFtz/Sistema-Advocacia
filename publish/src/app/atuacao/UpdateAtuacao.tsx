@@ -176,15 +176,15 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
                     <input
                       className="hidden"
                       type="file"
-                      id="image_uploads"
-                      name="image_uploads"
+                      id="image_uploads_update_acting_main"
+                      name="image_uploads_update_acting_main"
                       onChange={(e) => onImageChange(e)}
                       accept="image/png, image/jpeg"
                     />
                     <label
                       className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                         transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                      htmlFor="image_uploads"
+                      htmlFor="image_uploads_update_acting_main"
                     >
                       +
                     </label>
@@ -222,15 +222,15 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
                     <input
                       className="hidden"
                       type="file"
-                      id="image_secondary_uploads"
-                      name="image_secondary_uploads"
+                      id="image_uploads_create_acting_main_secondary"
+                      name="image_uploads_create_acting_main_secondary"
                       onChange={(e) => onImageSecondaryChange(e)}
                       accept="image/png, image/jpeg"
                     />
                     <label
                       className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                     transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                      htmlFor="image_secondary_uploads"
+                      htmlFor="image_uploads_create_acting_main_secondary"
                     >
                       +
                     </label>
@@ -268,15 +268,15 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
                     <input
                       className="hidden"
                       type="file"
-                      id="icon_uploads"
-                      name="icon_uploads"
+                      id="icon_uploads_update_action"
+                      name="icon_uploads_update_action"
                       onChange={(e) => onImageIconChange(e)}
                       accept=".svg"
                     />
                     <label
                       className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                     transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                      htmlFor="icon_uploads"
+                      htmlFor="icon_uploads_update_action"
                     >
                       +
                     </label>

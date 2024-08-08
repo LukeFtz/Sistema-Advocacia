@@ -6,6 +6,7 @@ import {
   selectImageComponent,
 } from "@/utilities/types";
 import React, { useEffect, useRef, useState } from "react";
+import PaginationUpdate from "../geral/Pagination";
 
 const SelectImage: React.FC<selectImageComponent> = ({
   setModal,
@@ -13,6 +14,8 @@ const SelectImage: React.FC<selectImageComponent> = ({
 }) => {
   const [images, setImages] = useState<imageGetReq | null>(null);
   const [selectImage, setSelectImage] = useState<imageType | null>(null);
+  const [newData, setNewData] = useState<imageGetReq | null>(null);
+
   const formData = new FormData();
   const refModalWrap = useRef<HTMLDivElement>(null);
 
@@ -63,7 +66,9 @@ const SelectImage: React.FC<selectImageComponent> = ({
       if (newImage) {
         if (images) {
           const auxData = { ...images };
-          auxData.results.pop();
+          if (auxData.results.length === 20) {
+            auxData.results.pop();
+          }
           auxData.results.unshift(newImage);
           setImages(auxData);
         } else {
@@ -71,7 +76,7 @@ const SelectImage: React.FC<selectImageComponent> = ({
             pagination: {
               current: 1,
               next: null,
-              prev: null,
+              previous: null,
               range: [1],
             },
             results: [newImage],
@@ -80,6 +85,7 @@ const SelectImage: React.FC<selectImageComponent> = ({
         }
       }
     }
+    // }
   };
   const handleClickOutsideModal = (event: any) => {
     if (refModalWrap.current && !refModalWrap.current.contains(event.target)) {
@@ -96,6 +102,13 @@ const SelectImage: React.FC<selectImageComponent> = ({
   }, [refModalWrap]);
 
   useEffect(() => {
+    if (newData) {
+      setImages(newData);
+      setNewData(null);
+    }
+  }, [newData]);
+
+  useEffect(() => {
     getImages();
   }, []);
 
@@ -110,15 +123,15 @@ const SelectImage: React.FC<selectImageComponent> = ({
             <input
               className="hidden"
               type="file"
-              id="image_uploads"
-              name="image_uploads"
-              onChange={onImageChange}
+              id="image_uploads_text_edit"
+              name="image_uploads_text_edit"
+              onChange={(e) => onImageChange(e)}
               accept="image/png, image/jpeg"
             />
             <label
               className="px-4 py-1 hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                 transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-              htmlFor="image_uploads"
+              htmlFor="image_uploads_text_edit"
             >
               +
             </label>
@@ -145,7 +158,7 @@ const SelectImage: React.FC<selectImageComponent> = ({
           </div>
         </div>
         <div className="h-full w-11/12 mt-5 bg-white mx-auto p-3 overflow-auto">
-          {images ? (
+          {images && images.results.length > 0 ? (
             <div className="w-full grid grid-cols-5 gap-2">
               {images.results.map((item) => (
                 <div
@@ -179,6 +192,15 @@ const SelectImage: React.FC<selectImageComponent> = ({
                   </div>
                 </div>
               ))}
+              <div className="col-span-5"></div>
+              <div />
+              <div className="col-span-3">
+                <PaginationUpdate
+                  pagination={images.pagination}
+                  setNewData={setNewData}
+                />
+              </div>
+              <div />
             </div>
           ) : (
             <div className="w-full h-full flex justify-center items-center">

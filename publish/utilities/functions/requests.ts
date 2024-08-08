@@ -52,7 +52,19 @@ export const getImagesList = async () => {
   return data;
 };
 
+export const getImagesListPage = async (path: string) => {
+  const url = encodeURIComponent(path);
+  const res = await fetch("/api/image?url=" + url, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: imageGetReq | null = await res.json();
+  return data;
+};
+
 export const postImages = async (body: FormData) => {
+  console.log(body);
   const res = await fetch("/api/image", {
     method: "POST",
     body,

@@ -13,8 +13,8 @@ export interface textEdittComponent {
 
 export interface pagination {
   pagination: {
-    prev: null | number;
-    next: null | number;
+    previous: null | string;
+    next: null | string;
     current: number;
     range: number[];
   };
@@ -215,4 +215,14 @@ export interface updateArtigoComponent {
 export interface createArtigoComponent {
   categoriaSelected: categoriaListReq;
   setArtigoCreated: (artigoCreated: artigoListReq | null) => void;
+}
+
+export interface buttonPaginationNavigationType {
+  able: boolean;
+  text: string;
+  setClick: (click: boolean) => void;
+}
+
+export interface paginationUpdateComponent extends pagination {
+  setNewData: (newData: imageGetReq | null) => void;
 }

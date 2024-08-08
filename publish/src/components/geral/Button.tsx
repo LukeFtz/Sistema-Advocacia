@@ -1,5 +1,9 @@
 "use client";
-import { btnClickComponent, btnSubmitComponent } from "@/utilities/types";
+import {
+  btnClickComponent,
+  btnSubmitComponent,
+  buttonPaginationNavigationType,
+} from "@/utilities/types";
 import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
@@ -82,3 +86,33 @@ export const SignoutButton: React.FC = () => {
 };
 
 export default SelectButton;
+
+export const ButtonPaginationNavigate: React.FC<
+  buttonPaginationNavigationType
+> = ({ able, text, setClick }) => {
+  const clickEvent = () => {
+    setClick(true);
+  };
+
+  return (
+    <button
+      type="button"
+      className={
+        able
+          ? "w-full px-2 bg-custom-orange-btn text-center hover:bg-custom-orange hover:cursor-pointer transition-colors"
+          : "w-full px-2 bg-disable text-center"
+      }
+      onClick={clickEvent}
+    >
+      <div
+        className={
+          able
+            ? "py-3 px-2 text-center hover:text-white"
+            : "py-3 px-2 text-white text-center"
+        }
+      >
+        {text}
+      </div>
+    </button>
+  );
+};
