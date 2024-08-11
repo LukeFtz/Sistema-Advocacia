@@ -8,6 +8,7 @@ import ListAtuacoes from "./ListAtuacoes";
 import { Metadata } from "next";
 import logo from "public/geral/logo.jpg";
 import RenderDoc from "@/components/text/RenderDoc";
+import { ItemList, WebPage, WithContext } from "schema-dts";
 
 type Props = {
   params: { atuacao: string };
@@ -45,6 +46,20 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
 }) => {
   const data = await getAtuacaoMainPage(params.atuacao);
   if (!data) notFound();
+
+  const jsonLd: WithContext<WebPage> = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: data.atuacao.nome,
+    "@id":
+      process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),
+    url: process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),
+    inLanguage: "pt-BR",
+    mainEntityOfPage: {
+      "@id":
+        process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),
+    },
+  };
 
   return (
     <div className="w-full sm:mt-20">
@@ -146,6 +161,14 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
       ) : (
         <div>{data.atuacao.nome}</div>
       )}
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

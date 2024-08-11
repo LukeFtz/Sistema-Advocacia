@@ -6,6 +6,7 @@ import ArtigosList from "./ArtigosList";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import logo from "public/geral/logo.jpg";
+import { ItemList, WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
   title: "Artigos Advocatícios",
@@ -20,6 +21,29 @@ export const metadata: Metadata = {
 const ArtigosGeneral: React.FC = async () => {
   const data = await getArtigosGeneralList();
   if (!data) notFound();
+
+  const jsonLd: WithContext<ItemList> = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Categorias de artigos",
+    "@id": process.env.CLIENT_HOST + "/artigos",
+    url: process.env.CLIENT_HOST + "/artigos",
+    mainEntityOfPage: { "@id": process.env.CLIENT_HOST + "/artigos" },
+    itemListElement: data.map((item, _i) => {
+      return {
+        "@type": "ListItem",
+        position: _i + 1,
+        item: {
+          "@type": "Service",
+          "@id": process.env.CLIENT_HOST + "/artigos/" + encodeURI(item.name),
+          url: process.env.CLIENT_HOST + "/artigos/" + encodeURI(item.name),
+          name: item.name,
+          description: "Artigos voltados para " + item.name,
+        },
+      };
+    }),
+  };
+
   return (
     <div className="flex justify-center flex-col items-center sm:mt-20">
       <div className="w-11/12 sm:w-3/5 flex justify-center flex-col">
@@ -48,6 +72,14 @@ const ArtigosGeneral: React.FC = async () => {
       <div className="w-full sm:w-3/4">
         <ArtigosList data={data} />
       </div>
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

@@ -10,6 +10,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import logo from "public/geral/logo.jpg";
 import RenderDoc from "@/components/text/RenderDoc";
+import { WebPage, WithContext } from "schema-dts";
 
 type Props = {
   params: { atuacao: string; diretriz: string };
@@ -49,6 +50,33 @@ const Diretriz: React.FC<{
   const data = await getDiretrizMainPage(params.atuacao, params.diretriz);
 
   if (!data) notFound();
+
+  const jsonLd: WithContext<WebPage> = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: data.diretriz.nome,
+    "@id":
+      process.env.CLIENT_HOST +
+      "/atuacoes/" +
+      encodeURI(params.atuacao) +
+      "/" +
+      encodeURI(data.diretriz.nome),
+    url:
+      process.env.CLIENT_HOST +
+      "/atuacoes/" +
+      encodeURI(params.atuacao) +
+      "/" +
+      encodeURI(data.diretriz.nome),
+    inLanguage: "pt-BR",
+    mainEntityOfPage: {
+      "@id":
+        process.env.CLIENT_HOST +
+        "/atuacoes/" +
+        encodeURI(params.atuacao) +
+        "/" +
+        encodeURI(data.diretriz.nome),
+    },
+  };
 
   return (
     <div className="w-full sm:mt-20">
@@ -115,6 +143,14 @@ const Diretriz: React.FC<{
           <ListAtuacoes data={data.list} />
         </div>
       </div>
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

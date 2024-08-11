@@ -9,6 +9,7 @@ import aboutusphrase_mobile from "public/svg/aboutusphrase_mobile.svg";
 import Contact from "@/components/geral/Contact";
 import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
+import { AboutPage, WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Sobre Nós",
@@ -22,6 +23,18 @@ export const metadata: Metadata = {
 
 const Page: React.FC = async () => {
   const data = await getAtuacaoSummary();
+
+  const jsonLd: WithContext<AboutPage> = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "NP Advocacia - Sobre Nós",
+    "@id": process.env.CLIENT_HOST + "/sobre",
+    url: process.env.CLIENT_HOST + "/sobre",
+    inLanguage: "pt-BR",
+    description: "Conheça mais sobre o nosso escritório e sobre nós",
+    mainEntity: { "@id": process.env.CLIENT_HOST + "/sobre" },
+  };
+
   return (
     <div className="w-screen sm:mt-20">
       <div className="w-screen h-screen ">
@@ -108,6 +121,14 @@ const Page: React.FC = async () => {
           <Contact background={false} />
         </div>
       </div>
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

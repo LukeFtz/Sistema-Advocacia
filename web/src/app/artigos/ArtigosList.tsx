@@ -24,9 +24,9 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
         })
         .map((_item, index) => (
           <div className="w-full" key={_item.name}>
-            <h3 className="text-center font-raleway text-3xl my-10">
+            <h2 className="text-center font-raleway text-3xl my-10">
               {_item.name}
-            </h3>
+            </h2>
             <div></div>
             <div className="bg-custom-orange-btn py-3 sm:bg-transparent sm:grid sm:grid-cols-3 gap-5 mt-10">
               <Link

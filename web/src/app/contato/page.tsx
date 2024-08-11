@@ -7,6 +7,7 @@ import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
 import Location from "./Location";
 import Navbar from "@/components/geral/Navbar";
+import { ContactPage, WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -21,6 +22,18 @@ export const metadata: Metadata = {
 };
 
 const Page: React.FC = async () => {
+  const jsonLd: WithContext<ContactPage> = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "NP Advocacia - Contato",
+    "@id": process.env.CLIENT_HOST + "/contato",
+    url: process.env.CLIENT_HOST + "/contato",
+    inLanguage: "pt-BR",
+    description:
+      "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
+    mainEntity: { "@id": process.env.CLIENT_HOST + "/contato" },
+  };
+
   return (
     <div className="w-screen">
       <Navbar />
@@ -53,6 +66,14 @@ const Page: React.FC = async () => {
         </div>
         {/* </div> */}
       </div>
+      <section>
+        {/* Add JSON-LD to your page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* ... */}
+      </section>
     </div>
   );
 };

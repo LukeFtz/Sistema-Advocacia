@@ -13,7 +13,7 @@ import Rating from "./Rating";
 import RenderDoc from "@/components/text/RenderDoc";
 
 type Props = {
-  params: { article: string };
+  params: { article: string; categoria: string };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Page: React.FC<{
-  params: { article: string };
+  params: { article: string; categoria: string };
 }> = async ({ params }) => {
   const data = await getArticlesMainPage(params.article);
   if (!data) notFound();
@@ -53,6 +53,18 @@ const Page: React.FC<{
     "@type": "Article",
     name: data.titulo,
     headline: data.titulo,
+    "@id":
+      process.env.CLIENT_HOST +
+      "/artigos/" +
+      encodeURI(params.categoria) +
+      "/artigo/" +
+      encodeURI(params.article),
+    url:
+      process.env.CLIENT_HOST +
+      "/artigos/" +
+      encodeURI(params.categoria) +
+      "/artigo/" +
+      encodeURI(params.article),
     description: data.descricao,
     image: [process.env.API_HOST + data.imagem],
     datePublished: data.created_at,
