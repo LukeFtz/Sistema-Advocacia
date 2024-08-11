@@ -35,7 +35,7 @@ const Page: React.FC = () => {
 
   return (
     <div className="w-screen sm:mt-20">
-      {/* <ContactHeader />
+      <ContactHeader />
       <div className="w-screen sm:w-10/12 mx-auto">
         <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
           Resposta rápida para
@@ -60,7 +60,7 @@ const Page: React.FC = () => {
       </div>
       <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
         Estamos te aguardando!
-      </div> */}
+      </div>
       <section>
         {/* Add JSON-LD to your page */}
         <script
