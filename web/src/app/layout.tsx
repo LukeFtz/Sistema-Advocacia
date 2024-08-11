@@ -66,6 +66,9 @@ export const metadata: Metadata = {
     title: "NP-Advocacia",
     description: "Sempre prestanto a melhor serviço",
   },
+  verification: {
+    google: "6qwhqSmhLG592YlPv7y2bGN8aK0ujXPdnBSGC_rg74g",
+  },
 };
 
 export default function RootLayout({
