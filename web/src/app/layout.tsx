@@ -77,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
         className={`${bai_jamjuree.variable} ${raleway.variable} ${cinzel.variable} ${playfair.variable} 
           ${bebas_neue.variable} ${noto_sans.variable} ${noto_sans_display.variable}`}

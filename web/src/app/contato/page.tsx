@@ -8,6 +8,7 @@ import { Metadata } from "next";
 import Location from "./Location";
 import Navbar from "@/components/geral/Navbar";
 import { ContactPage, WithContext } from "schema-dts";
+import { getNavbarData } from "@/utilities/requests/layoutRequests";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
 };
 
 const Page: React.FC = async () => {
+  const data = await getNavbarData();
+
   const jsonLd: WithContext<ContactPage> = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -37,7 +40,7 @@ const Page: React.FC = async () => {
   return (
     <div className="w-screen">
       <div className="sm:mt-20">
-        {/* <ContactHeader /> */}
+        <ContactHeader />
         <div className="w-screen sm:w-10/12 mx-auto">
           <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
             Resposta rápida para
