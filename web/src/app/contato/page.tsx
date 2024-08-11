@@ -7,6 +7,8 @@ import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
 import Location from "./Location";
 import { ContactPage, WithContext } from "schema-dts";
+import ListAtuacoes from "../sobre/AtuacaoList";
+import { getAtuacaoSummary } from "@/utilities/requests/layoutRequests";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -20,7 +22,9 @@ export const metadata: Metadata = {
   },
 };
 
-const Page: React.FC = () => {
+const Page: React.FC = async () => {
+  const data = await getAtuacaoSummary();
+
   const jsonLd: WithContext<ContactPage> = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -61,6 +65,11 @@ const Page: React.FC = () => {
       <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
         Estamos te aguardando!
       </div>
+      {data && (
+        <div className="bg-dark-blue pt-10 pb-1 my-10">
+          <ListAtuacoes data={data} />
+        </div>
+      )}
       <section>
         {/* Add JSON-LD to your page */}
         <script
