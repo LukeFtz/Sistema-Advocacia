@@ -36,9 +36,8 @@ const Page: React.FC = async () => {
 
   return (
     <div className="w-screen">
-      <Navbar />
       <div className="sm:mt-20">
-        <ContactHeader />
+        {/* <ContactHeader /> */}
         <div className="w-screen sm:w-10/12 mx-auto">
           <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
             Resposta rápida para
