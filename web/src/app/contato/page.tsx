@@ -1,4 +1,4 @@
-import { FC } from "react";
+import React from "react";
 import ContactHeader from "./ContactHeader";
 import ContactComponent from "./ContactComponent";
 import OthersContacts from "./OthersContacts";
@@ -20,8 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-// const Page: FC = () => {
-function Page() {
+const Page: React.FC = () => {
   const jsonLd: WithContext<ContactPage> = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -35,8 +34,8 @@ function Page() {
   };
 
   return (
-    <main className="w-screen sm:mt-20">
-      <ContactHeader />
+    <div className="w-screen sm:mt-20">
+      {/* <ContactHeader />
       <div className="w-screen sm:w-10/12 mx-auto">
         <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
           Resposta rápida para
@@ -61,7 +60,7 @@ function Page() {
       </div>
       <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
         Estamos te aguardando!
-      </div>
+      </div> */}
       <section>
         {/* Add JSON-LD to your page */}
         <script
@@ -70,8 +69,8 @@ function Page() {
         />
         {/* ... */}
       </section>
-    </main>
+    </div>
   );
-}
+};
 
 export default Page;
