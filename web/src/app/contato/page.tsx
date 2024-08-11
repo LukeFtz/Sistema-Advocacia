@@ -1,4 +1,4 @@
-import React from "react";
+import { FC } from "react";
 import ContactHeader from "./ContactHeader";
 import ContactComponent from "./ContactComponent";
 import OthersContacts from "./OthersContacts";
@@ -6,9 +6,7 @@ import WorkingTime from "./WorkingTime";
 import logo from "public/geral/logo.jpg";
 import { Metadata } from "next";
 import Location from "./Location";
-import Navbar from "@/components/geral/Navbar";
 import { ContactPage, WithContext } from "schema-dts";
-import { getNavbarData } from "@/utilities/requests/layoutRequests";
 
 export const metadata: Metadata = {
   title: "NP Advocacia - Contato",
@@ -22,9 +20,8 @@ export const metadata: Metadata = {
   },
 };
 
-const Page: React.FC = async () => {
-  const data = await getNavbarData();
-
+// const Page: FC = () => {
+function Page() {
   const jsonLd: WithContext<ContactPage> = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -38,35 +35,32 @@ const Page: React.FC = async () => {
   };
 
   return (
-    <div className="w-screen">
-      <div className="sm:mt-20">
-        <ContactHeader />
-        <div className="w-screen sm:w-10/12 mx-auto">
-          <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
-            Resposta rápida para
-            <br />
-            solução do seu
-            <br />
-            problema
-          </p>
-          <div className="w-full">
-            <ContactComponent />
-          </div>
-        </div>
+    <main className="w-screen sm:mt-20">
+      <ContactHeader />
+      <div className="w-screen sm:w-10/12 mx-auto">
+        <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">
+          Resposta rápida para
+          <br />
+          solução do seu
+          <br />
+          problema
+        </p>
         <div className="w-full">
-          <OthersContacts />
+          <ContactComponent />
         </div>
+      </div>
+      <div className="w-full">
+        <OthersContacts />
+      </div>
 
-        <div>
-          <Location />
-        </div>
-        <div>
-          <WorkingTime />
-        </div>
-        <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
-          Estamos te aguardando!
-        </div>
-        {/* </div> */}
+      <div>
+        <Location />
+      </div>
+      <div>
+        <WorkingTime />
+      </div>
+      <div className="font-bai_jamjuree text-center my-20 sm:my-28 text-2xl sm:text-4xl">
+        Estamos te aguardando!
       </div>
       <section>
         {/* Add JSON-LD to your page */}
@@ -76,8 +70,8 @@ const Page: React.FC = async () => {
         />
         {/* ... */}
       </section>
-    </div>
+    </main>
   );
-};
+}
 
 export default Page;
