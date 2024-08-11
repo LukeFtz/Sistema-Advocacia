@@ -30,6 +30,7 @@ const Page: React.FC = async () => {
     name: "NP Advocacia - Sobre Nós",
     "@id": process.env.CLIENT_HOST + "/sobre",
     url: process.env.CLIENT_HOST + "/sobre",
+    headline: "Conheça mais sobre o nosso escritório e sobre nós",
     inLanguage: "pt-BR",
     description: "Conheça mais sobre o nosso escritório e sobre nós",
     mainEntity: { "@id": process.env.CLIENT_HOST + "/sobre" },

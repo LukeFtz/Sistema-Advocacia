@@ -68,6 +68,7 @@ const Diretriz: React.FC<{
       "/" +
       encodeURI(data.diretriz.nome),
     inLanguage: "pt-BR",
+    headline: data.diretriz.descricao,
     mainEntityOfPage: {
       "@id":
         process.env.CLIENT_HOST +

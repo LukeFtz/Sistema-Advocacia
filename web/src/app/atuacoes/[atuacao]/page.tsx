@@ -55,6 +55,7 @@ const Atuacao: React.FC<{ params: { atuacao: string } }> = async ({
       process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),
     url: process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),
     inLanguage: "pt-BR",
+    headline: "Conheça nossas areas de atuação!",
     mainEntityOfPage: {
       "@id":
         process.env.CLIENT_HOST + "/atuacoes/" + encodeURI(data.atuacao.nome),

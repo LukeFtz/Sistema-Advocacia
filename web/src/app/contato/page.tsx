@@ -32,6 +32,8 @@ const Page: React.FC = async () => {
     "@id": process.env.CLIENT_HOST + "/contato",
     url: process.env.CLIENT_HOST + "/contato",
     inLanguage: "pt-BR",
+    headline:
+      "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
     description:
       "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
     mainEntity: { "@id": process.env.CLIENT_HOST + "/contato" },

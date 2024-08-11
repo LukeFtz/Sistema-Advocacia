@@ -1,13 +1,15 @@
-import { WebPage, WithContext } from "schema-dts";
+import { WebSite, WithContext } from "schema-dts";
 import InitialScreen from "./InitialScreen";
 
 export default function Home() {
-  const jsonLd: WithContext<WebPage> = {
+  const jsonLd: WithContext<WebSite> = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "WebSite",
     name: "NP-Advocacia",
-    "@id": process.env.CLIENT_HOST + "/#site",
+    "@id": process.env.CLIENT_HOST + "/",
     url: process.env.CLIENT_HOST + "/",
+    description: "Sempre prestanto a melhor serviço",
+    headline: "Sempre prestanto a melhor serviço, conheça mais sobre nós!",
     inLanguage: "pt-BR",
     about: {
       "@id": process.env.CLIENT_HOST + "/",
@@ -15,30 +17,26 @@ export default function Home() {
       name: "NP-Advocacia",
     },
     mainEntity: { "@id": process.env.CLIENT_HOST + "/" },
-    potentialAction: [
+    hasPart: [
       {
-        "@type": "TakeAction",
+        "@type": "WebPage",
         "@id": process.env.CLIENT_HOST + "/atuacoes",
-        target: process.env.CLIENT_HOST + "/atuacoes",
         description: "Conheça nossas áreas de atuações",
       },
       {
-        "@type": "TakeAction",
+        "@type": "WebPage",
         "@id": process.env.CLIENT_HOST + "/artigos",
-        target: process.env.CLIENT_HOST + "/artigos",
         description:
           "Esclareça suas dúvidas com nossos artigos disponibilizados",
       },
       {
-        "@type": "TakeAction",
+        "@type": "AboutPage",
         "@id": process.env.CLIENT_HOST + "/sobre",
-        target: process.env.CLIENT_HOST + "/sobre",
         description: "Nos conheça melhor",
       },
       {
-        "@type": "TakeAction",
+        "@type": "ContactPage",
         "@id": process.env.CLIENT_HOST + "/contato",
-        target: process.env.CLIENT_HOST + "/contato",
         description: "Entre em contato conosco",
       },
     ],

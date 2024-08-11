@@ -1,7 +1,7 @@
 import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { MetadataRoute } from "next";
 
-export async function reqSitemapData() {
+async function reqSitemapData() {
   const data = await getSitemapData();
   let sitemapData: MetadataRoute.Sitemap = [];
   if (data) {
@@ -62,8 +62,15 @@ export async function reqSitemapData() {
       ];
     });
   }
+
   sitemapData = [
     ...sitemapData,
+    {
+      url: process.env.CLIENT_HOST + "/atuacoes",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
     {
       url: process.env.CLIENT_HOST + "/",
       lastModified: new Date(),

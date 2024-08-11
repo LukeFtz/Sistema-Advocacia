@@ -52,7 +52,7 @@ const Page: React.FC<{
     "@context": "https://schema.org",
     "@type": "Article",
     name: data.titulo,
-    headline: data.titulo,
+    headline: data.descricao,
     "@id":
       process.env.CLIENT_HOST +
       "/artigos/" +
