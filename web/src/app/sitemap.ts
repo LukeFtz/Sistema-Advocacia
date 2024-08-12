@@ -1,6 +1,8 @@
 import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { MetadataRoute } from "next";
 
+export const dynamic = "force-dynamic";
+
 async function reqSitemapData() {
   const data = await getSitemapData();
   let sitemapData: MetadataRoute.Sitemap = [];
@@ -66,9 +68,15 @@ async function reqSitemapData() {
   sitemapData = [
     ...sitemapData,
     {
+      url: process.env.CLIENT_HOST + "/artigos",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.5,
+    },
+    {
       url: process.env.CLIENT_HOST + "/atuacoes",
       lastModified: new Date(),
-      changeFrequency: "yearly",
+      changeFrequency: "daily",
       priority: 0.5,
     },
     {
