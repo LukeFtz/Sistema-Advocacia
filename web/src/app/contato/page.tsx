@@ -11,12 +11,12 @@ import ListAtuacoes from "../sobre/AtuacaoList";
 import { getAtuacaoSummary } from "@/utilities/requests/layoutRequests";
 
 export const metadata: Metadata = {
-  title: "NP Advocacia - Contato",
+  title: "Contato - NP Advocacia",
   description:
     "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
   openGraph: {
     images: logo.src,
-    title: "NP Advocacia - Contato",
+    title: "Contato - NP Advocacia",
     description:
       "Disponibilizamos os nossos contatos, entre em contato agora mesmo!",
   },
@@ -28,7 +28,7 @@ const Page: React.FC = async () => {
   const jsonLd: WithContext<ContactPage> = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "NP Advocacia - Contato",
+    name: "Contato",
     "@id": process.env.CLIENT_HOST + "/contato",
     url: process.env.CLIENT_HOST + "/contato",
     inLanguage: "pt-BR",
@@ -41,6 +41,7 @@ const Page: React.FC = async () => {
 
   return (
     <div className="w-screen sm:mt-20">
+      <h1 className="invisible absolute z-0">Nosso Contato</h1>
       <ContactHeader />
       <div className="w-screen sm:w-10/12 mx-auto">
         <p className="font-bai_jamjuree text-2xl sm:text-5xl ms-10 sm:ms-32 text-custom-orange">

@@ -12,11 +12,11 @@ import { Metadata } from "next";
 import { AboutPage, WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "NP Advocacia - Sobre Nós",
+  title: "Sobre Nós - NP Advocacia",
   description: "Conheça mais sobre o nosso escritório e sobre nós",
   openGraph: {
     images: logo.src,
-    title: "NP Advocacia - Sobre Nós",
+    title: "Sobre Nós - NP Advocacia",
     description: "Conheça mais sobre o nosso escritório e sobre nós",
   },
 };
@@ -27,7 +27,7 @@ const Page: React.FC = async () => {
   const jsonLd: WithContext<AboutPage> = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "NP Advocacia - Sobre Nós",
+    name: "Sobre Nós",
     "@id": process.env.CLIENT_HOST + "/sobre",
     url: process.env.CLIENT_HOST + "/sobre",
     headline: "Conheça mais sobre o nosso escritório e sobre nós",
@@ -39,6 +39,7 @@ const Page: React.FC = async () => {
   return (
     <div className="w-screen sm:mt-20">
       <div className="w-screen h-screen ">
+        <h1 className="invisible absolute z-0">Sobre</h1>
         <AboutUsHeader />
       </div>
       <div className="w-11/12 sm:w-2/3 mx-auto mb-10 mt-negative-large sm:mt-0 flex flex-col gap-y-14 sm:gap-y-24">

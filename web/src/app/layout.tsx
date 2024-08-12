@@ -59,11 +59,11 @@ const noto_sans_display = Noto_Sans_Display({
 });
 
 export const metadata: Metadata = {
-  title: "NP-Advocacia",
+  title: "NP Advocacia",
   description: "Sempre prestanto a melhor serviço",
   openGraph: {
     images: logo.src,
-    title: "NP-Advocacia",
+    title: "NP Advocacia",
     description: "Sempre prestanto a melhor serviço",
   },
   verification: {

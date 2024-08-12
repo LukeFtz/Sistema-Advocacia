@@ -1,3 +1,4 @@
+import { logger } from "@/utilities/modules";
 import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { MetadataRoute } from "next";
 
@@ -5,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 async function reqSitemapData() {
   const data = await getSitemapData();
+  logger.info(JSON.stringify(data));
   let sitemapData: MetadataRoute.Sitemap = [];
   if (data) {
     let urls: string[] = [];
@@ -103,5 +105,6 @@ async function reqSitemapData() {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await reqSitemapData();
+  logger.info(JSON.stringify(data));
   return data;
 }

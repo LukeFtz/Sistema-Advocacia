@@ -5,7 +5,7 @@ export default function Home() {
   const jsonLd: WithContext<WebSite> = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "NP-Advocacia",
+    name: "NP Advocacia",
     "@id": process.env.CLIENT_HOST + "/",
     url: process.env.CLIENT_HOST + "/",
     description: "Sempre prestanto a melhor serviço",
@@ -14,7 +14,7 @@ export default function Home() {
     about: {
       "@id": process.env.CLIENT_HOST + "/",
       "@type": "Thing",
-      name: "NP-Advocacia",
+      name: "NP Advocacia",
     },
     mainEntity: { "@id": process.env.CLIENT_HOST + "/" },
     hasPart: [

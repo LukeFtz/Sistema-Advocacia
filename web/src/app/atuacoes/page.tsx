@@ -6,11 +6,11 @@ import logo from "public/geral/logo.jpg";
 import { ItemList, WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "Áreas de Atuações",
+  title: "Áreas de Atuações - NP Advocacia",
   description: "Áreas os quais prestamos serviços",
   openGraph: {
     images: logo.src,
-    title: "Áreas de Atuações",
+    title: "Áreas de Atuações - NP Advocacia",
     description: "Áreas os quais prestamos serviços",
   },
 };
