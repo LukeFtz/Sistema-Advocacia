@@ -19,7 +19,8 @@ export const getNavbarData = async () => {
   try {
     if (process.env.API_HOST && process.env.NAVBAR_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.NAVBAR_END_POINT
+        process.env.API_HOST + process.env.NAVBAR_END_POINT,
+        { cache: "no-cache" } // Re check before production
       );
       const json: navbarType = await response.json();
       return json;
@@ -37,7 +38,8 @@ export const getSitemapData = async () => {
   try {
     if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
       const response = await fetch(
-        process.env.API_HOST + process.env.SITEMAP_END_POINT
+        process.env.API_HOST + process.env.SITEMAP_END_POINT,
+        { cache: "no-cache" } // Re check before production
       );
       const json: sitemapType = await response.json();
       return json;

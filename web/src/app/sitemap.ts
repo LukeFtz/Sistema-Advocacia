@@ -1,8 +1,6 @@
 import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { MetadataRoute } from "next";
 
-export const dynamic = "force-dynamic";
-
 async function reqSitemapData() {
   const data = await getSitemapData();
   let sitemapData: MetadataRoute.Sitemap = [];
