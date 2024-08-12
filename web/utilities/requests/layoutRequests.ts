@@ -35,23 +35,23 @@ export const getNavbarData = async () => {
 };
 
 export const getSitemapData = async () => {
-  console.log("*******");
-  try {
-    if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
-      const response = await fetch(
-        process.env.API_HOST + process.env.SITEMAP_END_POINT,
-        { cache: "no-cache" } // Re check before production
-      );
-      const json: sitemapType = await response.json();
-      return json;
-    } else {
-      console.log("No Server Defined");
-      return null;
-    }
-  } catch (error) {
-    console.log(error);
-    return null;
-  }
+  throw "****";
+  // try {
+  //   if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
+  //     const response = await fetch(
+  //       process.env.API_HOST + process.env.SITEMAP_END_POINT,
+  //       { cache: "no-cache" } // Re check before production
+  //     );
+  //     const json: sitemapType = await response.json();
+  //     return json;
+  //   } else {
+  //     console.log("No Server Defined");
+  //     return null;
+  //   }
+  // } catch (error) {
+  //   console.log(error);
+  //   return null;
+  // }
 };
 
 export const getFrontPage = async () => {
