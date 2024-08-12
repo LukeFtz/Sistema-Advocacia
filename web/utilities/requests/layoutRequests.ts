@@ -35,6 +35,7 @@ export const getNavbarData = async () => {
 };
 
 export const getSitemapData = async () => {
+  console.log("*******");
   try {
     if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
       const response = await fetch(
