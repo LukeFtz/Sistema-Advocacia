@@ -1,4 +1,3 @@
-import { logger } from "@/utilities/modules";
 import { sitemapType } from "@/utilities/types";
 
 export const dynamic = "force-dynamic";
@@ -57,7 +56,7 @@ async function reqSitemapData() {
         ...sitemapData,
         {
           url: item,
-          lastModified: new Date(),
+          lastModified: new Date().toISOString(),
           changeFrequency: "hourly",
           priority: 1,
         },
@@ -82,7 +81,7 @@ async function reqSitemapData() {
         ...sitemapData,
         {
           url: item,
-          lastModified: new Date(),
+          lastModified: new Date().toISOString(),
           changeFrequency: "daily",
           priority: 0.7,
         },
@@ -94,31 +93,31 @@ async function reqSitemapData() {
     ...sitemapData,
     {
       url: process.env.CLIENT_HOST + "/artigos",
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "daily",
       priority: 0.5,
     },
     {
       url: process.env.CLIENT_HOST + "/atuacoes",
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "daily",
       priority: 0.5,
     },
     {
       url: process.env.CLIENT_HOST + "/",
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: process.env.CLIENT_HOST + "/contato",
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: process.env.CLIENT_HOST + "/sobre",
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "yearly",
       priority: 0.5,
     },
