@@ -126,20 +126,6 @@ services:
       nginx-pgadmin:
         ipv4_address: 172.0.80.10
       postgres-pgadmin:
-  agent:
-    container_name: newrelic-infra
-    build:
-      context: ./newrelic-infra
-      dockerfile: Dockerfile
-    cap_add:
-      - SYS_PTRACE
-    network_mode: bridge
-    pid: host
-    privileged: true
-    volumes:
-      - "/:/host:ro"
-      - "/var/run/docker.sock:/var/run/docker.sock"
-    restart: unless-stopped
 networks:
   postgres-pgadmin:
     driver: bridge
