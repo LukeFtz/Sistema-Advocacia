@@ -129,8 +129,8 @@ services:
   agent:
     container_name: newrelic-infra
     build:
-      context: .
-      dockerfile: newrelic-infra.dockerfile
+      context: ./newrelic-infra
+      dockerfile: Dockerfile
     cap_add:
       - SYS_PTRACE
     network_mode: bridge
