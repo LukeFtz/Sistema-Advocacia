@@ -1,5 +1,4 @@
 import { sitemapType } from "@/utilities/types";
-import { MetadataRoute } from "next";
 
 async function reqSitemapData() {
   const response = await fetch(
@@ -144,7 +143,7 @@ const mapRowToUrl = ({
           <priority>${priority?.toFixed(1)}</priority>
       </url>`;
 
-export const sitemapToXml = (
+const sitemapToXml = (
   sitemap: SitemapFile[]
 ) => `<?xml version="1.0" encoding="UTF-8"?>
   <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
