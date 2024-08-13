@@ -158,10 +158,10 @@ export const sitemapToXml = (
 
 export async function GET() {
   const sitemap = await reqSitemapData();
-  //   const sitemapXml = sitemapToXml(sitemap);
-  return sitemap;
-  //   return new Response(sitemap, {
-  //     status: 200,
-  //     headers: { "Content-Type": "application/xml; charset=utf-8" },
-  //   });
+  const sitemapXml = sitemapToXml(sitemap);
+  //   return sitemap;
+  return new Response(sitemapXml, {
+    status: 200,
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
+  });
 }
