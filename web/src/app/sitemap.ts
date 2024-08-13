@@ -1,5 +1,6 @@
 import { logger } from "@/utilities/modules";
 import { getSitemapData } from "@/utilities/requests/layoutRequests";
+import { sitemapType } from "@/utilities/types";
 import { MetadataRoute } from "next";
 
 export const dynamic = "force-dynamic";
@@ -7,7 +8,9 @@ export const revalidate = 0;
 export const dynamicParams = true;
 
 async function reqSitemapData() {
-  const data = await getSitemapData();
+  // const data = await getSitemapData();
+  const res = await fetch("/api/geral/sitemap");
+  const data: sitemapType = await res.json();
   logger.info(JSON.stringify(data));
   let sitemapData: MetadataRoute.Sitemap = [];
   if (data) {
@@ -107,6 +110,5 @@ async function reqSitemapData() {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await reqSitemapData();
-  logger.info(JSON.stringify(data));
   return data;
 }
