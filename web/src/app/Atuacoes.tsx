@@ -56,7 +56,18 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
           >
             <div>
               <div className="mt-5 sm:mt-0 xl:mt-5 flex justify-center">
-                <Image
+                <img
+                  src={process.env.NEXT_PUBLIC_API_HOST_CLIENT + item.icone} //Check Host Side
+                  alt={item.nome}
+                  width={100}
+                  height={100}
+                  sizes="100%"
+                  style={{
+                    width: "40%",
+                    height: "auto",
+                  }}
+                />
+                {/* <Image
                   src={process.env.API_HOST_CLIENT + item.icone} //Check Host Side
                   alt={item.nome}
                   width={100}
@@ -67,7 +78,7 @@ const Atuacoes: React.FC<{ data: atuacaoFrontPage }> = ({ data }) => {
                     height: "auto",
                   }}
                   unoptimized
-                />
+                /> */}
               </div>
               <h2
                 className={

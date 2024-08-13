@@ -3,13 +3,15 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Contact from "@/components/geral/Contact";
 import National from "./National";
-import Atuacoes from "./Atuacoes";
+// import Atuacoes from "./Atuacoes";
 import { getFrontPage } from "@/utilities/requests/layoutRequests";
 import { frontpage } from "../../utilities/types";
 import Valores from "./Valores";
 import ConteConosco from "./ConteConosco";
 import Artigos from "./Artigos";
 import Label from "./InitialScreenLabel";
+
+const Atuacoes = dynamic(() => import("./Atuacoes"));
 
 // import { Container } from './styles';
 
