@@ -1,21 +1,36 @@
 import { logger } from "@/utilities/modules";
-import { getSitemapData } from "@/utilities/requests/layoutRequests";
 import { sitemapType } from "@/utilities/types";
-import { MetadataRoute } from "next";
 
-// export const dynamic = "force-dynamic";
-// export const revalidate = 0;
-// export const dynamicParams = true;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const dynamicParams = true;
 
-export async function generateSitemaps() {
-  // Fetch the total number of products and calculate the number of sitemaps needed
-  return [{ id: 0 }];
+interface sitemapNext {
+  url: string;
+  lastModified?: string | Date;
+  changeFrequency?:
+    | "always"
+    | "hourly"
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "yearly"
+    | "never";
+  priority?: number;
 }
 
 async function reqSitemapData() {
-  const data = await getSitemapData();
-  logger.info(JSON.stringify(data));
-  let sitemapData: MetadataRoute.Sitemap = [];
+  let data: sitemapType | null = null;
+  try {
+    const response = await fetch(
+      "" + process.env.API_HOST + process.env.SITEMAP_END_POINT
+    );
+    data = await response.json();
+  } catch (error) {
+    data = null;
+  }
+
+  let sitemapData: sitemapNext[] = [];
   if (data) {
     let urls: string[] = [];
     data.atuacao.map((item) => {
@@ -111,11 +126,32 @@ async function reqSitemapData() {
   return sitemapData;
 }
 
-export default async function sitemap({
-  id,
-}: {
-  id: number;
-}): Promise<MetadataRoute.Sitemap> {
-  const data = await reqSitemapData();
-  return data;
+const mapRowToUrl = ({
+  url,
+  changeFrequency,
+  lastModified,
+  priority,
+}: sitemapNext) =>
+  `<url>
+        <loc>${url}</loc>
+        <lastmod>${lastModified || ""}</lastmod>
+        <changefreq>${changeFrequency || ""}</changefreq>
+        <priority>${priority}</priority>
+    </url>`;
+
+const sitemapToXml = (sitemap: sitemapNext[]) => `
+<urlset 
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    ${sitemap.map(mapRowToUrl).join("\n     ")}
+</urlset>
+`;
+
+export async function GET() {
+  const sitemap = await reqSitemapData();
+  const sitemapXml = sitemapToXml(sitemap);
+  // logger.info(JSON.stringify(sitemapXml));
+  return new Response(sitemapXml, {
+    status: 200,
+    headers: { "Content-Type": "text/xml; charset=utf-8" },
+  });
 }
