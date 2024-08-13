@@ -7,10 +7,13 @@ import { MetadataRoute } from "next";
 // export const revalidate = 0;
 // export const dynamicParams = true;
 
+export async function generateSitemaps() {
+  // Fetch the total number of products and calculate the number of sitemaps needed
+  return [{ id: 0 }];
+}
+
 async function reqSitemapData() {
   const data = await getSitemapData();
-  // const res = await fetch("/api/geral/sitemap");
-  // const data: sitemapType = await res.json();
   logger.info(JSON.stringify(data));
   let sitemapData: MetadataRoute.Sitemap = [];
   if (data) {
@@ -108,7 +111,11 @@ async function reqSitemapData() {
   return sitemapData;
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default async function sitemap({
+  id,
+}: {
+  id: number;
+}): Promise<MetadataRoute.Sitemap> {
   const data = await reqSitemapData();
   return data;
 }
