@@ -8,9 +8,9 @@ import { MetadataRoute } from "next";
 // export const dynamicParams = true;
 
 async function reqSitemapData() {
-  // const data = await getSitemapData();
-  const res = await fetch("/api/geral/sitemap");
-  const data: sitemapType = await res.json();
+  const data = await getSitemapData();
+  // const res = await fetch("/api/geral/sitemap");
+  // const data: sitemapType = await res.json();
   logger.info(JSON.stringify(data));
   let sitemapData: MetadataRoute.Sitemap = [];
   if (data) {
