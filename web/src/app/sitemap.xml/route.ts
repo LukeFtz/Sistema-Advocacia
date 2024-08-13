@@ -10,7 +10,19 @@ async function reqSitemapData() {
   //   return json;
   //   const data = await getSitemapData();
   //   logger.info(JSON.stringify(data));
-  let sitemapData: MetadataRoute.Sitemap = [];
+  let sitemapData: Array<{
+    url: string;
+    lastModified?: string | Date;
+    changeFrequency?:
+      | "always"
+      | "hourly"
+      | "daily"
+      | "weekly"
+      | "monthly"
+      | "yearly"
+      | "never";
+    priority?: number;
+  }> = [];
   if (data) {
     let urls: string[] = [];
     data.atuacao.map((item) => {
@@ -105,6 +117,44 @@ async function reqSitemapData() {
   ];
   return sitemapData;
 }
+type SitemapFile = {
+  url: string;
+  lastModified?: string | Date;
+  changeFrequency?:
+    | "always"
+    | "hourly"
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "yearly"
+    | "never";
+  priority?: number;
+};
+
+const mapRowToUrl = ({
+  url,
+  changeFrequency,
+  lastModified,
+  priority,
+}: SitemapFile) =>
+  `<url>
+          <loc>${url}</loc>
+          <lastmod>${lastModified || ""}</lastmod>
+          <changefreq>${changeFrequency || ""}</changefreq>
+          <priority>${priority?.toFixed(1)}</priority>
+      </url>`;
+
+export const sitemapToXml = (
+  sitemap: SitemapFile[]
+) => `<?xml version="1.0" encoding="UTF-8"?>
+  <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+  <urlset 
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      ${sitemap.map(mapRowToUrl).join("\n     ")}
+  </urlset>
+  `;
 
 export async function GET() {
   const sitemap = await reqSitemapData();
