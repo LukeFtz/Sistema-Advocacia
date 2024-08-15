@@ -1,0 +1,45 @@
+[
+  {
+    "model": "auth.user",
+    "fields": {
+      "id": 1,
+      "first_name": "NP",
+      "last_name": "Advocacia",
+      "username": "np_advocacia_admin",
+      "password": "pbkdf2_sha256$600000$J5fKB8Nk3ltR8dpzPKEWbQ$mNqOYxFCZUFNugpARxZhA04ZOcnB7y9THAoJsaNPDc4=",
+      "is_superuser": true,
+      "is_staff": true,
+      "is_active": true
+    }
+  },
+  {
+    "model": "auth.group",
+    "fields": {
+      "id": 1,
+      "name": "Administrativo"
+    }
+  },
+  {
+    "model": "auth.group",
+    "fields": {
+      "id": 2,
+      "name": "Publicacao"
+    }
+  },
+  {
+    "model": "artigos.categoria",
+    "fields": {
+      "id": 1,
+      "nome":"Destaques",
+      "icone":"/media/direito_criminal.svg"
+    }
+  },
+  {
+    "model": "artigos.categoria",
+    "fields": {
+      "id": 2,
+      "nome":"Gerais",
+      "icone":"/media/direito_criminal.svg"
+    }
+  }
+]

@@ -4,21 +4,19 @@ from django.contrib.auth.models import User
 from artigos.validators import validate_rating
 from atuacao.validators import validate_icon_extension
 
-
 class Categoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
     icone = models.FileField(upload_to='artigos/icons/', validators=[validate_icon_extension])
     def __str__(self):
         return self.nome
 
-
 class Artigo(models.Model):
       titulo = models.CharField(max_length=200,unique=True)
       descricao = models.CharField(max_length=300)
       imagem = models.ImageField(upload_to='artigos/')
       conteudo = models.JSONField()
-      autor = models.ForeignKey(User, on_delete=models.SET("NP-Advocacia"))
-      categoria = models.ManyToManyField(Categoria)
+      autor = models.ForeignKey(User, on_delete=models.SET_DEFAULT,default=1)
+      categoria = models.ManyToManyField(Categoria,default=2)
       created_at = models.DateTimeField(auto_now_add=True)
       updated_at = models.DateTimeField(auto_now=True)
       def __str__(self):
