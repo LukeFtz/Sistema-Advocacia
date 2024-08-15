@@ -14,7 +14,7 @@ class AreaAtuacao(models.Model):
 
 class Diretrizes(models.Model):
     nome = models.CharField(max_length=100, unique=True, name='nome')
-    atuacao = models.ForeignKey(AreaAtuacao, on_delete=models.PROTECT)
+    atuacao = models.ForeignKey(AreaAtuacao, on_delete=models.SET_DEFAULT,default=1)
     descricao = models.CharField(max_length=300)
     imagem = models.ImageField(upload_to='atuacao/diretrizes/')
     conteudo = models.JSONField()

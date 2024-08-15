@@ -1,3 +1,4 @@
+from django.db.models import Q
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.exceptions import NotFound
 
@@ -65,7 +66,7 @@ class DiretrizViewSet(viewsets.ModelViewSet):
 class AtuacaoPageViewSet(APIView):
     def get(self, request, atuacao=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
-        areaAtuacaoList = AreaAtuacao.objects.order_by('?').values('id','nome', 'icone')[:8]
+        areaAtuacaoList = AreaAtuacao.objects.filter(~Q(nome="Geral")).order_by('?').values('id','nome', 'icone')[:8]
         if (model_category):
             _atuacao = AreaAtuacao.objects.filter(nome=atuacao).values('id', 'nome',
                                                                                        'imagem','imagem_page',
@@ -92,7 +93,8 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
     def get(self, request, atuacao=None, diretriz=None):
         model_category = AreaAtuacao.objects.filter(nome=atuacao).first()
         diretriz = Diretrizes.objects.filter(nome=diretriz).first()
-        areaAtuacaoList = AreaAtuacao.objects.order_by('?').values('id', 'nome','icone')[:8]
+        areaAtuacaoList = AreaAtuacao.objects.filter(~Q(nome="Geral")).order_by('?').values('id','nome', 'icone')[:8]
+        # areaAtuacaoList = AreaAtuacao.objects.order_by('?').values('id', 'nome','icone')[:8]
         if (diretriz and model_category):
             _diretriz = Diretrizes.objects.filter(nome=diretriz).values('id', 'nome',
                                                                         'imagem', 'descricao', 'conteudo').first()
@@ -115,7 +117,8 @@ class DiretrizByAtuacaoViewSet(APIView):#Rever este endpoint
 class AtuacaoSummaryViewSet(APIView):
     def get(self, request):
         try:
-            atuacao = AreaAtuacao.objects.order_by('?').values('id','nome','icone')[:8]
+            atuacao = AreaAtuacao.objects.filter(~Q(nome="Geral")).order_by('?').values('id','nome', 'icone')[:8]
+            # atuacao = AreaAtuacao.objects.order_by('?').values('id','nome','icone')[:8]
 
             for item in atuacao:
                 item['icone'] ='/media/' + item['icone']

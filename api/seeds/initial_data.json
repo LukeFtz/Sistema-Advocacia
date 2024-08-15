@@ -31,7 +31,7 @@
     "fields": {
       "id": 1,
       "nome":"Destaques",
-      "icone":"/media/direito_criminal.svg"
+      "icone":"direito_criminal.svg"
     }
   },
   {
@@ -39,7 +39,18 @@
     "fields": {
       "id": 2,
       "nome":"Gerais",
-      "icone":"/media/direito_criminal.svg"
+      "icone":"direito_criminal.svg"
+    }
+  },
+  {
+    "model": "atuacao.areaatuacao",
+    "fields": {
+      "id": 1,
+      "nome":"Geral",
+      "imagem":"logo.jpg",
+      "imagem_page":"logo.jpg",
+      "icone":"direito_criminal.svg",
+      "conteudo":{"type": "doc", "content": [{"type": "heading", "attrs": {"level": 2}, "content": [{"text": "", "type": "text"}]}]}
     }
   }
 ]

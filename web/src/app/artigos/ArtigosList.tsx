@@ -160,7 +160,7 @@ const ArtigosList: React.FC<{ data: artigoGeneral[] }> = ({ data }) => {
       <div className="mx-auto w-full sm:w-4/5 sm:overflow-x-visible">
         {data.length > 0 &&
           data.map((item, index) => {
-            if (item.name === "Destaques") {
+            if (item.name === "Destaques" || item.name === "Gerais") {
               return <div key={item.name} />;
             } else {
               return (

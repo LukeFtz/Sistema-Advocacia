@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import User
-
 from artigos.validators import validate_rating
 from atuacao.validators import validate_icon_extension
 
@@ -16,17 +15,22 @@ class Artigo(models.Model):
       imagem = models.ImageField(upload_to='artigos/')
       conteudo = models.JSONField()
       autor = models.ForeignKey(User, on_delete=models.SET_DEFAULT,default=1)
-      categoria = models.ManyToManyField(Categoria,default=2)
+      categoria = models.ManyToManyField(Categoria,
+                                         through="ArtigoCategoriaIntermediate",
+                                         through_fields=('artigo','categoria'))
       created_at = models.DateTimeField(auto_now_add=True)
       updated_at = models.DateTimeField(auto_now=True)
       def __str__(self):
           return self.titulo
 
+class ArtigoCategoriaIntermediate(models.Model):
+    categoria=models.ForeignKey(Categoria, on_delete=models.SET_DEFAULT,default=2)
+    artigo=models.ForeignKey(Artigo, on_delete=models.CASCADE)
+
 class ArticleRating(models.Model):
     ipaddress = models.GenericIPAddressField(unpack_ipv4=True)
     rating = models.DecimalField(validators=[validate_rating],max_digits=2,decimal_places=1)
     article = models.ForeignKey(Artigo, on_delete=models.CASCADE)
-
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['ipaddress','article'], name='unique_rating')
@@ -48,7 +52,6 @@ class ArtigosList:
         return self.imagem
 
 class ArtigosGeneralPage:
-    # def __init__(self,categoria,icone,artigos):
     def __init__(self,categoria,icone,artigos,paginacao,categoryList):
         self.categoria=categoria
         self.icone=icone

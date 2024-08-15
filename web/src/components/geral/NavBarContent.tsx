@@ -6,6 +6,7 @@ import { iconItems, navbarType } from "../../../utilities/types";
 import logo from "public/svg/logo.svg";
 import Image from "next/image";
 import Menu from "./Menu";
+import { Elsie } from "next/font/google";
 
 const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
   const [dropAtuacao, setDropAtuacao] = useState<boolean>(false);
@@ -130,39 +131,47 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
           >
             <div className="w-9/12 sm:w-9/12 lg:w-8/12 xl:lg:w-7/12 h-full mx-auto grid grid-flow-row grid-cols-4">
               <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
-                {atuacao.map((item) => (
-                  <Link
-                    href={"/atuacoes/" + item.nome}
-                    className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
-                    key={item.id}
-                  >
-                    <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
-                      <Image
-                        src={
-                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + item.icone
-                        }
-                        width={30}
-                        height={30}
-                        alt={item.nome}
-                        unoptimized
-                      />
-                    </div>
-                    <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
-                      <Image
-                        src={
-                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + item.icone
-                        }
-                        width={40}
-                        height={40}
-                        alt={item.nome}
-                        unoptimized
-                      />
-                    </div>
-                    <div className="my-auto text-base sm:text-sm lg:text-base">
-                      {item.nome}
-                    </div>
-                  </Link>
-                ))}
+                {atuacao.map((item) => {
+                  if (item.nome === "Geral") {
+                    return <div key={item.id} />;
+                  } else {
+                    return (
+                      <Link
+                        href={"/atuacoes/" + item.nome}
+                        className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
+                        key={item.id}
+                      >
+                        <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
+                          <Image
+                            src={
+                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                              item.icone
+                            }
+                            width={30}
+                            height={30}
+                            alt={item.nome}
+                            unoptimized
+                          />
+                        </div>
+                        <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
+                          <Image
+                            src={
+                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                              item.icone
+                            }
+                            width={40}
+                            height={40}
+                            alt={item.nome}
+                            unoptimized
+                          />
+                        </div>
+                        <div className="my-auto text-base sm:text-sm lg:text-base">
+                          {item.nome}
+                        </div>
+                      </Link>
+                    );
+                  }
+                })}
               </div>
             </div>
           </div>
@@ -177,39 +186,47 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
           >
             <div className="w-9/12 sm:w-9/12 lg:w-8/12 xl:lg:w-7/12 h-full mx-auto grid grid-flow-row grid-cols-4">
               <div className="col-span-4 grid grid-flow-row grid-cols-3 font-raleway gap-y-1">
-                {artigo.map((item) => (
-                  <Link
-                    href={"/artigos/" + item.nome + "/pagina/1"}
-                    className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
-                    key={item.id}
-                  >
-                    <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
-                      <Image
-                        src={
-                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + item.icone
-                        }
-                        width={30}
-                        height={30}
-                        alt={item.nome}
-                        unoptimized
-                      />
-                    </div>
-                    <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
-                      <Image
-                        src={
-                          process.env.NEXT_PUBLIC_API_HOST_CLIENT + item.icone
-                        }
-                        width={40}
-                        height={40}
-                        alt={item.nome}
-                        unoptimized
-                      />
-                    </div>
-                    <div className="my-auto text-base sm:text-sm lg:text-base">
-                      {item.nome}
-                    </div>
-                  </Link>
-                ))}
+                {artigo.map((item) => {
+                  if (item.nome === "Destaques" || item.nome === "Gerais") {
+                    return <div key={item.id} />;
+                  } else {
+                    return (
+                      <Link
+                        href={"/artigos/" + item.nome + "/pagina/1"}
+                        className="flex flex-row gap-4 hover:bg-slate-400 transition-colors sm:pe-1"
+                        key={item.id}
+                      >
+                        <div className="my-auto p-1 invisible absolute sm:visible sm:relative sm:z-10 lg:hidden">
+                          <Image
+                            src={
+                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                              item.icone
+                            }
+                            width={30}
+                            height={30}
+                            alt={item.nome}
+                            unoptimized
+                          />
+                        </div>
+                        <div className="my-auto p-1 visible relative z-10 sm:invisible sm:absolute sm:z-0 lg:visible lg:relative lg:z-10">
+                          <Image
+                            src={
+                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                              item.icone
+                            }
+                            width={40}
+                            height={40}
+                            alt={item.nome}
+                            unoptimized
+                          />
+                        </div>
+                        <div className="my-auto text-base sm:text-sm lg:text-base">
+                          {item.nome}
+                        </div>
+                      </Link>
+                    );
+                  }
+                })}
               </div>
             </div>
           </div>
@@ -248,64 +265,39 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <div className="ms-5 bg-gradient-to-r from-white to-transparen h-line w-full" />
               {dropAtuacaoMobile && (
                 <div className="flex justify-center flex-col h-fit">
-                  {atuacao.map((item) => (
-                    <div className="flex flex-col" key={item.id}>
-                      <Link
-                        href={"/atuacoes/" + item.nome}
-                        className="flex flex-row gap-4 ms-10 me-10"
-                        onClick={() => {
-                          toggleAtuacao();
-                          dropMobileNavbar();
-                        }}
-                      >
-                        <div className="my-auto p-1">
-                          <Image
-                            src={
-                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
-                              item.icone
-                            }
-                            width={30}
-                            height={30}
-                            alt={item.nome}
-                            unoptimized
-                          />
+                  {atuacao.map((item) => {
+                    if (item.nome === "Geral") {
+                      return <div key={item.id} />;
+                    } else {
+                      return (
+                        <div className="flex flex-col" key={item.id}>
+                          <Link
+                            href={"/atuacoes/" + item.nome}
+                            className="flex flex-row gap-4 ms-10 me-10"
+                            onClick={() => {
+                              toggleAtuacao();
+                              dropMobileNavbar();
+                            }}
+                          >
+                            <div className="my-auto p-1">
+                              <Image
+                                src={
+                                  process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                                  item.icone
+                                }
+                                width={30}
+                                height={30}
+                                alt={item.nome}
+                                unoptimized
+                              />
+                            </div>
+                            <div className="my-auto">{item.nome}</div>
+                          </Link>
+                          <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
                         </div>
-                        <div className="my-auto">{item.nome}</div>
-                      </Link>
-                      <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
-                    </div>
-                  ))}
-                </div>
-              )}
-              {dropAtuacaoMobile && (
-                <div className="flex justify-center flex-col h-fit">
-                  {atuacao.map((item) => (
-                    <div className="flex flex-col" key={item.id}>
-                      <Link
-                        href={"/atuacoes/" + item.nome}
-                        className="flex flex-row gap-4 ms-10 me-10"
-                        onClick={() => {
-                          toggleAtuacao();
-                          dropMobileNavbar();
-                        }}
-                      >
-                        <div className="my-auto p-1">
-                          <Image
-                            src={
-                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
-                              item.icone
-                            }
-                            width={30}
-                            height={30}
-                            alt={item.nome}
-                            unoptimized
-                          />
-                        </div>
-                        <div className="my-auto">{item.nome}</div>
-                      </Link>
-                      <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
-                    </div>
-                  ))}
+                      );
+                    }
+                  })}
                 </div>
               )}
               <Link
@@ -318,33 +310,37 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
               {dropArtigosMobile && (
                 <div className="flex justify-center flex-col h-fit">
-                  {artigo.map((item) => (
-                    <div className="flex flex-col" key={item.id}>
-                      <Link
-                        href={"/artigos/" + item.nome + "/pagina/1"}
-                        className="flex flex-row gap-4 ms-10 me-10"
-                        onClick={() => {
-                          toggleAtuacao();
-                          dropMobileNavbar();
-                        }}
-                      >
-                        <div className="my-auto p-1">
-                          <Image
-                            src={
-                              process.env.NEXT_PUBLIC_API_HOST_CLIENT +
-                              item.icone
-                            }
-                            width={30}
-                            height={30}
-                            alt={item.nome}
-                            unoptimized
-                          />
-                        </div>
-                        <div className="my-auto">{item.nome}</div>
-                      </Link>
-                      <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
-                    </div>
-                  ))}
+                  {artigo.map((item) => {
+                    if (item.nome === "Destaques" || item.nome === "Gerais") {
+                      return <div key={item.id} />;
+                    } else {
+                      <div className="flex flex-col" key={item.id}>
+                        <Link
+                          href={"/artigos/" + item.nome + "/pagina/1"}
+                          className="flex flex-row gap-4 ms-10 me-10"
+                          onClick={() => {
+                            toggleAtuacao();
+                            dropMobileNavbar();
+                          }}
+                        >
+                          <div className="my-auto p-1">
+                            <Image
+                              src={
+                                process.env.NEXT_PUBLIC_API_HOST_CLIENT +
+                                item.icone
+                              }
+                              width={30}
+                              height={30}
+                              alt={item.nome}
+                              unoptimized
+                            />
+                          </div>
+                          <div className="my-auto">{item.nome}</div>
+                        </Link>
+                        <div className="ms-10 me-10 bg-gradient-to-r from-white to-transparent  h-line w-full my-1" />
+                      </div>;
+                    }
+                  })}
                 </div>
               )}
               <Link
