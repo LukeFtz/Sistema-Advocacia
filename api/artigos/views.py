@@ -5,11 +5,12 @@ from django.db import IntegrityError
 
 from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
+from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
     ArticleRating
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
-from rest_framework import permissions
+from rest_framework.permissions import IsAuthenticated
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
     ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer
 
@@ -20,7 +21,7 @@ class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.all().order_by('nome')
     serializer_class = CategoriaSerializer
     authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
     def destroy(self, request, pk=None):
@@ -28,11 +29,18 @@ class CategoriaViewSet(viewsets.ModelViewSet):
         obj_del.delete()
         return Response({"id":int(pk)},status=status.HTTP_200_OK)
 
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
 class ArtigoViewSet(viewsets.ModelViewSet):
     queryset = Artigo.objects.all().order_by('titulo')
     serializer_class = ArtigoPublishSerializer
     authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [IsAuthenticated]
 
     def list(self, request):
         requested_categoria = int(request.query_params['categoria'])
@@ -45,6 +53,13 @@ class ArtigoViewSet(viewsets.ModelViewSet):
         obj_del = self.get_object()
         obj_del.delete()
         return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
@@ -160,13 +175,3 @@ class ArtigoFrontViewSet(APIView):
         except Exception:
             # raise Exception
             return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-
-# class UploadArticleImages(APIView):
-#     def post(self, request):
-#         print(request)
-#         f=request.FILES['image']
-#         fs=FileSystemStorage()
-#         filename=str(f)
-#         file=fs.save('article/'+filename,f)
-#         file_url=fs.url(file)
-#         return Response({'success':1,'file':{'url':file_url}})

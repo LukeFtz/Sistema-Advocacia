@@ -17,12 +17,6 @@ class AreaAtuacaoWebGeralSerializer(serializers.HyperlinkedModelSerializer):
         model = AreaAtuacao
         fields = ['id', 'nome','imagem']
 
-
-class AreaAtuacaonNavbarSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = AreaAtuacao
-        fields = ['id', 'nome', 'icone']
-
 class AreaAtuacaoDiretrizSerializer(serializers.ModelSerializer):
     class Meta:
         model = AreaAtuacao

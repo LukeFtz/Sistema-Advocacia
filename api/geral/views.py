@@ -24,10 +24,15 @@ class AuthTokenPublish(ObtainAuthToken):
             serializer.is_valid(raise_exception=True)
             user = serializer.validated_data['user']
             token, created = Token.objects.get_or_create(user=user)
+            groups=user.groups.all().values("name")
+            roles=[]
+            for role in groups:
+                roles.append(role["name"])
             return Response({
                 'access_token': token.key,
                 'user_id': user.pk,
-                'name': user.first_name
+                'name': user.first_name,
+                'role':roles
             }, status=status.HTTP_200_OK)
         except:
             return Response({'not_found':True}, status=status.HTTP_404_NOT_FOUND)

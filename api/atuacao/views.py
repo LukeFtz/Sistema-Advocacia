@@ -2,12 +2,13 @@ from django.db.models import Q
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.exceptions import NotFound
 
+from geral.pernissions import AdminPermission, PublishPermission
 from .models import AreaAtuacao, Diretrizes, AtuacaoSummary
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
-from rest_framework import permissions
+from rest_framework.permissions import IsAuthenticated
 from .serializers import (AreaAtuacaoSerializer, DiretrizSerializer,
-                          AreaAtuacaoGeralSerializer, AreaAtuacaonNavbarSerializer, AtuacaoSummarySerializer,
+                          AreaAtuacaoGeralSerializer, AtuacaoSummarySerializer,
                           DiretrizListSerializer, AreaAtuacaoWebGeralSerializer)
 from rest_framework.response import Response
 
@@ -15,7 +16,7 @@ class AreaAtuacaoViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoSerializer
     authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
     def destroy(self, request, pk=None):
@@ -23,23 +24,30 @@ class AreaAtuacaoViewSet(viewsets.ModelViewSet):
         obj_del.delete()
         return Response({"id":int(pk)},status=status.HTTP_200_OK)
 
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
 class AreaAtuacaoGeralViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoGeralSerializer
     authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
 class AreaAtuacaoGeralWebPageViewSet(viewsets.ModelViewSet):
     queryset = AreaAtuacao.objects.all().order_by('nome')
     serializer_class = AreaAtuacaoWebGeralSerializer
-    pagination_class = None
-
-
-class AreaAtuacaoNavbarViewSet(viewsets.ModelViewSet):
-    queryset = AreaAtuacao.objects.all().order_by('nome')
-    serializer_class = AreaAtuacaonNavbarSerializer
-    authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
 
@@ -47,7 +55,7 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     queryset = Diretrizes.objects.all().order_by('nome')
     serializer_class = DiretrizSerializer
     authentication_classes = [TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
     def list(self, request):
@@ -61,6 +69,13 @@ class DiretrizViewSet(viewsets.ModelViewSet):
         obj_del = self.get_object()
         obj_del.delete()
         return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
 
 
 class AtuacaoPageViewSet(APIView):
