@@ -48,6 +48,7 @@ export default async function RootLayout({
     // filter out sensitive data before passing to client.
     session.user = {
       access_token: session.user.access_token,
+      role: session.user.role,
       user_id: session.user.user_id,
       name: session.user.name,
       id: session.user.id,
