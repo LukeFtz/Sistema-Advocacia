@@ -6,6 +6,7 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteDiretriz } from "@/utilities/functions/requests";
+import DeleteComponent from "../../components/geral/DeleteComponent";
 
 const UpdateDiretriz = dynamic(() => import("./UpdateDiretriz"));
 const CreateDiretriz = dynamic(() => import("./CreateDiretriz"));
@@ -19,6 +20,7 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
   diretrizUpdateBtn,
   setDiretrizUpdateBtn,
   atuacaoSelectedReq,
+  role,
 }) => {
   const [dataList, setDataList] = useState<diretrizListReq[] | null>(null);
   const [diretrizUpdated, setDiretrizUpdated] =
@@ -31,8 +33,15 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
     null
   );
 
+  const [modalDelete, setModalDelete] = useState<boolean>(false);
+  const [deleteConfirm, setDeleteConfirm] = useState<boolean>(false);
+
   const selectItem = (item: diretrizListReq) => {
     setDiretrizPick(item);
+  };
+
+  const openDelete = () => {
+    setModalDelete(true);
   };
 
   const deleteItem = async () => {
@@ -43,7 +52,9 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
           return item.id !== auxData.id;
         });
         setDataList(auxList);
+        setDiretrizPick(null);
       }
+      setModalDelete(false);
     }
   };
 
@@ -89,11 +100,27 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
   }, [diretrizUpdated, dataList]);
 
   useEffect(() => {
+    if (deleteConfirm) {
+      deleteItem();
+    }
+  }, [deleteConfirm]);
+
+  useEffect(() => {
     setDataList(data);
   }, [data]);
 
   return (
     <div className="w-full ">
+      {modalDelete && diretrizPick && (
+        <div className="fixed w-screen h-screen top-0 left-0 z-10">
+          <DeleteComponent
+            type="GUIDELINE_ACTUATION"
+            name={diretrizPick.nome}
+            setConfirm={setDeleteConfirm}
+            setModal={setModalDelete}
+          />
+        </div>
+      )}
       <div>
         <div className="w-full flex justify-start items-center">
           <h2 className="text-3xl font-noto_sans">Diretriz</h2>
@@ -115,35 +142,41 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
             ))}
         </div>
         <div className="w-full flex justify-between items-center">
-          <div className="flex gap-x-3 items-center">
-            <button
-              type="button"
-              onClick={deleteItem}
-              className={
-                diretrizPick
-                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
-                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
-              }
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-            <p
-              className={
-                diretrizPick
-                  ? "font-noto_sans"
-                  : "font-noto_sans text-neutral-500"
-              }
-            >
-              Excluir
-            </p>
-          </div>
+          {role.includes("Administrativo") ? (
+            <div className="flex gap-x-3 items-center">
+              <button
+                type="button"
+                onClick={openDelete}
+                className={
+                  diretrizPick
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                }
+              >
+                <FontAwesomeIcon icon={faTrash} />
+              </button>
+              <p
+                className={
+                  diretrizPick
+                    ? "font-noto_sans"
+                    : "font-noto_sans text-neutral-500"
+                }
+              >
+                Excluir
+              </p>
+            </div>
+          ) : (
+            <div />
+          )}
           <div className="flex gap-x-10">
             <div className="flex gap-x-3 items-center">
               <button
                 type="button"
                 onClick={updateItem}
                 className={
-                  diretrizPick
+                  diretrizPick &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
                     : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
                 }
@@ -152,7 +185,9 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
               </button>
               <p
                 className={
-                  diretrizPick
+                  diretrizPick &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "font-noto_sans"
                     : "font-noto_sans text-neutral-500"
                 }
@@ -164,8 +199,11 @@ const DiretrizContent: React.FC<diretrizContentType> = ({
               <p className="font-noto_sans">Criar diretriz</p>
               <div
                 onClick={createItem}
-                className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
-                transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                className={
+                  role.includes("Publicacao") || role.includes("Administrativo")
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500 hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500 hover:text-white"
+                }
               >
                 +
               </div>

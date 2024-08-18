@@ -5,6 +5,7 @@ declare module "next-auth" {
   interface User {
     access_token: string;
     user_id: number;
+    role: ("Administrativo" | "Publicacao")[];
     not_found?: boolean;
   }
   interface session {
@@ -17,6 +18,7 @@ declare module "next-auth" {
   interface JWT {
     access_token: string;
     user_id: number;
+    role: ("Administrativo" | "Publicacao")[];
   }
 
   // interface Session {

@@ -160,7 +160,14 @@ const UpdateCategoria: React.FC<updateCategoriaComponent> = ({
                 </div>
                 <div className="w-full flex justify-end mb-5">
                   <AtualizarButton
-                    valid={nome !== "" && iconPath ? true : false}
+                    valid={
+                      data &&
+                      nome !== "" &&
+                      iconPath &&
+                      (nome !== data.nome || iconPath !== data.icone)
+                        ? true
+                        : false
+                    }
                   />
                 </div>
               </div>

@@ -79,10 +79,17 @@ export default {
       return baseUrl;
     },
     async session({ session, token }) {
-      if (token.sub && session.user && token.access_token && token.user_id) {
+      if (
+        token.sub &&
+        session.user &&
+        token.access_token &&
+        token.user_id &&
+        token.role
+      ) {
         session.user.id = token.sub;
         session.user.access_token = token.access_token + "";
         session.user.user_id = Number(token.user_id);
+        session.user.role = token.role as ("Administrativo" | "Publicacao")[];
       }
       return session;
     },
@@ -90,6 +97,7 @@ export default {
       if (user) {
         token.access_token = user.access_token;
         token.user_id = user.user_id;
+        token.role = user.role;
         // token.id = account.id_token;
       }
       return token;

@@ -24,6 +24,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
   const [descricao, setDescricao] = useState<string>("");
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
+  const [allowed, setAllowed] = useState<boolean>(false);
 
   const getData = async () => {
     const auxData = await getDiretrizItem(diretrizSelected.id);
@@ -94,6 +95,22 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
     getData();
   }, [diretrizSelected]);
 
+  useEffect(() => {
+    if (
+      data &&
+      nome !== "" &&
+      descricao !== "" &&
+      imagePath &&
+      (nome !== data.nome ||
+        descricao !== data.descricao ||
+        imagePath !== data.imagem)
+    ) {
+      setAllowed(true);
+    } else {
+      setAllowed(false);
+    }
+  }, [nome, descricao, imagePath, data]);
+
   return (
     <div className="w-full h-full flex flex-col items-center">
       <div className="w-8/12 mx-auto">
@@ -158,7 +175,11 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
         </div>
         <div className="w-full mt-10 mb-5">
           <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
-          <TextEditor setTextCont={setTextContent} content={textContent} />
+          <TextEditor
+            setTextCont={setTextContent}
+            content={textContent}
+            allowed={allowed}
+          />
         </div>
       </form>
     </div>

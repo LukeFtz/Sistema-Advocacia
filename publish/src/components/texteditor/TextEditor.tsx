@@ -86,6 +86,7 @@ const extensions: Extensions = [
 const TextEditor = memo(function TextEditorComponent({
   setTextCont,
   content,
+  allowed,
 }: textEdittComponent) {
   return (
     <div className="w-full">
@@ -95,7 +96,13 @@ const TextEditor = memo(function TextEditorComponent({
         extensions={extensions}
         editorProps={editorPropsStyle}
         slotBefore={<Menu />}
-        slotAfter={<EditorFooter setTextCont={setTextCont} content={content} />}
+        slotAfter={
+          <EditorFooter
+            setTextCont={setTextCont}
+            content={content}
+            allowed={allowed}
+          />
+        }
       />
     </div>
   );

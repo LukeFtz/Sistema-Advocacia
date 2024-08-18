@@ -12,6 +12,7 @@ import React, { memo, useEffect } from "react";
 const EditorFooter = memo(function TextEditorComponent({
   content,
   setTextCont,
+  allowed,
 }: textEdittComponent) {
   // const EditorFooter: React.FC<textEdittComponent> = ({
   //   setTextCont,
@@ -36,7 +37,11 @@ const EditorFooter = memo(function TextEditorComponent({
       <button
         onClick={sendData}
         type="submit"
-        className="px-8 py-4 bg-custom-orange-btn hover:bg-custom-orange transition-colors hover:text-white"
+        className={
+          allowed
+            ? "px-8 py-4 bg-custom-orange-btn hover:bg-custom-orange transition-colors hover:text-white"
+            : "pointer-events-none px-8 py-4 bg-neutral-500 transition-colors text-white"
+        }
       >
         Publicar
       </button>

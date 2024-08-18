@@ -7,6 +7,7 @@ import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import SelectButton from "@/components/geral/Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteAtuacaoItem } from "@/utilities/functions/requests";
+import DeleteComponent from "../../components/geral/DeleteComponent";
 
 const CreateAtuacao = dynamic(() => import("./CreateAtuacao"));
 const UpdateAtuacao = dynamic(() => import("./UpdateAtuacao"));
@@ -14,6 +15,7 @@ const UpdateAtuacao = dynamic(() => import("./UpdateAtuacao"));
 const PageContent: React.FC<atuacaoContentType> = ({
   data,
   setAtuacaoSelectedReq,
+  role,
 }) => {
   const [dataList, setDataList] = useState<atuacaoListReq[] | null>(null);
   const [atuacaoSelected, setAtuacaoSelected] = useState<atuacaoListReq | null>(
@@ -27,7 +29,10 @@ const PageContent: React.FC<atuacaoContentType> = ({
   );
   const [modalCreate, setModalCreate] = useState<boolean>(false);
   const [modalUpdate, setModalUpdate] = useState<boolean>(false);
+  const [modalDelete, setModalDelete] = useState<boolean>(false);
   const [atuacaoPick, setAtuacaoPick] = useState<boolean>(false);
+
+  const [deleteConfirm, setDeleteConfirm] = useState<boolean>(false);
 
   const selectItem = (item: atuacaoListReq) => {
     setAtuacaoSelected(item);
@@ -41,6 +46,10 @@ const PageContent: React.FC<atuacaoContentType> = ({
     setModalUpdate(true);
   };
 
+  const openDelete = () => {
+    setModalDelete(true);
+  };
+
   const deleteItem = async () => {
     if (atuacaoSelected) {
       const auxData = await deleteAtuacaoItem(atuacaoSelected.id);
@@ -49,7 +58,10 @@ const PageContent: React.FC<atuacaoContentType> = ({
           return item.id !== auxData.id;
         });
         setDataList(auxList);
+        setDeleteConfirm(false);
+        setAtuacaoSelected(null);
       }
+      setModalDelete(false);
     }
   };
 
@@ -86,6 +98,12 @@ const PageContent: React.FC<atuacaoContentType> = ({
   }, [atuacaoPick, atuacaoSelected]);
 
   useEffect(() => {
+    if (deleteConfirm) {
+      deleteItem();
+    }
+  }, [deleteConfirm]);
+
+  useEffect(() => {
     setDataList(data);
   }, [data]);
 
@@ -108,6 +126,16 @@ const PageContent: React.FC<atuacaoContentType> = ({
           />
         </div>
       )}
+      {modalDelete && atuacaoSelected && (
+        <div className="fixed w-screen h-screen top-0 left-0 z-10">
+          <DeleteComponent
+            type="ACTUATION"
+            name={atuacaoSelected.nome}
+            setConfirm={setDeleteConfirm}
+            setModal={setModalDelete}
+          />
+        </div>
+      )}
       <div>
         <div className="w-full flex justify-between items-center">
           <h2 className="text-3xl font-noto_sans">Área de Atuação</h2>
@@ -116,8 +144,11 @@ const PageContent: React.FC<atuacaoContentType> = ({
             <button
               type="button"
               onClick={openCreate}
-              className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
-                transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+              className={
+                role.includes("Publicacao") || role.includes("Administrativo")
+                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500 hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500 hover:text-white"
+              }
             >
               +
             </button>
@@ -140,35 +171,42 @@ const PageContent: React.FC<atuacaoContentType> = ({
             ))}
         </div>
         <div className="w-full flex justify-between items-center">
-          <div className="flex gap-x-3 items-center">
-            <button
-              type="button"
-              onClick={deleteItem}
-              className={
-                atuacaoSelected
-                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
-                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
-              }
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-            <p
-              className={
-                atuacaoSelected
-                  ? "font-noto_sans"
-                  : "font-noto_sans text-neutral-500"
-              }
-            >
-              Excluir
-            </p>
-          </div>
+          {role.includes("Administrativo") ? (
+            <div className="flex gap-x-3 items-center">
+              <button
+                type="button"
+                onClick={openDelete}
+                className={
+                  atuacaoSelected && atuacaoSelected.nome !== "Geral"
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                }
+              >
+                <FontAwesomeIcon icon={faTrash} />
+              </button>
+              <p
+                className={
+                  atuacaoSelected
+                    ? "font-noto_sans"
+                    : "font-noto_sans text-neutral-500"
+                }
+              >
+                Excluir
+              </p>
+            </div>
+          ) : (
+            <div />
+          )}
           <div className="flex gap-x-10">
             <div className="flex gap-x-3 items-center">
               <button
                 type="button"
                 onClick={openUpdate}
                 className={
-                  atuacaoSelected
+                  atuacaoSelected &&
+                  atuacaoSelected.nome !== "Geral" &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
                     : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
                 }
@@ -177,7 +215,10 @@ const PageContent: React.FC<atuacaoContentType> = ({
               </button>
               <p
                 className={
-                  atuacaoSelected
+                  atuacaoSelected &&
+                  atuacaoSelected.nome !== "Geral" &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "font-noto_sans"
                     : "font-noto_sans text-neutral-500"
                 }
@@ -187,7 +228,13 @@ const PageContent: React.FC<atuacaoContentType> = ({
             </div>
             <div>
               <SelectButton
-                valid={atuacaoSelected ? true : false}
+                valid={
+                  atuacaoSelected &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
+                    ? true
+                    : false
+                }
                 setClick={setAtuacaoPick}
               />
             </div>

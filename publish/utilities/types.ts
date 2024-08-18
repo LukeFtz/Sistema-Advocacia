@@ -7,6 +7,7 @@ export interface selectImageComponent {
 }
 
 export interface textEdittComponent {
+  allowed: boolean;
   content: JSONContent | null;
   setTextCont: (textContent: JSONContent | null) => void;
 }
@@ -120,6 +121,13 @@ export interface artigoContent {
   conteudo: JSONContent;
 }
 
+export interface deleteComponentType {
+  type: "ARTICLE" | "ACTUATION" | "ARTICLE_CATEGORY" | "GUIDELINE_ACTUATION";
+  name: string;
+  setModal: (modal: boolean) => void;
+  setConfirm: (confirm: boolean) => void;
+}
+
 export interface createAtuacaoComponent {
   setAtuacaoCreated: (atuacaoCreated: atuacaoListReq | null) => void;
   setModal: (modal: boolean) => void;
@@ -150,12 +158,12 @@ export interface btnSubmitComponent {
   valid: boolean;
 }
 
-export interface atuacaoContentType {
+export interface atuacaoContentType extends userAuthData {
   data: atuacaoListReq[] | null;
   setAtuacaoSelectedReq: (atuacaoSelectedReq: atuacaoListReq | null) => void;
 }
 
-export interface diretrizContentType {
+export interface diretrizContentType extends userAuthData {
   data: atuacaoListReq[] | null;
   diretrizSelected: diretrizListReq | null;
   setDiretrizSelected: (diretrizSelected: diretrizListReq | null) => void;
@@ -166,7 +174,7 @@ export interface diretrizContentType {
   atuacaoSelectedReq: atuacaoListReq;
 }
 
-export interface artigoContentType {
+export interface artigoContentType extends userAuthData {
   data: artigoListReq[] | null;
   artigoSelected: artigoListReq | null;
   setArtigoSelected: (artigoSelected: artigoListReq | null) => void;
@@ -177,7 +185,7 @@ export interface artigoContentType {
   categoriaSelectedReq: categoriaListReq;
 }
 
-export interface categoriaContentType {
+export interface categoriaContentType extends userAuthData {
   data: categoriaListReq[] | null;
   setCategoriaSelectedReq: (
     categoriaSelectedReq: categoriaListReq | null
@@ -225,4 +233,8 @@ export interface buttonPaginationNavigationType {
 
 export interface paginationUpdateComponent extends pagination {
   setNewData: (newData: imageGetReq | null) => void;
+}
+
+export interface userAuthData {
+  role: ("Administrativo" | "Publicacao")[];
 }

@@ -1,6 +1,6 @@
 "use client";
 import { Input } from "@/components/geral/Input";
-import React, { FormEvent, useState } from "react";
+import React, { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
 import { postDiretriz } from "@/utilities/functions/requests";
@@ -19,6 +19,7 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
   const [descricao, setDescricao] = useState<string>("");
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
+  const [allowed, setAllowed] = useState<boolean>(false);
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
@@ -60,6 +61,14 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
       resetvalues();
     }
   };
+
+  useEffect(() => {
+    if (nome !== "" && descricao !== "" && imagePath) {
+      setAllowed(true);
+    } else {
+      setAllowed(false);
+    }
+  }, [nome, descricao, imagePath]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -125,7 +134,11 @@ const CreateDiretriz: React.FC<createDiretrizComponent> = ({
         </div>
         <div className="w-full mt-10 mb-5">
           <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
-          <TextEditor setTextCont={setTextContent} content={textContent} />
+          <TextEditor
+            setTextCont={setTextContent}
+            content={textContent}
+            allowed={allowed}
+          />
         </div>
       </form>
     </div>

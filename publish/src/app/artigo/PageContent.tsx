@@ -13,6 +13,7 @@ import {
   atuacaoContent,
   atuacaoListReq,
   categoriaListReq,
+  userAuthData,
 } from "@/utilities/types";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
@@ -20,7 +21,7 @@ import dynamic from "next/dynamic";
 const CategoriaContent = dynamic(() => import("./CategoriaContent"));
 const ArtigoContent = dynamic(() => import("./ArtigoContent"));
 
-const PageContent: React.FC = () => {
+const PageContent: React.FC<userAuthData> = ({ role }) => {
   const [categoriaData, setCategoriaData] = useState<categoriaListReq[] | null>(
     null
   );
@@ -38,6 +39,7 @@ const PageContent: React.FC = () => {
 
   const getCategoriaData = async () => {
     const auxData = await getCategoriaList();
+    console.log(auxData);
     setCategoriaData(auxData);
   };
 
@@ -83,6 +85,7 @@ const PageContent: React.FC = () => {
         <CategoriaContent
           data={categoriaData}
           setCategoriaSelectedReq={setCategoriaSelectedReq}
+          role={role}
         />
       </div>
       {artigoData && categoriaSelectedReq && (
@@ -96,6 +99,7 @@ const PageContent: React.FC = () => {
             setArtigoUpdateBtn={setArtigoUpdateBtn}
             artigoUpdateBtn={artigoUpdateBtn}
             categoriaSelectedReq={categoriaSelectedReq}
+            role={role}
           />
         </div>
       )}

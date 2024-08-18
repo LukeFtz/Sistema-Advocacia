@@ -8,6 +8,7 @@ import {
   atuacaoListReq,
   diretrizContent,
   diretrizListReq,
+  userAuthData,
 } from "@/utilities/types";
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
@@ -15,7 +16,7 @@ import dynamic from "next/dynamic";
 const AtuacaoContent = dynamic(() => import("./AtuacaoContent"));
 const DiretrizContent = dynamic(() => import("./DiretrizContent"));
 
-const PageContent: React.FC = () => {
+const PageContent: React.FC<userAuthData> = ({ role }) => {
   const [atuacaoData, setAtuacaoData] = useState<atuacaoListReq[] | null>(null);
   const [atuacaoSelectedReq, setAtuacaoSelectedReq] =
     useState<atuacaoListReq | null>(null);
@@ -76,6 +77,7 @@ const PageContent: React.FC = () => {
         <AtuacaoContent
           data={atuacaoData}
           setAtuacaoSelectedReq={setAtuacaoSelectedReq}
+          role={role}
         />
       </div>
       {diretrizData && atuacaoSelectedReq && (
@@ -89,6 +91,7 @@ const PageContent: React.FC = () => {
             setDiretrizUpdateBtn={setDiretrizUpdateBtn}
             diretrizUpdateBtn={diretrizUpdateBtn}
             atuacaoSelectedReq={atuacaoSelectedReq}
+            role={role}
             // data={atuacaoData}
             // setAtuacaoSelectedReq={setAtuacaoSelectedReq}
           />

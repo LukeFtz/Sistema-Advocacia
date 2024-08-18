@@ -7,6 +7,7 @@ import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import SelectButton from "@/components/geral/Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteCategoriaItem } from "@/utilities/functions/requests";
+import DeleteComponent from "../../components/geral/DeleteComponent";
 
 const CreateCategoria = dynamic(() => import("./CreateCategoria"));
 const UpdateCategoria = dynamic(() => import("./UpdateCategoria"));
@@ -14,6 +15,7 @@ const UpdateCategoria = dynamic(() => import("./UpdateCategoria"));
 const PageContent: React.FC<categoriaContentType> = ({
   data,
   setCategoriaSelectedReq,
+  role,
 }) => {
   const [dataList, setDataList] = useState<categoriaListReq[] | null>(null);
   const [categoriaSelected, setCategoriaSelected] =
@@ -24,7 +26,10 @@ const PageContent: React.FC<categoriaContentType> = ({
     useState<categoriaListReq | null>(null);
   const [modalCreate, setModalCreate] = useState<boolean>(false);
   const [modalUpdate, setModalUpdate] = useState<boolean>(false);
+  const [modalDelete, setModalDelete] = useState<boolean>(false);
   const [categoriaPick, setCategoriaPick] = useState<boolean>(false);
+
+  const [deleteConfirm, setDeleteConfirm] = useState<boolean>(false);
 
   const selectItem = (item: categoriaListReq) => {
     setCategoriaSelected(item);
@@ -38,6 +43,10 @@ const PageContent: React.FC<categoriaContentType> = ({
     setModalUpdate(true);
   };
 
+  const openDelete = () => {
+    setModalDelete(true);
+  };
+
   const deleteItem = async () => {
     if (categoriaSelected) {
       const auxData = await deleteCategoriaItem(categoriaSelected.id);
@@ -46,7 +55,10 @@ const PageContent: React.FC<categoriaContentType> = ({
           return item.id !== auxData.id;
         });
         setDataList(auxList);
+        setDeleteConfirm(false);
+        setCategoriaSelected(null);
       }
+      setModalDelete(false);
     }
   };
 
@@ -83,6 +95,12 @@ const PageContent: React.FC<categoriaContentType> = ({
   }, [categoriaPick, categoriaSelected]);
 
   useEffect(() => {
+    if (deleteConfirm) {
+      deleteItem();
+    }
+  }, [deleteConfirm]);
+
+  useEffect(() => {
     setDataList(data);
   }, [data]);
 
@@ -105,6 +123,16 @@ const PageContent: React.FC<categoriaContentType> = ({
           />
         </div>
       )}
+      {modalDelete && categoriaSelected && (
+        <div className="fixed w-screen h-screen top-0 left-0 z-10">
+          <DeleteComponent
+            type="ARTICLE_CATEGORY"
+            name={categoriaSelected.nome}
+            setConfirm={setDeleteConfirm}
+            setModal={setModalDelete}
+          />
+        </div>
+      )}
       <div>
         <div className="w-full flex justify-between items-center">
           <h2 className="text-3xl font-noto_sans">Categoria</h2>
@@ -113,8 +141,11 @@ const PageContent: React.FC<categoriaContentType> = ({
             <button
               type="button"
               onClick={openCreate}
-              className="px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
-                transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+              className={
+                role.includes("Publicacao") || role.includes("Administrativo")
+                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500 hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500 hover:text-white"
+              }
             >
               +
             </button>
@@ -137,35 +168,45 @@ const PageContent: React.FC<categoriaContentType> = ({
             ))}
         </div>
         <div className="w-full flex justify-between items-center">
-          <div className="flex gap-x-3 items-center">
-            <button
-              type="button"
-              onClick={deleteItem}
-              className={
-                categoriaSelected
-                  ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
-                  : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
-              }
-            >
-              <FontAwesomeIcon icon={faTrash} />
-            </button>
-            <p
-              className={
-                categoriaSelected
-                  ? "font-noto_sans"
-                  : "font-noto_sans text-neutral-500"
-              }
-            >
-              Excluir
-            </p>
-          </div>
+          {role.includes("Administrativo") ? (
+            <div className="flex gap-x-3 items-center">
+              <button
+                type="button"
+                onClick={openDelete}
+                className={
+                  categoriaSelected &&
+                  categoriaSelected.nome !== "Destaques" &&
+                  categoriaSelected.nome !== "Gerais"
+                    ? "px-6 h-11 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-lg font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                    : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
+                }
+              >
+                <FontAwesomeIcon icon={faTrash} />
+              </button>
+              <p
+                className={
+                  categoriaSelected
+                    ? "font-noto_sans"
+                    : "font-noto_sans text-neutral-500"
+                }
+              >
+                Excluir
+              </p>
+            </div>
+          ) : (
+            <div />
+          )}
           <div className="flex gap-x-10">
             <div className="flex gap-x-3 items-center">
               <button
                 type="button"
                 onClick={openUpdate}
                 className={
-                  categoriaSelected
+                  categoriaSelected &&
+                  categoriaSelected.nome !== "Destaques" &&
+                  categoriaSelected.nome !== "Gerais" &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "px-6 h-11 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
                     : "pointer-events-none px-6 h-11 flex items-center hover:cursor-pointer border border-neutral-500  transition-colors rounded-lg font-bold text-xl font-noto_sans text-neutral-500"
                 }
@@ -174,7 +215,11 @@ const PageContent: React.FC<categoriaContentType> = ({
               </button>
               <p
                 className={
-                  categoriaSelected
+                  categoriaSelected &&
+                  categoriaSelected.nome !== "Destaques" &&
+                  categoriaSelected.nome !== "Gerais" &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
                     ? "font-noto_sans"
                     : "font-noto_sans text-neutral-500"
                 }
@@ -184,7 +229,13 @@ const PageContent: React.FC<categoriaContentType> = ({
             </div>
             <div>
               <SelectButton
-                valid={categoriaSelected ? true : false}
+                valid={
+                  categoriaSelected &&
+                  (role.includes("Publicacao") ||
+                    role.includes("Administrativo"))
+                    ? true
+                    : false
+                }
                 setClick={setCategoriaPick}
               />
             </div>

@@ -32,10 +32,11 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [destaque, setDestaque] = useState<boolean>(false);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
+  const [allowed, setAllowed] = useState<boolean>(false);
 
   const getData = async () => {
     const auxData = await getArtigoItem(artigoSelected.id);
-    // console.log(auxData);
+    console.log(auxData);
     setData(auxData);
   };
 
@@ -121,6 +122,23 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     getData();
   }, [artigoSelected]);
 
+  useEffect(() => {
+    if (
+      data &&
+      titulo !== "" &&
+      descricao !== "" &&
+      imagePath &&
+      (titulo !== data.titulo ||
+        descricao !== data.descricao ||
+        imagePath !== data.imagem ||
+        destaque !== data.categoria.includes(data.destaque_id))
+    ) {
+      setAllowed(true);
+    } else {
+      setAllowed(false);
+    }
+  }, [titulo, descricao, imagePath, destaque, data]);
+
   return (
     <div className="w-full h-full flex flex-col items-center">
       <div className="w-8/12 mx-auto">
@@ -203,7 +221,11 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
         </div>
         <div className="w-full mt-10 mb-5">
           <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
-          <TextEditor setTextCont={setTextContent} content={textContent} />
+          <TextEditor
+            setTextCont={setTextContent}
+            content={textContent}
+            allowed={allowed}
+          />
         </div>
       </form>
     </div>

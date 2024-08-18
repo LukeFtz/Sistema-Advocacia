@@ -22,6 +22,7 @@ const CreateAtuacao: React.FC<createAtuacaoComponent> = ({
   >(null);
   const [iconPath, setIconPath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextCont] = useState<JSONContent | null>(null);
+  const [allowed, setAllowed] = useState<boolean>(false);
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
@@ -96,6 +97,14 @@ const CreateAtuacao: React.FC<createAtuacaoComponent> = ({
     }
   };
 
+  useEffect(() => {
+    if (name !== "" && imagePath && imageSecondPath && iconPath) {
+      setAllowed(true);
+    } else {
+      setAllowed(false);
+    }
+  }, [name, imagePath, imageSecondPath, iconPath]);
+
   return (
     <div className="w-full h-full absolute backdrop-blur-sm bg-black-opacity  flex justify-center items-center">
       <div className="w-11/12 h-90vh bg-white overflow-hidden rounded-xl flex flex-col  py-2">
@@ -104,7 +113,7 @@ const CreateAtuacao: React.FC<createAtuacaoComponent> = ({
             <div className="w-full"></div>
             <div>
               <p className="font-noto_sans text-center text-2xl text-neutral-600">
-                Adicionar Área de Atuação
+                Criar Área de Atuação
               </p>
             </div>
             <div className="w-full flex justify-end">
@@ -234,7 +243,11 @@ const CreateAtuacao: React.FC<createAtuacaoComponent> = ({
               </div>
               <div className="w-full mt-10 mb-5">
                 <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
-                <TextEditor setTextCont={setTextCont} content={null} />
+                <TextEditor
+                  setTextCont={setTextCont}
+                  content={null}
+                  allowed={allowed}
+                />
               </div>
             </form>
           </div>
