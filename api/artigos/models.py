@@ -27,6 +27,9 @@ class ArtigoCategoriaIntermediate(models.Model):
     categoria=models.ForeignKey(Categoria, on_delete=models.SET_DEFAULT,default=2)
     artigo=models.ForeignKey(Artigo, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return self.artigo
+
 class ArticleRating(models.Model):
     ipaddress = models.GenericIPAddressField(unpack_ipv4=True)
     rating = models.DecimalField(validators=[validate_rating],max_digits=2,decimal_places=1)

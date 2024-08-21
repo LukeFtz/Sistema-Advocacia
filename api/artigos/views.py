@@ -1,5 +1,5 @@
 from django.contrib.auth.models import User
-from django.db.models import Avg
+from django.db.models import Avg, Q
 from rest_framework.authentication import TokenAuthentication
 from django.db import IntegrityError
 
@@ -65,7 +65,7 @@ class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):
         try:
             model_category = Categoria.objects.filter(nome=category).first()
-            model_category_list = Categoria.objects.order_by('?').values('nome', 'icone')[:8]
+            model_category_list = Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).order_by('?').values('nome', 'icone')[:8]
             requested_page=request.query_params['page']
             for item in model_category_list:
                 item['icone']='/media/'+item['icone']

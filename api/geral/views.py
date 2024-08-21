@@ -1,5 +1,6 @@
 import os
 
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, status, permissions
 from rest_framework.authentication import TokenAuthentication
@@ -59,8 +60,8 @@ class ImageManagerViewSet(viewsets.ModelViewSet):
 class NavbarViewSet(APIView):
     def get(self, request):
         data_list={"atuacao":[],"artigo":[]}
-        atuacao_queryset = AreaAtuacao.objects.all().values('id', 'nome', 'icone').order_by('nome')
-        artigo_queryset = Categoria.objects.all().values('id', 'nome', 'icone').order_by('nome')
+        atuacao_queryset = AreaAtuacao.objects.filter(~Q(nome="Geral")).values('id', 'nome', 'icone').order_by('nome')
+        artigo_queryset = Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).values('id', 'nome', 'icone').order_by('nome')
 
         for atuacao in atuacao_queryset:
             nav_item=NavbarItem(atuacao['id'],atuacao['nome'],"/media/"+atuacao['icone'])
@@ -75,7 +76,7 @@ class NavbarViewSet(APIView):
 class MainPageFrontViewSet(APIView):
     def get(self, request):
         try:
-            atuacao = AreaAtuacao.objects.order_by('?').values('id','nome','icone')[:8]
+            atuacao = AreaAtuacao.objects.filter(~Q(nome="Geral")).order_by('?').values('id','nome','icone')[:8]
 
             for item in atuacao:
                 item['icone'] ='/media/' + item['icone']

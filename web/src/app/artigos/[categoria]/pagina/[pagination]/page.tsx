@@ -35,6 +35,7 @@ const Page: React.FC<{
   }
   const data = await getArtigosCategoryList(params.categoria, page);
   if (!data) notFound();
+  console.log(data);
 
   return (
     <div className="w-full sm:mt-20">
@@ -58,71 +59,74 @@ const Page: React.FC<{
         {data.categoria}
       </h2>
       <div className="w-11/12 sm:w-3/5 mx-auto">
-        <Link
-          href={`/artigos/${encodeURIComponent(
-            params.categoria
-          )}/artigo/${encodeURIComponent(data.artigos[0].titulo)}`}
-        >
-          <div className="shadow-card-options hover:scale-102 transition-transform">
-            <div className="h-30h sm:h-128 overflow-y-hidden">
-              <Image
-                // src={process.env.API_HOST + data.artigos[0].imagem}
-                src={process.env.API_HOST_CLIENT + data.artigos[0].imagem}
-                alt={"Imagem " + data.artigos[0].titulo}
-                width={100}
-                height={100}
-                sizes="100vw"
-                style={{
-                  width: "100%",
-                  height: "auto",
-                }}
-                unoptimized
-              />
+        {data.artigos.length > 0 && (
+          <Link
+            href={`/artigos/${encodeURIComponent(
+              params.categoria
+            )}/artigo/${encodeURIComponent(data.artigos[0].titulo)}`}
+          >
+            <div className="shadow-card-options hover:scale-102 transition-transform">
+              <div className="h-30h sm:h-128 overflow-y-hidden">
+                <Image
+                  // src={process.env.API_HOST + data.artigos[0].imagem}
+                  src={process.env.API_HOST_CLIENT + data.artigos[0].imagem}
+                  alt={"Imagem " + data.artigos[0].titulo}
+                  width={100}
+                  height={100}
+                  sizes="100vw"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                  }}
+                  unoptimized
+                />
+              </div>
+              <h2 className="font-playfair text-xl text-center mt-3">
+                {data.artigos[0].titulo}
+              </h2>
+              <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
             </div>
-            <h2 className="font-playfair text-xl text-center mt-3">
-              {data.artigos[0].titulo}
-            </h2>
-            <p className="font-raleway text-center mt-5 pb-3">Leia Sobre</p>
-          </div>
-        </Link>
+          </Link>
+        )}
         <div className="flex flex-col sm:flex-none sm:grid sm:grid-cols-3 my-5 gap-3">
-          {data.artigos.map((item, index) => {
-            if (index !== 0) {
-              return (
-                <Link
-                  href={`/artigos/${encodeURIComponent(
-                    params.categoria
-                  )}/artigo/${encodeURIComponent(item.titulo)}`}
-                  key={item.id}
-                  className="flex sm:flex-col justify-center shadow-card-options hover:scale-102 transition-transform"
-                >
-                  <div className="w-2/5 sm:w-full h-30 sm:h-56 overflow-y-hidden">
-                    <Image
-                      // src={process.env.API_HOST + item.imagem}
-                      src={process.env.API_HOST_CLIENT + item.imagem}
-                      alt={"Imagem " + item.titulo}
-                      width={100}
-                      height={100}
-                      sizes="100vw"
-                      style={{
-                        width: "100%",
-                        height: "auto",
-                      }}
-                      unoptimized
-                    />
-                  </div>
-                  <div className="w-3/5 sm:w-full flex flex-col justify-around">
-                    <h2 className="font-playfair text-center mt-3">
-                      {item.titulo}
-                    </h2>
-                    <p className="font-raleway text-center mt-5 pb-3">
-                      Leia Sobre
-                    </p>
-                  </div>
-                </Link>
-              );
-            }
-          })}
+          {data.artigos.length > 0 &&
+            data.artigos.map((item, index) => {
+              if (index !== 0) {
+                return (
+                  <Link
+                    href={`/artigos/${encodeURIComponent(
+                      params.categoria
+                    )}/artigo/${encodeURIComponent(item.titulo)}`}
+                    key={item.id}
+                    className="flex sm:flex-col justify-center shadow-card-options hover:scale-102 transition-transform"
+                  >
+                    <div className="w-2/5 sm:w-full h-30 sm:h-56 overflow-y-hidden">
+                      <Image
+                        // src={process.env.API_HOST + item.imagem}
+                        src={process.env.API_HOST_CLIENT + item.imagem}
+                        alt={"Imagem " + item.titulo}
+                        width={100}
+                        height={100}
+                        sizes="100vw"
+                        style={{
+                          width: "100%",
+                          height: "auto",
+                        }}
+                        unoptimized
+                      />
+                    </div>
+                    <div className="w-3/5 sm:w-full flex flex-col justify-around">
+                      <h2 className="font-playfair text-center mt-3">
+                        {item.titulo}
+                      </h2>
+                      <p className="font-raleway text-center mt-5 pb-3">
+                        Leia Sobre
+                      </p>
+                    </div>
+                  </Link>
+                );
+              }
+            })}
         </div>
         <div className="py-5">
           <Pagination

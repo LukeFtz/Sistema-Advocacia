@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Categoria, Artigo, ArticleRating
+from .models import Categoria, Artigo, ArticleRating,ArtigoCategoriaIntermediate
 
 class ArtigoAdmin(admin.ModelAdmin):
     list_display = ('titulo', 'created_at','updated_at')
@@ -31,3 +31,4 @@ class ArtigoAdmin(admin.ModelAdmin):
 admin.site.register(Categoria)
 admin.site.register(Artigo,ArtigoAdmin)
 admin.site.register(ArticleRating)
+admin.site.register(ArtigoCategoriaIntermediate)

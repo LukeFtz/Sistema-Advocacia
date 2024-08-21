@@ -28,7 +28,7 @@ const ArticleCategoryList: React.FC<{ data: categoryList[] }> = ({ data }) => {
           </p>
           {data.map((item) => (
             <Link
-              href={"/artigos/" + item.nome + "/1"}
+              href={"/artigos/" + item.nome + "/pagina" + "/1"}
               key={item.nome}
               className="flex gap-x-1 sm:gap-x-5 items-center sm:mx-10 hover:bg-custom-orange p-1
               hover:text-white transition-colors"

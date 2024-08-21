@@ -2,7 +2,7 @@ import json
 
 from django.contrib.auth.models import User
 from rest_framework.fields import DictField, IntegerField
-from django.db.models import Avg
+from django.db.models import Avg, Q
 
 from .models import Categoria, Artigo, ArticleRating
 from rest_framework import serializers
@@ -33,10 +33,17 @@ class CategoriaListSerializer(serializers.ModelSerializer):
 class ArtigoPublishSerializer(serializers.ModelSerializer):
     # autor = UserSerializer()
     destaque_id = serializers.SerializerMethodField()
+    categories_list = serializers.SerializerMethodField()
     def get_destaque_id(self, obj):
         category=Categoria.objects.get(nome="Destaques")
         try:
             return category.id
+        except:
+            return None
+    def get_categories_list(self, obj):
+        category=Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).values('id','nome')
+        try:
+            return category
         except:
             return None
 
@@ -74,7 +81,7 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
     class Meta:
         model = Artigo
         # fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','destaque_id']
-        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','destaque_id']
+        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','destaque_id','categories_list']
 
 class ArtigoPublishListSerializer(serializers.ModelSerializer):
     class Meta:
