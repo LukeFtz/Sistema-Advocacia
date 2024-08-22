@@ -110,7 +110,7 @@ class ArtigoByCategoryViewSet(APIView):
 class ArtigoContentViewSet(APIView):
     def get(self, request,artigo=None):
         try:
-            model_category = Categoria.objects.order_by('?').values('nome','icone')[:8]
+            model_category = Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).order_by('?').values('nome','icone')[:8]
             model_article = Artigo.objects.filter(titulo=artigo).values('id','titulo','conteudo','descricao','autor',
                                                                         'imagem','created_at','updated_at').first()
             model_rating = ArticleRating.objects.filter(article=model_article['id']).aggregate(Avg("rating", default=0))
