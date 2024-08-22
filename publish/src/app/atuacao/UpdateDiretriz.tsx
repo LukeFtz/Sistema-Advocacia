@@ -5,10 +5,13 @@ import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
 import { getDiretrizItem, pathDiretriz } from "@/utilities/functions/requests";
 import {
+  atuacaoListItem,
   diretrizContent,
   diretrizListReq,
   updateDiretrizComponent,
 } from "@/utilities/types";
+import dropicon from "public/svg/dropicon.svg";
+import Image from "next/image";
 
 const TextEditor = dynamic(
   () => import("../../components/texteditor/TextEditor")
@@ -25,6 +28,9 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
   const [allowed, setAllowed] = useState<boolean>(false);
+  const [atuacaoSelected, setAtuacaoSelected] =
+    useState<atuacaoListItem | null>(null);
+  const [toggleAtuacaoList, setToggleAtuacaoList] = useState<boolean>(false);
 
   const getData = async () => {
     const auxData = await getDiretrizItem(diretrizSelected.id);
@@ -54,10 +60,20 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
     }
   };
 
+  const selectItem = (item: atuacaoListItem) => {
+    setAtuacaoSelected(item);
+  };
+
+  const toggleAtuacao = () => {
+    setToggleAtuacaoList(!toggleAtuacaoList);
+  };
+
   const resetvalues = () => {
     setNome("");
     setDescricao("");
     setImagePath(null);
+    setAtuacaoSelected(null);
+    setToggleAtuacaoList(false);
     setTextContent({});
   };
 
@@ -72,6 +88,12 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
     if (data && textContent !== data.conteudo) {
       formData.set("conteudo", JSON.stringify(textContent));
     }
+
+    if (toggleAtuacaoList && atuacaoSelected) {
+      let atuacao = atuacaoSelected.id;
+      formData.set("atuacao", String(atuacao));
+    }
+
     const res = await pathDiretriz(formData, diretrizSelected.id);
 
     if (res) {
@@ -97,19 +119,20 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
 
   useEffect(() => {
     if (
-      data &&
-      nome !== "" &&
-      descricao !== "" &&
-      imagePath &&
-      (nome !== data.nome ||
-        descricao !== data.descricao ||
-        imagePath !== data.imagem)
+      (data &&
+        nome !== "" &&
+        descricao !== "" &&
+        imagePath &&
+        (nome !== data.nome ||
+          descricao !== data.descricao ||
+          imagePath !== data.imagem)) ||
+      (toggleAtuacaoList && atuacaoSelected)
     ) {
       setAllowed(true);
     } else {
       setAllowed(false);
     }
-  }, [nome, descricao, imagePath, data]);
+  }, [nome, descricao, imagePath, data, toggleAtuacaoList, atuacaoSelected]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -171,6 +194,50 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
                 </div>
               )}
             </div>
+          </div>
+          <div className="w-full">
+            <div className="items-center gap-x-3 grid grid-cols-12">
+              <label className="font-noto_sans text-end col-span-2">
+                Trocar Categoria:
+              </label>
+              <div className="col-span-10">
+                <button
+                  type="button"
+                  onClick={toggleAtuacao}
+                  className="w-10 h-10 flex items-center justify-center border border-transparent hover:border-custom-orange transition-colors rounded-lg"
+                >
+                  <div
+                    className={
+                      toggleAtuacaoList
+                        ? "w-4 mx-auto transition rotate-180"
+                        : "w-4 mx-auto rotate-0"
+                    }
+                  >
+                    <Image alt="dropicon" src={dropicon} object-fit="contain" />
+                  </div>
+                </button>
+              </div>
+            </div>
+            {toggleAtuacaoList && (
+              <div>
+                <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
+                  {data &&
+                    data.atuacao_list.map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => selectItem(item)}
+                        className={
+                          atuacaoSelected?.id === item.id
+                            ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                            : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                        }
+                      >
+                        {item.nome}
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <div className="w-full mt-10 mb-5">

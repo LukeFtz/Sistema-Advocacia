@@ -96,6 +96,10 @@ export interface categoriaContent {
   icone: string;
 }
 
+export interface atuacaoListItem {
+  id: number;
+  nome: string;
+}
 export interface diretrizContent {
   id: number;
   nome: string;
@@ -104,6 +108,12 @@ export interface diretrizContent {
   imagem: string;
   url: string;
   conteudo: JSONContent;
+  atuacao_list: atuacaoListItem[];
+}
+
+export interface categoryListItem {
+  id: number;
+  nome: string;
 }
 
 export interface artigoContent {
@@ -119,6 +129,7 @@ export interface artigoContent {
   url: string;
   destaque_id: number;
   conteudo: JSONContent;
+  categories_list: categoryListItem[];
 }
 
 export interface deleteComponentType {

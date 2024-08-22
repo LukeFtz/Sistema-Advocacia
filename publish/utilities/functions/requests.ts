@@ -64,7 +64,7 @@ export const getImagesListPage = async (path: string) => {
 };
 
 export const postImages = async (body: FormData) => {
-  console.log(body);
+  // console.log(body);
   const res = await fetch("/api/image", {
     method: "POST",
     body,

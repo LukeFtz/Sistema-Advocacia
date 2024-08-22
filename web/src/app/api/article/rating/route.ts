@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       }
     );
     resData = await response.json();
-    console.log(resData);
+    // console.log(resData);
   }
   return new Response(resData ? JSON.stringify(resData) : null);
 }

@@ -1,3 +1,4 @@
+from django.db.models import Q
 from rest_framework.utils import json
 from .models import AreaAtuacao, Diretrizes
 from rest_framework import serializers
@@ -23,6 +24,14 @@ class AreaAtuacaoDiretrizSerializer(serializers.ModelSerializer):
         fields = ['id', 'nome']
 
 class DiretrizSerializer(serializers.ModelSerializer):
+    atuacao_list = serializers.SerializerMethodField()
+
+    def get_atuacao_list(self, obj):
+        category = AreaAtuacao.objects.filter(~Q(nome="Geral")).values('id', 'nome')
+        try:
+            return category
+        except:
+            return None
     # atuacao = AreaAtuacaoDiretrizSerializer()
     # conteudo = serializers.SerializerMethodField()
     # def get_conteudo(self,obj):
@@ -30,7 +39,7 @@ class DiretrizSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Diretrizes
-        fields = ['id', 'nome','url', 'atuacao', 'descricao', 'imagem', 'conteudo']
+        fields = ['id', 'nome','url', 'atuacao', 'descricao', 'imagem', 'conteudo','atuacao_list']
 
 
 class DiretrizListSerializer(serializers.HyperlinkedModelSerializer):

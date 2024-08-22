@@ -35,7 +35,6 @@ const Page: React.FC<{
   }
   const data = await getArtigosCategoryList(params.categoria, page);
   if (!data) notFound();
-  console.log(data);
 
   return (
     <div className="w-full sm:mt-20">

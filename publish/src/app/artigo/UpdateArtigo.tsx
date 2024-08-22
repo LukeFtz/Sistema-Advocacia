@@ -12,10 +12,14 @@ import {
 import {
   artigoContent,
   artigoListReq,
+  categoryListItem,
   diretrizContent,
   diretrizListReq,
   updateArtigoComponent,
 } from "@/utilities/types";
+import SelectButton from "@/components/geral/Button";
+import dropicon from "public/svg/dropicon.svg";
+import Image from "next/image";
 
 const TextEditor = dynamic(
   () => import("../../components/texteditor/TextEditor")
@@ -33,10 +37,13 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
   const [destaque, setDestaque] = useState<boolean>(false);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
   const [allowed, setAllowed] = useState<boolean>(false);
+  const [categoriaSelected, setCategoriaSelected] =
+    useState<categoryListItem | null>(null);
+  const [toggleCategoriaList, setToggleCategoriaList] =
+    useState<boolean>(false);
 
   const getData = async () => {
     const auxData = await getArtigoItem(artigoSelected.id);
-    console.log(auxData);
     setData(auxData);
   };
 
@@ -65,11 +72,21 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     }
   };
 
+  const selectItem = (item: categoryListItem) => {
+    setCategoriaSelected(item);
+  };
+
+  const toggleCategoria = () => {
+    setToggleCategoriaList(!toggleCategoriaList);
+  };
+
   const resetvalues = () => {
     setTitulo("");
     setDescricao("");
     setImagePath(null);
     setDestaque(false);
+    setCategoriaSelected(null);
+    setToggleCategoriaList(false);
     setTextContent({});
   };
 
@@ -85,14 +102,19 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
       formData.set("conteudo", JSON.stringify(textContent));
     }
     if (data && destaque) {
-      if (!data.categoria.includes(data.destaque_id)) {
+      if (toggleCategoriaList && categoriaSelected) {
+        let category = [data.destaque_id, categoriaSelected.id];
+        formData.set("categoria", JSON.stringify(category));
+      } else if (!data.categoria.includes(data.destaque_id)) {
         let category = data.categoria;
         category = [...category, data.destaque_id];
-        // console.log(category);
         formData.set("categoria", JSON.stringify(category));
       }
     } else if (data && !destaque) {
-      if (data.categoria.includes(data.destaque_id)) {
+      if (toggleCategoriaList && categoriaSelected) {
+        let category = [categoriaSelected.id];
+        formData.set("categoria", JSON.stringify(category));
+      } else if (data.categoria.includes(data.destaque_id)) {
         let category = data.categoria;
         const index = category.indexOf(data.destaque_id);
         category.splice(index, 1);
@@ -131,13 +153,22 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
       (titulo !== data.titulo ||
         descricao !== data.descricao ||
         imagePath !== data.imagem ||
-        destaque !== data.categoria.includes(data.destaque_id))
+        destaque !== data.categoria.includes(data.destaque_id) ||
+        (toggleCategoriaList && categoriaSelected))
     ) {
       setAllowed(true);
     } else {
       setAllowed(false);
     }
-  }, [titulo, descricao, imagePath, destaque, data]);
+  }, [
+    titulo,
+    descricao,
+    imagePath,
+    destaque,
+    data,
+    toggleCategoriaList,
+    categoriaSelected,
+  ]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -210,13 +241,57 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
               )}
             </div>
           </div>
-          <div className="items-center gap-x-3 grid grid-cols-12 ">
+          <div className="items-center gap-x-3 grid grid-cols-12">
             <label className="font-noto_sans text-end col-span-2">
               Destaque:
             </label>
             <div className="col-span-10">
               <Checkbox setValue={setDestaque} value={destaque} />
             </div>
+          </div>
+          <div className="w-full">
+            <div className="items-center gap-x-3 grid grid-cols-12">
+              <label className="font-noto_sans text-end col-span-2">
+                Trocar Categoria:
+              </label>
+              <div className="col-span-10">
+                <button
+                  type="button"
+                  onClick={toggleCategoria}
+                  className="w-10 h-10 flex items-center justify-center border border-transparent hover:border-custom-orange transition-colors rounded-lg"
+                >
+                  <div
+                    className={
+                      toggleCategoriaList
+                        ? "w-4 mx-auto transition rotate-180"
+                        : "w-4 mx-auto rotate-0"
+                    }
+                  >
+                    <Image alt="dropicon" src={dropicon} object-fit="contain" />
+                  </div>
+                </button>
+              </div>
+            </div>
+            {toggleCategoriaList && (
+              <div>
+                <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
+                  {data &&
+                    data.categories_list.map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => selectItem(item)}
+                        className={
+                          categoriaSelected?.id === item.id
+                            ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                            : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                        }
+                      >
+                        {item.nome}
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <div className="w-full mt-10 mb-5">

@@ -2,7 +2,7 @@ export const IMAGES_END_POINT = "/api/geral/image/";
 export const IMAGES_END_POINT_PAGINATION = "/api/geral/image/?page=";
 export const LIST_ATUACAO_END_POINT = "/api/areaatuacao/geral/";
 export const FULL_ATUACAO_END_POINT = "/api/areaatuacao/atuacao/";
-export const LIST_DIRETRIZ_END_POINT = "/api/areaatuacao/diretriz/";
+export const LIST_DIRETRIZ_END_POINT = "/api/areaatuacao/diretrizpub/";
 export const LIST_CATEGORIA_END_POINT = "/api/artigos/category/";
 export const ARTIGO_END_POINT = "/api/artigos/artigo/";
 export const AUTH_END_POINT = "/api/auth/";

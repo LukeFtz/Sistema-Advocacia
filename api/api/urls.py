@@ -34,7 +34,7 @@ artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
 atuacao_router.register(r'geral', AreaAtuacaoGeralViewSet)
 atuacao_router.register(r'web/geral', AreaAtuacaoGeralWebPageViewSet)
 atuacao_router.register(r'atuacao', AreaAtuacaoViewSet)
-atuacao_router.register(r'diretriz', DiretrizViewSet)
+atuacao_router.register(r'diretrizpub', DiretrizViewSet)
 
 geral_router.register(r'image', ImageManagerViewSet)
 
@@ -69,5 +69,5 @@ urlpatterns = [
     # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
     # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
     # path('media/artigos_media/', csrf_exempt(upload_image_view))
-# ]
-]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+]
+# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
