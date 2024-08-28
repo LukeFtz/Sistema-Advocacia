@@ -41,7 +41,7 @@ const InitialScreen: React.FC = async () => {
             <div
               className="w-11/12 sm:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125
                  mb-5 mt-5 rounded-2xl 
-                 border-8 border-black/50 shadow-card flex items-center"
+                 border-8 border-black/50 shadow-card flex items-center z-0"
             >
               <Contact background={true} />
             </div>
@@ -82,7 +82,7 @@ const InitialScreen: React.FC = async () => {
           <div className="w-0 sm:w-1/12"></div>
           <div
             className="w-11/12 sm:w-1/2 xl:w-2/5 2xl:w-1/3 h-fit backdrop-blur-sm backdrop-brightness-150 backdrop-contrast-125 mb-5 mt-5 rounded-2xl
-                          border-8 border-black/50 shadow-card flex items-center"
+                          border-8 border-black/50 shadow-card flex items-center z-0"
           >
             <Contact background={true} />
           </div>

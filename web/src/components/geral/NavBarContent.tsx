@@ -244,7 +244,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
           </div>
         </div>
         {dropMobileMenu.open && (
-          <div className="w-full bg-dark-blue absolute z-30">
+          <div className="w-full bg-dark-blue absolute z-50">
             <div className="bg-gradient-to-r from-transparent to-transparent via-white h-line w-full" />
             <div className="text-white flex flex-col h-full  gap-1 font-bai_jamjuree pb-8 will-change-scroll relative">
               <Link
@@ -264,7 +264,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               </Link>
               <div className="ms-5 bg-gradient-to-r from-white to-transparen h-line w-full" />
               {dropAtuacaoMobile && (
-                <div className="flex justify-center flex-col h-fit">
+                <div className="flex justify-center z-50 flex-col h-fit">
                   {atuacao.map((item) => {
                     if (item.nome === "Geral") {
                       return <div className="hidden" key={item.id} />;
@@ -307,7 +307,7 @@ const NavBarContent: React.FC<navbarType> = ({ artigo, atuacao }) => {
               >
                 Artigos
               </Link>
-              <div className="ms-5 bg-gradient-to-r from-white to-transparent  h-line w-full" />
+              <div className="ms-5 bg-gradient-to-r from-white to-transparent z-50 h-line w-full" />
               {dropArtigosMobile && (
                 <div className="flex justify-center flex-col h-fit">
                   {artigo.map((item) => {
