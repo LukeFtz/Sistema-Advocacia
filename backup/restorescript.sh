@@ -1,4 +1,5 @@
 #!bin/bash
+mkdir restore
 aws s3 cp s3://np-advocacia-backup/backup.tar ./restore/backup.tar
 tar -xvf restore/backup.tar -C restore
 docker run --rm -v np-media:/media -v $(pwd)/restore/data/media.tar:/media.tar ubuntu tar xvf /media.tar

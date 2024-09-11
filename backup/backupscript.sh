@@ -1,4 +1,5 @@
 #!bin/bash
+mkdir data
 docker run --rm --volumes-from django-app -v $(pwd)/data:/data ubuntu tar cvf /data/media.tar /media
 docker run --rm --volumes-from django-app -v $(pwd)/data:/data ubuntu tar cvf /data/static.tar /static
 docker run --rm --volumes-from postgres -v $(pwd)/data:/data ubuntu tar cvf /data/data.tar /var/lib/postgresql/data
