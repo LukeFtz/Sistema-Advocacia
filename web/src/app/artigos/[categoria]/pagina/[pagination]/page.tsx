@@ -130,7 +130,7 @@ const Page: React.FC<{
         <div className="py-5">
           <Pagination
             paginacao={data.paginacao}
-            path={"/artigos/pagina/" + params.categoria + "/"}
+            path={"/artigos/" + params.categoria + "/pagina/"}
           />
         </div>
         <div className="mb-5">
