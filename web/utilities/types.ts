@@ -335,6 +335,7 @@ export interface JSONAttrs {
   alt?: string;
   src?: string;
   title?: string;
+  link?: string;
 }
 
 export interface marksAttrs {
@@ -363,7 +364,8 @@ export interface JSONContent {
     | "listItem"
     | "taskList"
     | "taskItem"
-    | "image";
+    | "image"
+    | "imagelink";
   attrs?: JSONAttrs;
   content?: JSONContent[];
   marks?: {

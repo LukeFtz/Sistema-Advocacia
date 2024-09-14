@@ -39,7 +39,7 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   const getCategoriaData = async () => {
     const auxData = await getCategoriaList();
-    console.log(auxData);
+    // console.log(auxData);
     setCategoriaData(auxData);
   };
 

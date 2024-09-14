@@ -11,7 +11,7 @@ import {
   faListCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import { faImage } from "@fortawesome/free-regular-svg-icons";
-import { useCurrentEditor } from "@tiptap/react";
+import { JSONContent, useCurrentEditor } from "@tiptap/react";
 import SelectImage from "./SelectImage";
 import { imageType } from "@/utilities/types";
 
@@ -19,9 +19,14 @@ const Menu: React.FC = () => {
   const { editor } = useCurrentEditor();
   const [image, setImage] = useState<imageType | null>(null);
   const [modal, setModal] = useState<boolean>(false);
+  const [imageLink, setImageLink] = useState<imageType | null>(null);
+  const [modalImageLink, setModalImageLink] = useState<boolean>(false);
+  const [imageLinkInput, setImageLinkInput] = useState<boolean>(false);
+  const [imageLinkValue, setImageLinkValue] = useState<string>("");
   const [linkInput, setLinkInput] = useState<boolean>(false);
   const [linkValue, setLinkValue] = useState<string>("");
   const refLinkWrap = useRef<HTMLDivElement>(null);
+  const refImageLinkWrap = useRef<HTMLDivElement>(null);
 
   const toggleHeadingBtn = () => {
     if (editor) {
@@ -57,6 +62,10 @@ const Menu: React.FC = () => {
     setModal(true);
   };
 
+  const addImageLink = () => {
+    setModalImageLink(true);
+  };
+
   const defineNewImage = () => {
     if (image && editor) {
       const auxImage = image;
@@ -71,6 +80,36 @@ const Menu: React.FC = () => {
         .run();
       setImage(null);
     }
+  };
+
+  const defineNewImageLink = () => {
+    if (imageLink) {
+      setImageLinkInput(true);
+    }
+  };
+
+  const defineImageLink = () => {
+    if (imageLink && editor) {
+      const auxImage = imageLink;
+      editor
+        .chain()
+        .focus()
+        .setImageLink({
+          src: auxImage.image,
+          alt: auxImage.alt,
+          title: auxImage.title,
+          link: imageLinkValue,
+        })
+        .run();
+      setImage(null);
+      setImageLinkInput(false);
+      setImageLinkValue("");
+    }
+  };
+
+  const onImageLinkUpdate = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const auxLink = e.currentTarget.value;
+    setImageLinkValue(auxLink);
   };
 
   const addLink = () => {
@@ -100,6 +139,13 @@ const Menu: React.FC = () => {
       setLinkInput(false);
       setLinkValue("");
     }
+    if (
+      refImageLinkWrap.current &&
+      !refImageLinkWrap.current.contains(event.target)
+    ) {
+      setImageLinkInput(false);
+      setImageLinkValue("");
+    }
   };
 
   useEffect(() => {
@@ -107,7 +153,7 @@ const Menu: React.FC = () => {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [refLinkWrap]);
+  }, [refLinkWrap, refImageLinkWrap]);
 
   useEffect(() => {
     if (image) {
@@ -115,11 +161,22 @@ const Menu: React.FC = () => {
     }
   }, [image]);
 
+  useEffect(() => {
+    if (imageLink) {
+      defineNewImageLink();
+    }
+  }, [imageLink]);
+
   return (
     <div className="flex w-full gap-x-3">
       {modal && (
         <div className="fixed w-screen h-screen top-0 left-0 z-10">
           <SelectImage setModal={setModal} setImage={setImage} />
+        </div>
+      )}
+      {modalImageLink && (
+        <div className="fixed w-screen h-screen top-0 left-0 z-10">
+          <SelectImage setModal={setModalImageLink} setImage={setImageLink} />
         </div>
       )}
       <button
@@ -214,6 +271,59 @@ const Menu: React.FC = () => {
                 linkValue !== ""
                   ? "bg-custom-orange-btn hover:bg-custom-orange px-2 hover:text-white transition-colors"
                   : "bg-neutral-500 px-2 text-white transition-colors pointer-events-none"
+              }
+            >
+              OK
+            </button>
+          </div>
+        )}
+      </div>
+      <div>
+        <button
+          onClick={addImageLink}
+          type="button"
+          className="border border-custom-orange hover:bg-custom-orange hover:text-white py-1 px-4 rounded-lg transition-colors"
+        >
+          <FontAwesomeIcon icon={faImage} />
+        </button>
+        {imageLinkInput && imageLink && (
+          <div
+            ref={refImageLinkWrap}
+            className="absolute bg-gray-200 w-96 z-10 flex flex-col rounded-lg px-2 gap-y-2 p-2 mt-1"
+          >
+            <div className="items-center grid grid-cols-4 gap-x-2">
+              {/* <div> */}
+              <label className="text-end">Image:</label>
+              {/* </div> */}
+              <div className="col-span-3">
+                <img
+                  src={imageLink.image}
+                  alt={imageLink.alt}
+                  className=""
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
+            </div>
+            <div className="items-center grid grid-cols-4 gap-x-2">
+              {/* <div> */}
+              <label className="text-end">Link:</label>
+              {/* </div> */}
+              <div className="col-span-3">
+                <input
+                  type="url"
+                  className="border border-custom-orange rounded-lg w-full"
+                  value={imageLinkValue}
+                  onChange={onImageLinkUpdate}
+                />
+              </div>
+            </div>
+            <button
+              onClick={defineImageLink}
+              type="button"
+              className={
+                imageLinkValue !== ""
+                  ? "bg-custom-orange-btn hover:bg-custom-orange px-2 w-16 mx-auto hover:text-white transition-colors"
+                  : "bg-neutral-500 px-2 text-white transition-colors w-16 mx-auto pointer-events-none"
               }
             >
               OK

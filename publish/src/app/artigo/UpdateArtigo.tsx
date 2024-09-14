@@ -2,22 +2,14 @@
 import { Checkbox, Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { JSONContent } from "@tiptap/react";
-import {
-  getArtigoItem,
-  getDiretrizItem,
-  patchArtigo,
-  pathDiretriz,
-} from "@/utilities/functions/requests";
+import { JSONContent, useCurrentEditor } from "@tiptap/react";
+import { getArtigoItem, patchArtigo } from "@/utilities/functions/requests";
 import {
   artigoContent,
   artigoListReq,
   categoryListItem,
-  diretrizContent,
-  diretrizListReq,
   updateArtigoComponent,
 } from "@/utilities/types";
-import SelectButton from "@/components/geral/Button";
 import dropicon from "public/svg/dropicon.svg";
 import Image from "next/image";
 
@@ -144,31 +136,31 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     getData();
   }, [artigoSelected]);
 
-  useEffect(() => {
-    if (
-      data &&
-      titulo !== "" &&
-      descricao !== "" &&
-      imagePath &&
-      (titulo !== data.titulo ||
-        descricao !== data.descricao ||
-        imagePath !== data.imagem ||
-        destaque !== data.categoria.includes(data.destaque_id) ||
-        (toggleCategoriaList && categoriaSelected))
-    ) {
-      setAllowed(true);
-    } else {
-      setAllowed(false);
-    }
-  }, [
-    titulo,
-    descricao,
-    imagePath,
-    destaque,
-    data,
-    toggleCategoriaList,
-    categoriaSelected,
-  ]);
+  // useEffect(() => {
+  //   if (
+  //     data &&
+  //     titulo !== "" &&
+  //     descricao !== "" &&
+  //     imagePath &&
+  //     (titulo !== data.titulo ||
+  //       descricao !== data.descricao ||
+  //       imagePath !== data.imagem ||
+  //       destaque !== data.categoria.includes(data.destaque_id) ||
+  //       (toggleCategoriaList && categoriaSelected))
+  //   ) {
+  //     setAllowed(true);
+  //   } else {
+  //     setAllowed(false);
+  //   }
+  // }, [
+  //   titulo,
+  //   descricao,
+  //   imagePath,
+  //   destaque,
+  //   data,
+  //   toggleCategoriaList,
+  //   categoriaSelected,
+  // ]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -299,7 +291,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
           <TextEditor
             setTextCont={setTextContent}
             content={textContent}
-            allowed={allowed}
+            allowed={true}
           />
         </div>
       </form>

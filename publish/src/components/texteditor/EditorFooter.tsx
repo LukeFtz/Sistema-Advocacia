@@ -19,6 +19,7 @@ const EditorFooter = memo(function TextEditorComponent({
   //   content,
   // }) => {
   const { editor } = useCurrentEditor();
+  const currentData = editor?.getJSON();
 
   const sendData = () => {
     if (editor) {

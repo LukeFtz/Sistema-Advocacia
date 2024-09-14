@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  useEditor,
-  EditorContent,
-  EditorProvider,
-  Extensions,
-  useCurrentEditor,
-  generateHTML,
-} from "@tiptap/react";
-import { Editor } from "@tiptap/core";
-import StarterKit from "@tiptap/starter-kit";
+import { EditorProvider, Extensions } from "@tiptap/react";
 import Document from "@tiptap/extension-document";
 import Paragraph from "@tiptap/extension-paragraph";
 import Text from "@tiptap/extension-text";
@@ -17,7 +8,6 @@ import Heading from "@tiptap/extension-heading";
 import Placeholder from "@tiptap/extension-placeholder";
 import Italic from "@tiptap/extension-italic";
 import Menu from "./Menu";
-import { Atkinson_Hyperlegible } from "next/font/google";
 import EditorFooter from "./EditorFooter";
 import Bold from "@tiptap/extension-bold";
 import Link from "@tiptap/extension-link";
@@ -29,6 +19,7 @@ import Image from "@tiptap/extension-image";
 import { EditorProps } from "@remirror/pm/view";
 import { textEdittComponent } from "@/utilities/types";
 import { memo } from "react";
+import ImageLink from "./extension/ImageLink";
 
 const editorPropsStyle: EditorProps = {
   attributes: {
@@ -81,6 +72,7 @@ const extensions: Extensions = [
       class: "text-2xl font-bold text-custom-orange font-noto_sans_display",
     },
   }),
+  ImageLink,
 ];
 
 const TextEditor = memo(function TextEditorComponent({
