@@ -32,7 +32,7 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
   >(null);
   const [iconPath, setIconPath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextCont] = useState<JSONContent | null>(null);
-  const [allowed, setAllowed] = useState<boolean>(false);
+  // const [allowed, setAllowed] = useState<boolean>(false);
 
   const getData = async () => {
     const auxData = await getAtuacaoItem(atuacaoSelected.id);
@@ -133,23 +133,23 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
     getData();
   }, [atuacaoSelected]);
 
-  useEffect(() => {
-    if (
-      data &&
-      name !== "" &&
-      imagePath &&
-      imageSecondPath &&
-      iconPath &&
-      (name !== data.nome ||
-        imagePath !== data.imagem ||
-        imageSecondPath !== data.imagem_page ||
-        iconPath !== data.icone)
-    ) {
-      setAllowed(true);
-    } else {
-      setAllowed(false);
-    }
-  }, [name, imagePath, imageSecondPath, iconPath, data]);
+  // useEffect(() => {
+  //   if (
+  //     data &&
+  //     name !== "" &&
+  //     imagePath &&
+  //     imageSecondPath &&
+  //     iconPath &&
+  //     (name !== data.nome ||
+  //       imagePath !== data.imagem ||
+  //       imageSecondPath !== data.imagem_page ||
+  //       iconPath !== data.icone)
+  //   ) {
+  //     setAllowed(true);
+  //   } else {
+  //     setAllowed(false);
+  //   }
+  // }, [name, imagePath, imageSecondPath, iconPath, data]);
 
   return (
     <div className="w-full h-full absolute backdrop-blur-sm bg-black-opacity  flex justify-center items-center">
@@ -331,7 +331,7 @@ const UpdateAtuacao: React.FC<updateAtuacaoComponent> = ({
                 <TextEditor
                   setTextCont={setTextCont}
                   content={textContent}
-                  allowed={allowed}
+                  allowed={true}
                 />
               </div>
             </form>

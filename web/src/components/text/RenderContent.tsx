@@ -6,7 +6,6 @@ import checked from "public/svg/checked.svg";
 import unchecked from "public/svg/unchecked.svg";
 
 const RenderContent: React.FC<{ data: JSONContent[] }> = ({ data }) => {
-  console.log(data);
   return (
     <span className="w-full">
       {data.map((item, _i) => (
@@ -64,24 +63,27 @@ const RenderContent: React.FC<{ data: JSONContent[] }> = ({ data }) => {
               />
             </div>
           )}
-          {item.type === "imagelink" && item.attrs && item.attrs.src && (
-            <div className="w-full my-5">
-              <a href={item.attrs.src} target="_blank" rel="nofollow">
-                <Image
-                  src={item.attrs.src}
-                  alt={item.attrs.title + ""}
-                  width={2000}
-                  height={1300}
-                  sizes="100vw"
-                  style={{
-                    width: "100%",
-                    height: "auto",
-                  }}
-                  unoptimized
-                />
-              </a>
-            </div>
-          )}
+          {item.type === "imagelink" &&
+            item.attrs &&
+            item.attrs.src &&
+            item.attrs.link && (
+              <div className="w-full my-5">
+                <a href={item.attrs.link} target="_blank" rel="nofollow">
+                  <Image
+                    src={item.attrs.src}
+                    alt={item.attrs.title + ""}
+                    width={2000}
+                    height={1300}
+                    sizes="100vw"
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                    }}
+                    unoptimized
+                  />
+                </a>
+              </div>
+            )}
           {item.type === "text" && item.text && (
             <RenderText text={item.text} marks={item.marks} />
           )}

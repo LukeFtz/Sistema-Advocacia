@@ -27,7 +27,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
   const [descricao, setDescricao] = useState<string>("");
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
-  const [allowed, setAllowed] = useState<boolean>(false);
+  // const [allowed, setAllowed] = useState<boolean>(false);
   const [atuacaoSelected, setAtuacaoSelected] =
     useState<atuacaoListItem | null>(null);
   const [toggleAtuacaoList, setToggleAtuacaoList] = useState<boolean>(false);
@@ -117,22 +117,22 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
     getData();
   }, [diretrizSelected]);
 
-  useEffect(() => {
-    if (
-      (data &&
-        nome !== "" &&
-        descricao !== "" &&
-        imagePath &&
-        (nome !== data.nome ||
-          descricao !== data.descricao ||
-          imagePath !== data.imagem)) ||
-      (toggleAtuacaoList && atuacaoSelected)
-    ) {
-      setAllowed(true);
-    } else {
-      setAllowed(false);
-    }
-  }, [nome, descricao, imagePath, data, toggleAtuacaoList, atuacaoSelected]);
+  // useEffect(() => {
+  //   if (
+  //     (data &&
+  //       nome !== "" &&
+  //       descricao !== "" &&
+  //       imagePath &&
+  //       (nome !== data.nome ||
+  //         descricao !== data.descricao ||
+  //         imagePath !== data.imagem)) ||
+  //     (toggleAtuacaoList && atuacaoSelected)
+  //   ) {
+  //     setAllowed(true);
+  //   } else {
+  //     setAllowed(false);
+  //   }
+  // }, [nome, descricao, imagePath, data, toggleAtuacaoList, atuacaoSelected]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -245,7 +245,7 @@ const UpdateDiretriz: React.FC<updateDiretrizComponent> = ({
           <TextEditor
             setTextCont={setTextContent}
             content={textContent}
-            allowed={allowed}
+            allowed={true}
           />
         </div>
       </form>
