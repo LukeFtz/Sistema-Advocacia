@@ -55,9 +55,14 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        python3 manage.py collectstatic --noinput
-        python3 manage.py makemigrations
-        python3 manage.py migrate
+        python3 manage.py makemigrations auth
+        python3 manage.py migrate auth
+        python3 manage.py makemigrations authtoken
+        python3 manage.py migrate authtoken
+        python3 manage.py makemigrations contenttypes
+        python3 manage.py migrate contenttypes
+        python3 manage.py makemigrations sessions
+        python3 manage.py migrate sessions
         python3 manage.py makemigrations atuacao
         python3 manage.py migrate atuacao
         python3 manage.py makemigrations artigos

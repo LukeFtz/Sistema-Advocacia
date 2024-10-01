@@ -62,12 +62,5 @@ urlpatterns = [
     path('api/areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
     path('api/areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('api/areaatuacao/summary', AtuacaoSummaryViewSet.as_view()),
-
-    # path('api/article/upload/', UploadArticleImages.as_view()),
-    # path('editorjs/', include('django_editorjs_fields.urls')),
-    # path('api/editorjs/', ImageUploadView.as_view()),
-    # path('artigos/<category>/', ArtigoByCategoryViewSet.as_view())
-    # path('media/artigos_media/', upload_image_view.as_view({'update':'create'}))
-    # path('media/artigos_media/', csrf_exempt(upload_image_view))
-]
-# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ]
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

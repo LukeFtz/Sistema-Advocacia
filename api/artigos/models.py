@@ -33,8 +33,15 @@ class ArtigoCategoriaIntermediate(models.Model):
         return self.artigo
 
 
-class HiddenCategoria(models.Model):
+class HiddenMainCategoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
+    def __str__(self):
+        return self.nome
+    
+
+class HiddenSubCategoria(models.Model):
+    nome = models.CharField(max_length=80, unique=True, name='nome')
+    main_categoria = models.ForeignKey(HiddenMainCategoria, on_delete=models.SET_DEFAULT, default=1)
     def __str__(self):
         return self.nome
 
@@ -45,21 +52,12 @@ class HiddenArtigo(models.Model):
       imagem = models.ImageField(upload_to='artigos/')
       conteudo = models.JSONField()
       autor = models.ForeignKey(User, on_delete=models.SET_DEFAULT,default=1)
-      categoria = models.ManyToManyField(Categoria,
-                                         through="HiddenArtigoCategoriaIntermediate",
-                                         through_fields=('artigo','categoria'))
+      categoria = models.ForeignKey(HiddenSubCategoria, on_delete=models.SET_DEFAULT, default=1)
       created_at = models.DateTimeField(auto_now_add=True)
       updated_at = models.DateTimeField(auto_now=True)
       def __str__(self):
           return self.titulo
 
-
-class HiddenArtigoCategoriaIntermediate(models.Model):
-    categoria=models.ForeignKey(HiddenCategoria, on_delete=models.SET_DEFAULT,default=2)
-    artigo=models.ForeignKey(HiddenArtigo, on_delete=models.CASCADE)
-
-    def __str__(self):
-        return self.artigo
 
 class ArticleRating(models.Model):
     ipaddress = models.GenericIPAddressField(unpack_ipv4=True)

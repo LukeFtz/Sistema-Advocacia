@@ -1,5 +1,5 @@
 [
-    {
+  {
     "model": "auth.group",
     "fields": {
       "id": 1,
@@ -31,27 +31,51 @@
     "model": "artigos.categoria",
     "fields": {
       "id": 1,
-      "nome":"Destaques",
-      "icone":"direito_criminal.svg"
+      "nome": "Destaques",
+      "icone": "direito_criminal.svg"
     }
   },
   {
     "model": "artigos.categoria",
     "fields": {
       "id": 2,
-      "nome":"Gerais",
-      "icone":"direito_criminal.svg"
+      "nome": "Gerais",
+      "icone": "direito_criminal.svg"
     }
   },
   {
     "model": "atuacao.areaatuacao",
     "fields": {
       "id": 1,
-      "nome":"Geral",
-      "imagem":"logo.jpg",
-      "imagem_page":"logo.jpg",
-      "icone":"direito_criminal.svg",
-      "conteudo":{"type": "doc", "content": [{"type": "heading", "attrs": {"level": 2}, "content": [{"text": "", "type": "text"}]}]}
+      "nome": "Geral",
+      "imagem": "logo.jpg",
+      "imagem_page": "logo.jpg",
+      "icone": "direito_criminal.svg",
+      "conteudo": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": { "level": 2 },
+            "content": [{ "text": "", "type": "text" }]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "model": "artigos.hiddenmaincategoria",
+    "fields": {
+      "id": 1,
+      "nome": "Cidade"
+    }
+  },
+  {
+    "model": "artigos.hiddensubcategoria",
+    "fields": {
+      "id": 1,
+      "nome": "Artigos Gerais",
+      "main_categoria": 1
     }
   }
 ]
