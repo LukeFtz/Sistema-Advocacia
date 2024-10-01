@@ -9,6 +9,7 @@ class Categoria(models.Model):
     def __str__(self):
         return self.nome
 
+
 class Artigo(models.Model):
       titulo = models.CharField(max_length=200,unique=True)
       descricao = models.CharField(max_length=300)
@@ -23,9 +24,39 @@ class Artigo(models.Model):
       def __str__(self):
           return self.titulo
 
+
 class ArtigoCategoriaIntermediate(models.Model):
     categoria=models.ForeignKey(Categoria, on_delete=models.SET_DEFAULT,default=2)
     artigo=models.ForeignKey(Artigo, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.artigo
+
+
+class HiddenCategoria(models.Model):
+    nome = models.CharField(max_length=80, unique=True, name='nome')
+    def __str__(self):
+        return self.nome
+
+
+class HiddenArtigo(models.Model):
+      titulo = models.CharField(max_length=200,unique=True)
+      descricao = models.CharField(max_length=300)
+      imagem = models.ImageField(upload_to='artigos/')
+      conteudo = models.JSONField()
+      autor = models.ForeignKey(User, on_delete=models.SET_DEFAULT,default=1)
+      categoria = models.ManyToManyField(Categoria,
+                                         through="HiddenArtigoCategoriaIntermediate",
+                                         through_fields=('artigo','categoria'))
+      created_at = models.DateTimeField(auto_now_add=True)
+      updated_at = models.DateTimeField(auto_now=True)
+      def __str__(self):
+          return self.titulo
+
+
+class HiddenArtigoCategoriaIntermediate(models.Model):
+    categoria=models.ForeignKey(HiddenCategoria, on_delete=models.SET_DEFAULT,default=2)
+    artigo=models.ForeignKey(HiddenArtigo, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.artigo
