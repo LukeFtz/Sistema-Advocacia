@@ -7,12 +7,12 @@ from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
-    ArticleRating
+    ArticleRating, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
 
 from rest_framework.response import Response
 from django.core.paginator import Paginator
@@ -60,6 +60,78 @@ class ArtigoViewSet(viewsets.ModelViewSet):
         else:
             permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
         return [permission() for permission in permission_classes]
+
+
+class HiddenCategoriaViewSet(viewsets.ModelViewSet):
+    queryset = HiddenMainCategoria.objects.all().order_by('nome')
+    serializer_class = HiddenCategoriaSerializer
+    authentication_classes = [TokenAuthentication]
+    pagination_class = None
+
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
+
+class HiddenSubCategoriaViewSet(viewsets.ModelViewSet):
+    queryset = HiddenSubCategoria.objects.all().order_by('nome')
+    serializer_class = HiddenSubCategoriaSerializer
+    authentication_classes = [TokenAuthentication]
+    pagination_class = None
+
+    def list(self, request):
+        requested_hidden_categoria = int(request.query_params['hidden_categoria'])
+        hidden_categoria = HiddenMainCategoria.objects.get(id=requested_hidden_categoria)
+        queryset = HiddenSubCategoria.objects.filter(main_categoria=hidden_categoria).order_by('nome')
+        serializer_class = HiddenSubCategoriaListSerializer(queryset,many=True,context = {'request': request}).data
+        return Response(serializer_class,status=status.HTTP_200_OK)
+
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
+
+class HiddenArtigoViewSet(viewsets.ModelViewSet):
+    queryset = HiddenArtigo.objects.all().order_by('titulo')
+    serializer_class = HiddenArtigoPublishSerializer
+    authentication_classes = [TokenAuthentication]
+    pagination_class = None
+
+    def list(self, request):
+        requested_hidden_subcategoria = int(request.query_params['hidden_subcategoria'])
+        hidden_subcategoria = HiddenSubCategoria.objects.get(id=requested_hidden_subcategoria)
+        queryset = HiddenArtigo.objects.filter(categoria=hidden_subcategoria).order_by('titulo')
+        serializer_class = HiddenArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
+        return Response(serializer_class,status=status.HTTP_200_OK)
+
+    def destroy(self, request, pk=None):
+        obj_del = self.get_object()
+        obj_del.delete()
+        return Response({"id":int(pk)},status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            permission_classes = [IsAuthenticated, AdminPermission]
+        else:
+            permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
+        return [permission() for permission in permission_classes]
+
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):

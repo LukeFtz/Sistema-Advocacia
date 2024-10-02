@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from rest_framework.fields import DictField, IntegerField
 from django.db.models import Avg, Q
 
-from .models import Categoria, Artigo, ArticleRating
+from .models import Categoria, Artigo, ArticleRating, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
 from rest_framework import serializers
 
 class UserSerializer(serializers.HyperlinkedModelSerializer):
@@ -29,6 +29,82 @@ class CategoriaListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
         fields = ['id','nome','url']
+
+
+class HiddenCategoriaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HiddenMainCategoria
+        fields = ['id','nome','url']
+
+
+class HiddenSubCategoriaSerializer(serializers.ModelSerializer):
+    hidden_categories_list = serializers.SerializerMethodField()
+
+    def get_hidden_categories_list(self, obj):
+        category=HiddenMainCategoria.objects.all().values('id','nome').order_by("nome")
+        try:
+            return category
+        except:
+            return None
+
+    class Meta:
+        model = HiddenSubCategoria
+        fields = ['id','nome','main_categoria','hidden_categories_list','url']
+
+
+class HiddenSubCategoriaListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HiddenSubCategoria
+        fields = ['id','nome']
+
+
+class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
+    # autor = UserSerializer()
+    hidden_subcategories_list = serializers.SerializerMethodField()
+
+    def get_hidden_subcategories_list(self, obj):
+        category=HiddenSubCategoria.objects.all().values('id','nome').order_by("nome")
+        try:
+            return category
+        except:
+            return None
+
+    def to_internal_value(self, data):
+        titulo = data.get("titulo")
+        categoria = data.get("categoria")
+        descricao = data.get("descricao")
+        imagem = data.get("imagem")
+        conteudo = data.get("conteudo")
+        # autor = data.autor
+        user = self.context['request'].user
+
+        data={}
+
+        if titulo:
+            data.update({'titulo': titulo})
+        if categoria:
+            data.update({'categoria': categoria})
+        if descricao:
+            data.update({'descricao': descricao})
+        if imagem:
+            data.update({'imagem': imagem})
+        if conteudo:
+            data.update({'conteudo': json.loads(conteudo)})
+        if user:
+            autor=User.objects.get(id=user.pk)
+            data.update({'autor': autor})
+
+        return data
+    class Meta:
+        model = HiddenArtigo
+        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','hidden_subcategories_list']
+
+
+class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HiddenArtigo
+        fields = ['id', 'titulo', 'url']
+
 
 class ArtigoPublishSerializer(serializers.ModelSerializer):
     # autor = UserSerializer()

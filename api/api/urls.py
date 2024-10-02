@@ -7,7 +7,7 @@ from rest_framework import routers
 from geral.views import NavbarViewSet, MainPageFrontViewSet, SitemapViewSet, ImageManagerViewSet, AuthTokenPublish
 from usuarios import views
 from artigos.views import CategoriaViewSet, ArtigoViewSet, ArtigoByCategoryViewSet, \
-    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet
+    ArtigoFrontViewSet, ArtigoContentViewSet, ArtigoRatingViewSet, HiddenArtigoViewSet, HiddenCategoriaViewSet, HiddenSubCategoriaViewSet
 from atuacao.views import (AreaAtuacaoViewSet,
                            DiretrizViewSet,
                            DiretrizByAtuacaoViewSet,
@@ -27,6 +27,9 @@ router.register(r'groups', views.GroupViewSet)
 
 artigos_router.register(r'category', CategoriaViewSet)
 artigos_router.register(r'artigo', ArtigoViewSet, basename='artigo')
+artigos_router.register(r'hidden_category', HiddenCategoriaViewSet)
+artigos_router.register(r'hidden_subcategory', HiddenSubCategoriaViewSet)
+artigos_router.register(r'hidden_articles', HiddenArtigoViewSet)
 # artigos_router.register(r'frontpage', ArtigoFrontViewSet.as_view(), basename='artigo')
 # artigos_router.register(r'artigo/<int:category>/', ArtigoByCategoryViewSet.as_view(), basename='artigo')
 # geral_router.register(r'navbar', NavbarViewSet.as_view())
