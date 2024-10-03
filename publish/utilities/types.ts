@@ -198,6 +198,7 @@ export interface artigoContentType extends userAuthData {
 
 export interface categoriaContentType extends userAuthData {
   data: categoriaListReq[] | null;
+  categoriaSelectedReq: categoriaListReq | null;
   setCategoriaSelectedReq: (
     categoriaSelectedReq: categoriaListReq | null
   ) => void;

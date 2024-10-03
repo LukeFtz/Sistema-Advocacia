@@ -14,6 +14,7 @@ const UpdateCategoria = dynamic(() => import("./UpdateCategoria"));
 
 const PageContent: React.FC<categoriaContentType> = ({
   data,
+  categoriaSelectedReq,
   setCategoriaSelectedReq,
   role,
 }) => {
@@ -102,6 +103,9 @@ const PageContent: React.FC<categoriaContentType> = ({
 
   useEffect(() => {
     setDataList(data);
+    if (categoriaSelectedReq) {
+      setCategoriaSelected(categoriaSelectedReq);
+    }
   }, [data]);
 
   return (
@@ -151,7 +155,7 @@ const PageContent: React.FC<categoriaContentType> = ({
             </button>
           </div>
         </div>
-        <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
+        <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1 overflow-y-hidden">
           {dataList &&
             dataList.map((item) => (
               <div

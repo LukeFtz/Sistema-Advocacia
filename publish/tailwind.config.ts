@@ -31,6 +31,9 @@ const config: Config = {
         "80vh": "80vh",
         "90vh": "90vh",
       },
+      spacing: {
+        "negative-label": "-2rem",
+      },
     },
   },
   plugins: [],

@@ -7,11 +7,24 @@ import dynamic from "next/dynamic";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteArtigo } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
+import { memo } from "react";
 
 const UpdateArtigo = dynamic(() => import("./UpdateArtigo"));
 const CreateArtigo = dynamic(() => import("./CreateArtigo"));
 
-const ArtigoContent: React.FC<artigoContentType> = ({
+// const ArtigoContent: React.FC<artigoContentType> = ({
+//   data,
+//   artigoSelected,
+//   setArtigoSelected,
+//   setUpdateData,
+//   updateData,
+//   artigoUpdateBtn,
+//   setArtigoUpdateBtn,
+//   categoriaSelectedReq,
+//   role,
+// }) => {
+
+const ArtigoContent = memo(function ArtigoContentComponent({
   data,
   artigoSelected,
   setArtigoSelected,
@@ -21,7 +34,7 @@ const ArtigoContent: React.FC<artigoContentType> = ({
   setArtigoUpdateBtn,
   categoriaSelectedReq,
   role,
-}) => {
+}: artigoContentType) {
   const [dataList, setDataList] = useState<artigoListReq[] | null>(null);
   const [artigoUpdated, setArtigoUpdated] = useState<artigoListReq | null>(
     null
@@ -108,6 +121,9 @@ const ArtigoContent: React.FC<artigoContentType> = ({
 
   useEffect(() => {
     setDataList(data);
+    if (artigoSelected) {
+      setAtigoPick(artigoSelected);
+    }
   }, [data]);
 
   return (
@@ -123,10 +139,10 @@ const ArtigoContent: React.FC<artigoContentType> = ({
         </div>
       )}
       <div>
-        <div className="w-full flex justify-start items-center">
+        <div className="w-full flex justify-start items-center ">
           <h2 className="text-3xl font-noto_sans">Artigo</h2>
         </div>
-        <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
+        <div className="border-2 border-custom-orange py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1 overflow-y-hidden">
           {dataList &&
             dataList.map((item) => (
               <div
@@ -226,6 +242,6 @@ const ArtigoContent: React.FC<artigoContentType> = ({
       </div>
     </div>
   );
-};
+});
 
 export default ArtigoContent;

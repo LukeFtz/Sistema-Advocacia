@@ -14,7 +14,7 @@ const Page: React.FC = async () => {
       <h1 className="text-center text-3xl font-noto_sans mt-10">
         Publicar Artigos
       </h1>
-      <div>
+      <div className="mt-10">
         <PageContent role={session.user.role} />
       </div>
     </div>
