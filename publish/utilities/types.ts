@@ -47,8 +47,27 @@ export interface diretrizListReq {
 export interface categoriaListReq {
   id: number;
   nome: string;
-  url: string;
   destaque_id: number;
+}
+
+export interface hiddenCategoriaListReq {
+  id: number;
+  nome: string;
+}
+
+export interface hiddenSubcategoriaListReq {
+  id: number;
+  nome: string;
+  main_categoria: number;
+}
+
+export interface hiddenSubcategoriaContent extends hiddenSubcategoriaListReq {
+  hidden_categories_list: hiddenCategoriaListReq[];
+}
+
+export interface categoriesListReq {
+  category: categoriaListReq[];
+  hidden_category: hiddenCategoriaListReq[];
 }
 
 export interface artigoListReq {
@@ -96,6 +115,11 @@ export interface categoriaContent {
   icone: string;
 }
 
+export interface hiddenCategoriaContent {
+  id: number;
+  nome: string;
+}
+
 export interface atuacaoListItem {
   id: number;
   nome: string;
@@ -133,7 +157,13 @@ export interface artigoContent {
 }
 
 export interface deleteComponentType {
-  type: "ARTICLE" | "ACTUATION" | "ARTICLE_CATEGORY" | "GUIDELINE_ACTUATION";
+  type:
+    | "ARTICLE"
+    | "ACTUATION"
+    | "ARTICLE_CATEGORY"
+    | "GUIDELINE_ACTUATION"
+    | "HIDDEN_ARTICLE_CATEGORY"
+    | "HIDDEN_ARTICLE_SUBCATEGORY";
   name: string;
   setModal: (modal: boolean) => void;
   setConfirm: (confirm: boolean) => void;
@@ -204,8 +234,40 @@ export interface categoriaContentType extends userAuthData {
   ) => void;
 }
 
+export interface hiddenCategoriaContentType extends userAuthData {
+  data: hiddenCategoriaListReq[] | null;
+  hiddenCategoriaSelectedReq: hiddenCategoriaListReq | null;
+  setHiddenCategoriaSelectedReq: (
+    hiddenCategoriaSelectedReq: hiddenCategoriaListReq | null
+  ) => void;
+}
+
+export interface hiddenSubcategoriaContentType extends userAuthData {
+  data: hiddenSubcategoriaListReq[] | null;
+  mainCategoria: number;
+  hiddenSubcategoriaSelectedReq: hiddenSubcategoriaListReq | null;
+  setHiddenSubcategoriaSelectedReq: (
+    hiddenSubcategoriaSelectedReq: hiddenSubcategoriaListReq | null
+  ) => void;
+}
+
 export interface createCategoriaComponent {
   setCategoriaCreated: (categoriaCreated: categoriaListReq | null) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface createHiddenCategoriaComponent {
+  setHiddenCategoriaCreated: (
+    hiddenCategoriaCreated: hiddenCategoriaListReq | null
+  ) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface createHiddenSubcategoriaComponent {
+  mainCategoria: number;
+  setHiddenSubcategoriaCreated: (
+    hiddenSubcategoriaCreated: hiddenSubcategoriaListReq | null
+  ) => void;
   setModal: (modal: boolean) => void;
 }
 
@@ -214,6 +276,23 @@ export interface updateCategoriaComponent {
   setCategoriaUpdated: (categoriaUpdated: categoriaListReq | null) => void;
   setModal: (modal: boolean) => void;
 }
+
+export interface updateHiddenCategoriaComponent {
+  hiddenCategoriaSelected: hiddenCategoriaListReq;
+  setHiddenCategoriaUpdated: (
+    hiddenCategoriaUpdated: hiddenCategoriaListReq | null
+  ) => void;
+  setModal: (modal: boolean) => void;
+}
+
+export interface updateHiddenSubcategoriaComponent {
+  hiddenSubcategoriaSelected: hiddenSubcategoriaListReq;
+  setHiddenSubCategoriaUpdated: (
+    hiddenCategoriaUpdated: hiddenSubcategoriaListReq | null
+  ) => void;
+  setModal: (modal: boolean) => void;
+}
+
 export interface resDelete {
   id: number;
 }

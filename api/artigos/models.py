@@ -83,6 +83,11 @@ class ArtigosList:
     def getImagem(self):
         return self.imagem
 
+class CategoriesListPage:
+    def __init__(self,category,hidden_category):
+        self.category=category
+        self.hidden_category=hidden_category
+
 class ArtigosGeneralPage:
     def __init__(self,categoria,icone,artigos,paginacao,categoryList):
         self.categoria=categoria

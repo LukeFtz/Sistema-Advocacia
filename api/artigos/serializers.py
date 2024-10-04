@@ -36,6 +36,16 @@ class HiddenCategoriaSerializer(serializers.ModelSerializer):
         model = HiddenMainCategoria
         fields = ['id','nome','url']
 
+class HiddenCategoriaRelationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HiddenMainCategoria
+        fields = ['id']
+
+
+class CategoriasGetSerializer(serializers.Serializer):
+    category = serializers.JSONField()
+    hidden_category = serializers.JSONField()
+
 
 class HiddenSubCategoriaSerializer(serializers.ModelSerializer):
     hidden_categories_list = serializers.SerializerMethodField()
@@ -49,13 +59,13 @@ class HiddenSubCategoriaSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = HiddenSubCategoria
-        fields = ['id','nome','main_categoria','hidden_categories_list','url']
+        fields = ['id','nome','main_categoria','hidden_categories_list']
 
 
 class HiddenSubCategoriaListSerializer(serializers.ModelSerializer):
     class Meta:
         model = HiddenSubCategoria
-        fields = ['id','nome']
+        fields = ['id','nome','main_categoria']
 
 
 class HiddenArtigoPublishSerializer(serializers.ModelSerializer):

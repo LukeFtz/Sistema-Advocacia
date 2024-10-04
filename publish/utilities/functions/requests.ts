@@ -6,8 +6,13 @@ import {
   atuacaoListReq,
   categoriaContent,
   categoriaListReq,
+  categoriesListReq,
   diretrizContent,
   diretrizListReq,
+  hiddenCategoriaContent,
+  hiddenCategoriaListReq,
+  hiddenSubcategoriaContent,
+  hiddenSubcategoriaListReq,
   imageGetReq,
   imageType,
   reqAuth,
@@ -181,7 +186,17 @@ export const getCategoriaList = async () => {
       "Content-Type": "application/json",
     },
   });
-  const data: categoriaListReq[] | null = await res.json();
+  const data: categoriesListReq | null = await res.json();
+  return data;
+};
+
+export const getHiddenSubCategoriaList = async () => {
+  const res = await fetch("/api/categoria_oculta/subcategoria_oculta", {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: hiddenCategoriaListReq[] | null = await res.json();
   return data;
 };
 
@@ -207,12 +222,56 @@ export const getCategoriaItem = async (id: number) => {
   return data;
 };
 
+export const getHiddenCategoriaItem = async (id: number) => {
+  const res = await fetch("/api/categoria_oculta/item?id=" + id, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: hiddenCategoriaContent | null = await res.json();
+  return data;
+};
+
+export const getHiddenSubcategoriaItem = async (id: number) => {
+  const res = await fetch(
+    "/api/categoria_oculta/subcategoria_oculta/item?id=" + id,
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+  const data: hiddenSubcategoriaContent | null = await res.json();
+  return data;
+};
+
 export const patchCategoria = async (body: FormData, id: number) => {
   const res = await fetch("/api/categoria/item?id=" + id, {
     method: "PATCH",
     body,
   });
   const data: categoriaContent | null = await res.json();
+  return data;
+};
+
+export const patchHiddenCategoria = async (body: FormData, id: number) => {
+  const res = await fetch("/api/categoria_oculta/item?id=" + id, {
+    method: "PATCH",
+    body,
+  });
+  const data: hiddenSubcategoriaContent | null = await res.json();
+  return data;
+};
+
+export const patchHiddenSubcategoria = async (body: FormData, id: number) => {
+  const res = await fetch(
+    "/api/categoria_oculta/subcategoria_oculta/item?id=" + id,
+    {
+      method: "PATCH",
+      body,
+    }
+  );
+  const data: hiddenSubcategoriaContent | null = await res.json();
   return data;
 };
 
@@ -224,6 +283,45 @@ export const deleteCategoriaItem = async (id: number) => {
     },
   });
   const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const hiddenDeleteCategoriaItem = async (id: number) => {
+  const res = await fetch("/api/categoria_oculta/item?id=" + id, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const hiddenDeleteSubcategoriaItem = async (id: number) => {
+  const res = await fetch(
+    "/api/categoria_oculta/subcategoria_oculta/item?id=" + id,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+  const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const getHiddenSubcategoriaList = async (subcategoria: number) => {
+  const res = await fetch(
+    "/api/categoria_oculta/subcategoria_oculta?hidden_categoria=" +
+      subcategoria,
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+  const data: hiddenSubcategoriaListReq[] | null = await res.json();
   return data;
 };
 
@@ -277,5 +375,23 @@ export const deleteArtigo = async (id: number) => {
     },
   });
   const data: resDelete | null = await res.json();
+  return data;
+};
+
+export const postHiddenCategoria = async (body: FormData) => {
+  const res = await fetch("/api/categoria_oculta", {
+    method: "POST",
+    body,
+  });
+  const data: hiddenCategoriaListReq | null = await res.json();
+  return data;
+};
+
+export const postHiddenSubcategoria = async (body: FormData) => {
+  const res = await fetch("/api/categoria_oculta/subcategoria_oculta", {
+    method: "POST",
+    body,
+  });
+  const data: hiddenSubcategoriaListReq | null = await res.json();
   return data;
 };

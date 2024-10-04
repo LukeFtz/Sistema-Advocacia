@@ -7,12 +7,12 @@ from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
-    ArticleRating, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
+    ArticleRating, CategoriesListPage, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, CategoriasGetSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
 
 from rest_framework.response import Response
 from django.core.paginator import Paginator
@@ -23,6 +23,17 @@ class CategoriaViewSet(viewsets.ModelViewSet):
     authentication_classes = [TokenAuthentication]
     # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
+
+    def list(self, request):
+        category = Categoria.objects.all().values('id','nome','icone').order_by('nome')
+        category_destaque = Categoria.objects.filter(nome="Destaques").values('id').first()
+        for item in category:
+            item['destaque_id']=category_destaque['id']
+            
+        hidden_category = HiddenMainCategoria.objects.all().values('id','nome').order_by('nome')
+        queryset = CategoriesListPage(category,hidden_category)
+        serializer_class = CategoriasGetSerializer(queryset).data
+        return Response(serializer_class,status=status.HTTP_200_OK)
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()

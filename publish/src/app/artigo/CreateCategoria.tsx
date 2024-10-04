@@ -45,7 +45,6 @@ const CreateCategoria: React.FC<createCategoriaComponent> = ({
       const auxData: categoriaListReq = {
         id: res.id,
         nome: res.nome,
-        url: res.url,
         destaque_id: res.destaque_id,
       };
       setCategoriaCreated(auxData);

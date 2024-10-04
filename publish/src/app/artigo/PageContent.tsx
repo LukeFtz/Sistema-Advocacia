@@ -3,11 +3,14 @@ import {
   getArtigoItem,
   getArtigoList,
   getCategoriaList,
+  getHiddenSubcategoriaList,
 } from "@/utilities/functions/requests";
 import {
   artigoContent,
   artigoListReq,
   categoriaListReq,
+  hiddenCategoriaListReq,
+  hiddenSubcategoriaListReq,
   userAuthData,
 } from "@/utilities/types";
 import React, { useEffect, useRef, useState } from "react";
@@ -21,6 +24,12 @@ import {
 } from "framer-motion";
 
 const CategoriaContent = dynamic(() => import("./CategoriaContent"));
+const HiddenCategoriaContent = dynamic(
+  () => import("./HiddenCategoriaContent")
+);
+const HiddenSubcategoriaContent = dynamic(
+  () => import("./HiddenSubcategoriaContent")
+);
 const ArtigoContent = dynamic(() => import("./ArtigoContent"));
 
 const DARK_YELLOW_COLOR = "#966C1B";
@@ -32,6 +41,16 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   );
   const [categoriaSelectedReq, setCategoriaSelectedReq] =
     useState<categoriaListReq | null>(null);
+  const [hiddenCategoriaData, setHiddenCategoriaData] = useState<
+    hiddenCategoriaListReq[] | null
+  >(null);
+  const [hiddenCategoriaSelectedReq, setHiddenCategoriaSelectedReq] =
+    useState<hiddenCategoriaListReq | null>(null);
+  const [hiddenSubcategoriaData, setHiddenSubcategoriaData] = useState<
+    hiddenSubcategoriaListReq[] | null
+  >(null);
+  const [hiddenSubcategoriaSelectedReq, setHiddenSubcategoriaSelectedReq] =
+    useState<hiddenSubcategoriaListReq | null>(null);
   const [artigoData, setArtigoData] = useState<artigoListReq[] | null>(null);
   const [artigoSelected, setArtigoSelected] = useState<artigoListReq | null>(
     null
@@ -44,17 +63,32 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   const [toggleVisibleContent, setToggleVisibleContent] =
     useState<boolean>(false);
-  const [hoverVisibleContent, setHoverVisibleContent] =
+  const [toggleHiddenContent, setToggleHiddenContent] =
     useState<boolean>(false);
 
   // *********** Animations *******************
   const visibleDropicon = useMotionValue<string>(DARK_YELLOW_COLOR);
-  // const { height } = useDimensions(containerRef);
+  const hiddenDropicon = useMotionValue<string>(DARK_YELLOW_COLOR);
 
   const getCategoriaData = async () => {
     const auxData = await getCategoriaList();
-    // console.log(auxData);
-    setCategoriaData(auxData);
+    if (auxData) {
+      setCategoriaData(auxData.category);
+      setHiddenCategoriaData(auxData.hidden_category);
+    }
+  };
+
+  const getHiddenSubCategoriaData = async () => {
+    if (hiddenCategoriaSelectedReq) {
+      const auxData = await getHiddenSubcategoriaList(
+        hiddenCategoriaSelectedReq.id
+      );
+      setHiddenSubcategoriaData(auxData);
+    }
+    // if (auxData) {
+    //   setCategoriaData(auxData.category);
+    //   setHiddenCategoriaData(auxData.hidden_category);
+    // }
   };
 
   const getArtigoData = async () => {
@@ -75,6 +109,10 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
     setToggleVisibleContent(!toggleVisibleContent);
   };
 
+  const toggleHiddenContentFunc = () => {
+    setToggleHiddenContent(!toggleHiddenContent);
+  };
+
   const hoverVisibleContentFunc = () => {
     if (!toggleVisibleContent) {
       animate(visibleDropicon, WHITE_COLOR, { duration: 0.5 });
@@ -87,8 +125,19 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
     }
   };
 
+  const hoverHiddenContentFunc = () => {
+    if (!toggleHiddenContent) {
+      animate(hiddenDropicon, WHITE_COLOR, { duration: 0.5 });
+    }
+  };
+
+  const notHoverHiddenContentFunc = () => {
+    if (!toggleHiddenContent) {
+      animate(hiddenDropicon, DARK_YELLOW_COLOR, { duration: 0.5 });
+    }
+  };
+
   useEffect(() => {
-    console.log(categoriaSelectedReq);
     if (categoriaSelectedReq) {
       setUpdateArtigoData(null);
       setArtigoSelected(null);
@@ -98,22 +147,18 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   }, [categoriaSelectedReq]);
 
   useEffect(() => {
+    if (hiddenCategoriaSelectedReq) {
+      getHiddenSubCategoriaData();
+    } else {
+      setHiddenSubcategoriaData(null);
+    }
+  }, [hiddenCategoriaSelectedReq]);
+
+  useEffect(() => {
     if (artigoUpdateBtn) {
       getDiretrizItemData();
     }
   }, [artigoUpdateBtn, artigoSelected]);
-
-  useEffect(() => {
-    if (hoverVisibleContent) {
-      if (!toggleVisibleContent) {
-        animate(visibleDropicon, WHITE_COLOR, { duration: 0.5 });
-      }
-    } else {
-      if (!toggleVisibleContent) {
-        animate(visibleDropicon, DARK_YELLOW_COLOR, { duration: 0.5 });
-      }
-    }
-  }, [hoverVisibleContent]);
 
   useEffect(() => {
     if (toggleVisibleContent) {
@@ -129,77 +174,171 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   return (
     <div className="w-full overflow-x-hidden">
-      <div className="w-11/12 overflow-x-hidden mx-auto flex flex-col items-center justify-center">
-        <div
-          className={
-            toggleVisibleContent
-              ? "w-9/12 flex text-3xl bg-dark-blue z-10 items-center text-white border-dark-blue hover:cursor-pointer transition-all justify-between border px-10 py-3"
-              : "w-9/12 flex text-3xl bg-white z-10 items-center text-custom-orange hover:text-white hover:bg-dark-blue/95 hover:border-dark-blue/95 hover:cursor-pointer transition-all justify-between border border-custom-orange px-10 py-3"
-          }
-          onClick={toggleVisibleContentFunc}
-          onMouseOver={hoverVisibleContentFunc}
-          onMouseLeave={notHoverVisibleContentFunc}
-        >
-          <p className="font-noto_sans">Conteúdo Visível</p>
+      <div className="w-11/12 overflow-x-hidden mx-auto flex flex-col items-center justify-center gap-y-10">
+        {/* ################################### contudo visivel ########################################## */}
+        <div className="w-full flex flex-col items-center justify-center">
           <div
             className={
               toggleVisibleContent
-                ? "w-7 h-7 transition-all rotate-180"
-                : "w-7 h-7 transition-all"
+                ? "w-9/12 flex text-3xl bg-dark-blue z-10 items-center text-white border-dark-blue hover:cursor-pointer transition-all justify-between border px-10 py-3"
+                : "w-9/12 flex text-3xl bg-white z-10 items-center text-custom-orange hover:text-white hover:bg-dark-blue/95 hover:border-dark-blue/95 hover:cursor-pointer transition-all justify-between border border-custom-orange px-10 py-3"
             }
+            onClick={toggleVisibleContentFunc}
+            onMouseOver={hoverVisibleContentFunc}
+            onMouseLeave={notHoverVisibleContentFunc}
           >
-            <svg
-              viewBox="0 0 26 23"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+            <p className="font-noto_sans">Conteúdo Visível</p>
+            <div
+              className={
+                toggleVisibleContent
+                  ? "w-7 h-7 transition-all rotate-180"
+                  : "w-7 h-7 transition-all"
+              }
             >
-              <motion.path
-                d="M13 0L25.9904 22.5H0.00961876L13 0Z"
-                fill={visibleDropicon}
-              />
-            </svg>
-          </div>
-        </div>
-        <AnimatePresence>
-          {toggleVisibleContent && (
-            <motion.div
-              className="w-11/12 h-fit border rounded-3xl border-dark-blue mt-negative-label pb-16 mb-16 transition-transform overflow-y-hidden"
-              layout
-              initial={{
-                height: 0,
-              }}
-              animate={{
-                height: "auto",
-              }}
-              exit={{ height: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <div className="w-11/12 mx-auto mt-16">
-                <CategoriaContent
-                  data={categoriaData}
-                  categoriaSelectedReq={categoriaSelectedReq}
-                  setCategoriaSelectedReq={setCategoriaSelectedReq}
-                  role={role}
+              <svg
+                viewBox="0 0 26 23"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <motion.path
+                  d="M13 0L25.9904 22.5H0.00961876L13 0Z"
+                  fill={visibleDropicon}
                 />
-              </div>
-              {artigoData && categoriaSelectedReq && (
-                <div className="w-11/12 mx-auto mt-16 overflow-y-hidden">
-                  <ArtigoContent
-                    data={artigoData}
-                    artigoSelected={artigoSelected}
-                    setArtigoSelected={setArtigoSelected}
-                    setUpdateData={setUpdateArtigoData}
-                    updateData={updateArtigoData}
-                    setArtigoUpdateBtn={setArtigoUpdateBtn}
-                    artigoUpdateBtn={artigoUpdateBtn}
+              </svg>
+            </div>
+          </div>
+          <AnimatePresence>
+            {toggleVisibleContent && (
+              <motion.div
+                className="w-11/12 h-fit border rounded-3xl border-dark-blue mt-negative-label pb-16 mb-16 transition-transform overflow-y-hidden"
+                layout
+                initial={{
+                  height: 0,
+                }}
+                animate={{
+                  height: "auto",
+                }}
+                exit={{ height: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="w-11/12 mx-auto mt-16">
+                  <CategoriaContent
+                    data={categoriaData}
                     categoriaSelectedReq={categoriaSelectedReq}
+                    setCategoriaSelectedReq={setCategoriaSelectedReq}
                     role={role}
                   />
                 </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+                {artigoData && categoriaSelectedReq && (
+                  <div className="w-11/12 mx-auto mt-16 overflow-y-hidden">
+                    <ArtigoContent
+                      data={artigoData}
+                      artigoSelected={artigoSelected}
+                      setArtigoSelected={setArtigoSelected}
+                      setUpdateData={setUpdateArtigoData}
+                      updateData={updateArtigoData}
+                      setArtigoUpdateBtn={setArtigoUpdateBtn}
+                      artigoUpdateBtn={artigoUpdateBtn}
+                      categoriaSelectedReq={categoriaSelectedReq}
+                      role={role}
+                    />
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* ################################### contudo oculto ########################################## */}
+        <div className="w-full flex flex-col items-center justify-center">
+          <div
+            className={
+              toggleHiddenContent
+                ? "w-9/12 flex text-3xl bg-dark-blue z-10 items-center text-white border-dark-blue hover:cursor-pointer transition-all justify-between border px-10 py-3"
+                : "w-9/12 flex text-3xl bg-white z-10 items-center text-custom-orange hover:text-white hover:bg-dark-blue/95 hover:border-dark-blue/95 hover:cursor-pointer transition-all justify-between border border-custom-orange px-10 py-3"
+            }
+            onClick={toggleHiddenContentFunc}
+            onMouseOver={hoverHiddenContentFunc}
+            onMouseLeave={notHoverHiddenContentFunc}
+          >
+            <p className="font-noto_sans">Conteúdo Oculto</p>
+            <div
+              className={
+                toggleHiddenContent
+                  ? "w-7 h-7 transition-all rotate-180"
+                  : "w-7 h-7 transition-all"
+              }
+            >
+              <svg
+                viewBox="0 0 26 23"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <motion.path
+                  d="M13 0L25.9904 22.5H0.00961876L13 0Z"
+                  fill={hiddenDropicon}
+                />
+              </svg>
+            </div>
+          </div>
+          <AnimatePresence>
+            {toggleHiddenContent && (
+              <motion.div
+                className="w-11/12 h-fit border rounded-3xl border-dark-blue mt-negative-label pb-16 mb-16 transition-transform overflow-y-hidden"
+                layout
+                initial={{
+                  height: 0,
+                }}
+                animate={{
+                  height: "auto",
+                }}
+                exit={{ height: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="w-11/12 mx-auto mt-16">
+                  <HiddenCategoriaContent
+                    data={hiddenCategoriaData}
+                    hiddenCategoriaSelectedReq={hiddenCategoriaSelectedReq}
+                    setHiddenCategoriaSelectedReq={
+                      setHiddenCategoriaSelectedReq
+                    }
+                    role={role}
+                  />
+                </div>
+                {hiddenSubcategoriaData && hiddenCategoriaSelectedReq && (
+                  <div className="w-11/12 mx-auto mt-16">
+                    <HiddenSubcategoriaContent
+                      data={hiddenSubcategoriaData}
+                      mainCategoria={hiddenCategoriaSelectedReq.id}
+                      hiddenSubcategoriaSelectedReq={
+                        hiddenSubcategoriaSelectedReq
+                      }
+                      setHiddenSubcategoriaSelectedReq={
+                        setHiddenSubcategoriaSelectedReq
+                      }
+                      role={role}
+                    />
+                  </div>
+                )}
+                {artigoData && categoriaSelectedReq && (
+                  <div className="w-11/12 mx-auto mt-16 overflow-y-hidden">
+                    <ArtigoContent
+                      data={artigoData}
+                      artigoSelected={artigoSelected}
+                      setArtigoSelected={setArtigoSelected}
+                      setUpdateData={setUpdateArtigoData}
+                      updateData={updateArtigoData}
+                      setArtigoUpdateBtn={setArtigoUpdateBtn}
+                      artigoUpdateBtn={artigoUpdateBtn}
+                      categoriaSelectedReq={categoriaSelectedReq}
+                      role={role}
+                    />
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
