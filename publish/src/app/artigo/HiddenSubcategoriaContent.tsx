@@ -1,7 +1,5 @@
 "use client";
 import {
-  hiddenCategoriaContentType,
-  hiddenCategoriaListReq,
   hiddenSubcategoriaContentType,
   hiddenSubcategoriaListReq,
 } from "@/utilities/types";
@@ -11,11 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import SelectButton from "@/components/geral/Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
-import {
-  deleteCategoriaItem,
-  hiddenDeleteCategoriaItem,
-  hiddenDeleteSubcategoriaItem,
-} from "@/utilities/functions/requests";
+import { hiddenDeleteSubcategoriaItem } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
 
 const CreateHiddenSubCategoria = dynamic(
@@ -132,10 +126,15 @@ const PageContent: React.FC<hiddenSubcategoriaContentType> = ({
 
   useEffect(() => {
     setDataList(data);
+  }, [data]);
+
+  useEffect(() => {
     if (hiddenSubcategoriaSelectedReq) {
       setHiddenSubcategoriaSelected(hiddenSubcategoriaSelectedReq);
+    } else {
+      setHiddenSubcategoriaSelected(null);
     }
-  }, [data]);
+  }, [hiddenSubcategoriaSelectedReq]);
 
   return (
     <div className="w-full">

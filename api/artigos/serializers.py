@@ -73,7 +73,9 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
     hidden_subcategories_list = serializers.SerializerMethodField()
 
     def get_hidden_subcategories_list(self, obj):
-        category=HiddenSubCategoria.objects.all().values('id','nome').order_by("nome")
+        # category=HiddenSubCategoria.objects.all().values('id','nome').order_by("nome")
+        subcategory=HiddenSubCategoria.objects.filter(id=obj.categoria.id).values('main_categoria').first()
+        category=HiddenSubCategoria.objects.filter(main_categoria=subcategory['main_categoria']).values('id','nome').order_by("nome")
         try:
             return category
         except:
@@ -85,7 +87,6 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
         descricao = data.get("descricao")
         imagem = data.get("imagem")
         conteudo = data.get("conteudo")
-        # autor = data.autor
         user = self.context['request'].user
 
         data={}
@@ -93,7 +94,8 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
         if titulo:
             data.update({'titulo': titulo})
         if categoria:
-            data.update({'categoria': categoria})
+            category=HiddenSubCategoria.objects.get(id=int(categoria))
+            data.update({'categoria': category})
         if descricao:
             data.update({'descricao': descricao})
         if imagem:
@@ -113,7 +115,7 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
 class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
     class Meta:
         model = HiddenArtigo
-        fields = ['id', 'titulo', 'url']
+        fields = ['id', 'titulo', 'url','categoria']
 
 
 class ArtigoPublishSerializer(serializers.ModelSerializer):

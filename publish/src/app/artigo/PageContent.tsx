@@ -3,12 +3,16 @@ import {
   getArtigoItem,
   getArtigoList,
   getCategoriaList,
+  getHiddenArtigoItem,
+  getHiddenArtigoList,
   getHiddenSubcategoriaList,
 } from "@/utilities/functions/requests";
 import {
   artigoContent,
   artigoListReq,
   categoriaListReq,
+  hiddenArtigoContent,
+  hiddenArtigoListReq,
   hiddenCategoriaListReq,
   hiddenSubcategoriaListReq,
   userAuthData,
@@ -24,13 +28,15 @@ import {
 } from "framer-motion";
 
 const CategoriaContent = dynamic(() => import("./CategoriaContent"));
+const ArtigoContent = dynamic(() => import("./ArtigoContent"));
+
 const HiddenCategoriaContent = dynamic(
   () => import("./HiddenCategoriaContent")
 );
 const HiddenSubcategoriaContent = dynamic(
   () => import("./HiddenSubcategoriaContent")
 );
-const ArtigoContent = dynamic(() => import("./ArtigoContent"));
+const HiddenArtigoContent = dynamic(() => import("./HiddenArtigoContent"));
 
 const DARK_YELLOW_COLOR = "#966C1B";
 const WHITE_COLOR = "#ffffff";
@@ -41,6 +47,11 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   );
   const [categoriaSelectedReq, setCategoriaSelectedReq] =
     useState<categoriaListReq | null>(null);
+  const [artigoData, setArtigoData] = useState<artigoListReq[] | null>(null);
+  const [artigoSelected, setArtigoSelected] = useState<artigoListReq | null>(
+    null
+  );
+
   const [hiddenCategoriaData, setHiddenCategoriaData] = useState<
     hiddenCategoriaListReq[] | null
   >(null);
@@ -51,10 +62,17 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   >(null);
   const [hiddenSubcategoriaSelectedReq, setHiddenSubcategoriaSelectedReq] =
     useState<hiddenSubcategoriaListReq | null>(null);
-  const [artigoData, setArtigoData] = useState<artigoListReq[] | null>(null);
-  const [artigoSelected, setArtigoSelected] = useState<artigoListReq | null>(
-    null
-  );
+
+  const [hiddenArtigoData, setHiddenArtigoData] = useState<
+    hiddenArtigoListReq[] | null
+  >(null);
+  const [hiddenArtigoSelected, setHiddenArtigoSelected] =
+    useState<hiddenArtigoListReq | null>(null);
+
+  const [updateHiddenData, setUpdateHiddenData] =
+    useState<hiddenArtigoContent | null>(null);
+  const [hiddenArtigoUpdateBtn, setHiddenArtigoUpdateBtn] =
+    useState<boolean>(false);
 
   const [updateArtigoData, setUpdateArtigoData] =
     useState<artigoContent | null>(null);
@@ -85,10 +103,15 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
       );
       setHiddenSubcategoriaData(auxData);
     }
-    // if (auxData) {
-    //   setCategoriaData(auxData.category);
-    //   setHiddenCategoriaData(auxData.hidden_category);
-    // }
+  };
+
+  const getHiddenArticlesData = async () => {
+    if (hiddenSubcategoriaSelectedReq) {
+      const auxData = await getHiddenArtigoList(
+        hiddenSubcategoriaSelectedReq.id
+      );
+      setHiddenArtigoData(auxData);
+    }
   };
 
   const getArtigoData = async () => {
@@ -105,35 +128,53 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
     }
   };
 
+  const getHiddenArticleItemData = async () => {
+    if (hiddenArtigoSelected) {
+      const auxData = await getHiddenArtigoItem(hiddenArtigoSelected.id);
+      console.log(auxData);
+      setUpdateHiddenData(auxData);
+    }
+  };
+
   const toggleVisibleContentFunc = () => {
-    setToggleVisibleContent(!toggleVisibleContent);
+    if (toggleVisibleContent) {
+      setToggleVisibleContent(false);
+    } else {
+      setToggleVisibleContent(true);
+      setToggleHiddenContent(false);
+    }
   };
 
   const toggleHiddenContentFunc = () => {
-    setToggleHiddenContent(!toggleHiddenContent);
+    if (toggleHiddenContent) {
+      setToggleHiddenContent(false);
+    } else {
+      setToggleHiddenContent(true);
+      setToggleVisibleContent(false);
+    }
   };
 
   const hoverVisibleContentFunc = () => {
     if (!toggleVisibleContent) {
-      animate(visibleDropicon, WHITE_COLOR, { duration: 0.5 });
+      animate(visibleDropicon, WHITE_COLOR, { duration: 0.25 });
     }
   };
 
   const notHoverVisibleContentFunc = () => {
     if (!toggleVisibleContent) {
-      animate(visibleDropicon, DARK_YELLOW_COLOR, { duration: 0.5 });
+      animate(visibleDropicon, DARK_YELLOW_COLOR, { duration: 0.25 });
     }
   };
 
   const hoverHiddenContentFunc = () => {
     if (!toggleHiddenContent) {
-      animate(hiddenDropicon, WHITE_COLOR, { duration: 0.5 });
+      animate(hiddenDropicon, WHITE_COLOR, { duration: 0.25 });
     }
   };
 
   const notHoverHiddenContentFunc = () => {
     if (!toggleHiddenContent) {
-      animate(hiddenDropicon, DARK_YELLOW_COLOR, { duration: 0.5 });
+      animate(hiddenDropicon, DARK_YELLOW_COLOR, { duration: 0.25 });
     }
   };
 
@@ -148,11 +189,26 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   useEffect(() => {
     if (hiddenCategoriaSelectedReq) {
+      setUpdateHiddenData(null);
+      setHiddenSubcategoriaSelectedReq(null);
+      setHiddenArtigoSelected(null);
+      setHiddenArtigoData([]);
       getHiddenSubCategoriaData();
     } else {
       setHiddenSubcategoriaData(null);
     }
   }, [hiddenCategoriaSelectedReq]);
+
+  useEffect(() => {
+    if (hiddenSubcategoriaSelectedReq) {
+      setUpdateHiddenData(null);
+      setHiddenArtigoSelected(null);
+      setHiddenArtigoData([]);
+      getHiddenArticlesData();
+    } else {
+      setHiddenArtigoData(null);
+    }
+  }, [hiddenSubcategoriaSelectedReq]);
 
   useEffect(() => {
     if (artigoUpdateBtn) {
@@ -161,12 +217,26 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   }, [artigoUpdateBtn, artigoSelected]);
 
   useEffect(() => {
+    if (hiddenArtigoUpdateBtn) {
+      getHiddenArticleItemData();
+    }
+  }, [hiddenArtigoUpdateBtn, hiddenArtigoSelected]);
+
+  useEffect(() => {
     if (toggleVisibleContent) {
-      animate(visibleDropicon, WHITE_COLOR, { duration: 0.5 });
+      animate(visibleDropicon, WHITE_COLOR, { duration: 0.25 });
     } else {
-      animate(visibleDropicon, DARK_YELLOW_COLOR, { duration: 0.5 });
+      animate(visibleDropicon, DARK_YELLOW_COLOR, { duration: 0.25 });
     }
   }, [toggleVisibleContent]);
+
+  useEffect(() => {
+    if (toggleHiddenContent) {
+      animate(hiddenDropicon, WHITE_COLOR, { duration: 0.25 });
+    } else {
+      animate(hiddenDropicon, DARK_YELLOW_COLOR, { duration: 0.25 });
+    }
+  }, [toggleHiddenContent]);
 
   useEffect(() => {
     getCategoriaData();
@@ -174,7 +244,7 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   return (
     <div className="w-full overflow-x-hidden">
-      <div className="w-11/12 overflow-x-hidden mx-auto flex flex-col items-center justify-center gap-y-10">
+      <div className="w-11/12 overflow-x-hidden mx-auto flex flex-col items-center justify-center gap-y-10 mb-20">
         {/* ################################### contudo visivel ########################################## */}
         <div className="w-full flex flex-col items-center justify-center">
           <div
@@ -218,7 +288,7 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
                 animate={{
                   height: "auto",
                 }}
-                exit={{ height: 0 }}
+                exit={{ height: 0, padding: 0, opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
                 <div className="w-11/12 mx-auto mt-16">
@@ -292,7 +362,7 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
                 animate={{
                   height: "auto",
                 }}
-                exit={{ height: 0 }}
+                exit={{ height: 0, padding: 0, opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
                 <div className="w-11/12 mx-auto mt-16">
@@ -320,17 +390,19 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
                     />
                   </div>
                 )}
-                {artigoData && categoriaSelectedReq && (
+                {hiddenArtigoData && hiddenSubcategoriaSelectedReq && (
                   <div className="w-11/12 mx-auto mt-16 overflow-y-hidden">
-                    <ArtigoContent
-                      data={artigoData}
-                      artigoSelected={artigoSelected}
-                      setArtigoSelected={setArtigoSelected}
-                      setUpdateData={setUpdateArtigoData}
-                      updateData={updateArtigoData}
-                      setArtigoUpdateBtn={setArtigoUpdateBtn}
-                      artigoUpdateBtn={artigoUpdateBtn}
-                      categoriaSelectedReq={categoriaSelectedReq}
+                    <HiddenArtigoContent
+                      data={hiddenArtigoData}
+                      hiddenArtigoSelected={hiddenArtigoSelected}
+                      setHiddenArtigoSelected={setHiddenArtigoSelected}
+                      setUpdateHiddenData={setUpdateHiddenData}
+                      updateHiddenData={updateHiddenData}
+                      setHiddenArtigoUpdateBtn={setHiddenArtigoUpdateBtn}
+                      hiddenArtigoUpdateBtn={hiddenArtigoUpdateBtn}
+                      hiddenSubcategoriaSelectedReq={
+                        hiddenSubcategoriaSelectedReq
+                      }
                       role={role}
                     />
                   </div>

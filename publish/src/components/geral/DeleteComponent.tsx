@@ -51,6 +51,16 @@ const DeleteComponent: React.FC<deleteComponentType> = ({
                   </span>
                 </div>
               )}
+              {type === "HIDDEN_ARTICLE" && (
+                <div className="text-center">
+                  <span className="font-noto_sans text-center text-2xl">
+                    Tem certeza que deseja excluir o artigo oculto:&nbsp;
+                  </span>
+                  <span className="font-noto_sans text-center text-2xl font-bold">
+                    {name}
+                  </span>
+                </div>
+              )}
               {type === "HIDDEN_ARTICLE_CATEGORY" && (
                 <div className="text-center">
                   <span className="font-noto_sans text-center text-2xl">

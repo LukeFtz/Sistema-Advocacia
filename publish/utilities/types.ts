@@ -76,6 +76,13 @@ export interface artigoListReq {
   url: string;
 }
 
+export interface hiddenArtigoListReq {
+  id: number;
+  titulo: string;
+  url: string;
+  categoria: number;
+}
+
 export interface inputType {
   lenght: number;
   name: string;
@@ -156,12 +163,29 @@ export interface artigoContent {
   categories_list: categoryListItem[];
 }
 
+export interface hiddenArtigoContent {
+  id: number;
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  autor: {
+    first_name: string;
+    last_name: string;
+  };
+  categoria: number;
+  url: string;
+  destaque_id: number;
+  conteudo: JSONContent;
+  hidden_subcategories_list: categoryListItem[];
+}
+
 export interface deleteComponentType {
   type:
     | "ARTICLE"
     | "ACTUATION"
     | "ARTICLE_CATEGORY"
     | "GUIDELINE_ACTUATION"
+    | "HIDDEN_ARTICLE"
     | "HIDDEN_ARTICLE_CATEGORY"
     | "HIDDEN_ARTICLE_SUBCATEGORY";
   name: string;
@@ -224,6 +248,19 @@ export interface artigoContentType extends userAuthData {
   artigoUpdateBtn: boolean;
   setArtigoUpdateBtn: (artigoUpdateBtn: boolean) => void;
   categoriaSelectedReq: categoriaListReq;
+}
+
+export interface hiddenArtigoContentType extends userAuthData {
+  data: hiddenArtigoListReq[] | null;
+  hiddenArtigoSelected: hiddenArtigoListReq | null;
+  setHiddenArtigoSelected: (
+    hiddenArtigoSelected: hiddenArtigoListReq | null
+  ) => void;
+  updateHiddenData: hiddenArtigoContent | null;
+  setUpdateHiddenData: (updateHiddenData: hiddenArtigoContent | null) => void;
+  hiddenArtigoUpdateBtn: boolean;
+  setHiddenArtigoUpdateBtn: (hiddenArtigoUpdateBtn: boolean) => void;
+  hiddenSubcategoriaSelectedReq: hiddenSubcategoriaListReq;
 }
 
 export interface categoriaContentType extends userAuthData {
@@ -311,9 +348,23 @@ export interface updateArtigoComponent {
   setArtigoUpdated: (artigoSelected: artigoListReq | null) => void;
 }
 
+export interface updateHiddenArtigoComponent {
+  hiddenArtigoSelected: hiddenArtigoListReq;
+  setHiddenArtigoUpdated: (
+    hiddenArtigoSelected: hiddenArtigoListReq | null
+  ) => void;
+}
+
 export interface createArtigoComponent {
   categoriaSelected: categoriaListReq;
   setArtigoCreated: (artigoCreated: artigoListReq | null) => void;
+}
+
+export interface createHiddenArtigoComponent {
+  subcategoriaSelected: hiddenSubcategoriaListReq;
+  setHiddenArtigoCreated: (
+    hiddenArtigoCreated: hiddenArtigoListReq | null
+  ) => void;
 }
 
 export interface buttonPaginationNavigationType {
