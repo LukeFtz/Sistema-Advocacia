@@ -22,6 +22,7 @@ const HiddenUpdateCategoria: React.FC<updateHiddenCategoriaComponent> = ({
 }) => {
   const [data, setData] = useState<hiddenCategoriaContent | null>(null);
   const [nome, setNome] = useState<string>("");
+  const [sigla, setSigla] = useState<string>("");
 
   const getData = async () => {
     const auxData = await getHiddenCategoriaItem(hiddenCategoriaSelected.id);
@@ -31,11 +32,13 @@ const HiddenUpdateCategoria: React.FC<updateHiddenCategoriaComponent> = ({
   const defineData = () => {
     if (data) {
       setNome(data.nome);
+      setSigla(data.sigla);
     }
   };
 
   const resetvalues = () => {
     setNome("");
+    setSigla("");
   };
 
   const closeModal = () => {
@@ -48,6 +51,9 @@ const HiddenUpdateCategoria: React.FC<updateHiddenCategoriaComponent> = ({
     if (data && nome !== data.nome) {
       formData.set("nome", nome);
     }
+    if (data && sigla !== data.sigla) {
+      formData.set("sigla", sigla);
+    }
     const res = await patchHiddenCategoria(
       formData,
       hiddenCategoriaSelected.id
@@ -56,6 +62,7 @@ const HiddenUpdateCategoria: React.FC<updateHiddenCategoriaComponent> = ({
       const auxData: hiddenCategoriaListReq = {
         id: res.id,
         nome: res.nome,
+        sigla: res.sigla,
       };
       setHiddenCategoriaUpdated(auxData);
       resetvalues();
@@ -110,11 +117,29 @@ const HiddenUpdateCategoria: React.FC<updateHiddenCategoriaComponent> = ({
                     />
                   </div>
                 </div>
+                <div className="items-center gap-x-3 grid grid-cols-12 ">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Sigla:
+                  </label>
+                  <div className="col-span-10">
+                    <Input
+                      setValue={setSigla}
+                      name="sigla"
+                      value={sigla}
+                      lenght={5}
+                    />
+                  </div>
+                </div>
 
                 <div className="w-full flex justify-end mb-5">
                   <AtualizarButton
                     valid={
-                      data && nome !== "" && nome !== data.nome ? true : false
+                      data &&
+                      nome !== "" &&
+                      sigla !== "" &&
+                      (nome !== data.nome || sigla !== data.sigla)
+                        ? true
+                        : false
                     }
                   />
                 </div>

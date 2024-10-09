@@ -65,6 +65,9 @@ services:
         python3 manage.py migrate sessions
         python3 manage.py makemigrations atuacao
         python3 manage.py migrate atuacao
+        mkdir /code/artigos/migrations
+        touch /code/artigos/migrations/__init__.py
+        cp migrations_files/0001_hiddentables.py /code/artigos/migrations
         python3 manage.py migrate artigos
         python3 manage.py makemigrations geral
         python3 manage.py migrate geral

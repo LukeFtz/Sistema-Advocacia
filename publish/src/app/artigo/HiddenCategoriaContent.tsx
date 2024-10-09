@@ -93,6 +93,11 @@ const PageContent: React.FC<hiddenCategoriaContentType> = ({
           item.nome !== hiddenCategoriaUpdated.nome
         ) {
           item.nome = hiddenCategoriaUpdated.nome;
+        } else if (
+          item.id === hiddenCategoriaUpdated.id &&
+          item.sigla !== hiddenCategoriaUpdated.sigla
+        ) {
+          item.sigla = hiddenCategoriaUpdated.sigla;
         }
       });
       setDataList(auxData);

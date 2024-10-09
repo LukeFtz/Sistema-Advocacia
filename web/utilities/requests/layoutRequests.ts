@@ -1,4 +1,18 @@
 import {
+  ARTIGOS_BY_CATEGORY_END_POINT,
+  ARTIGOS_BY_CATEGORY_PARAMS,
+  ARTIGOS_GENERAL_LIST_END_POINT,
+  ARTIGOS_MAIN_PAGE_END_POINT,
+  ATUACAO_LIST_END_POINT,
+  ATUACAO_MAIN_END_POINT,
+  ATUACAO_SUMMARY,
+  DIRETRIZ_MAIN_END_POINT,
+  FRONTPAGE_END_POINT,
+  INFORMATION_CATEGORY_END_POINT,
+  NAVBAR_END_POINT,
+  SITEMAP_END_POINT,
+} from "../constants";
+import {
   AtuacaoMainPage,
   atuacaoGeral,
   frontpage,
@@ -13,13 +27,14 @@ import {
   ratingReq,
   ratingData,
   ipRes,
+  hiddenContentSubCategoryItems,
 } from "../types";
 
 export const getNavbarData = async () => {
   try {
-    if (process.env.API_HOST && process.env.NAVBAR_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.NAVBAR_END_POINT,
+        process.env.API_HOST + NAVBAR_END_POINT,
         { cache: "no-cache" } // Re check before production
       );
       const json: navbarType = await response.json();
@@ -36,9 +51,9 @@ export const getNavbarData = async () => {
 
 export const getSitemapData = async () => {
   try {
-    if (process.env.API_HOST && process.env.SITEMAP_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.SITEMAP_END_POINT,
+        process.env.API_HOST + SITEMAP_END_POINT,
         { cache: "no-cache" } // Re check before production
       );
       const json: sitemapType = await response.json();
@@ -56,9 +71,9 @@ export const getSitemapData = async () => {
 export const getFrontPage = async () => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.FRONTPAGE_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.FRONTPAGE_END_POINT,
+        process.env.API_HOST + FRONTPAGE_END_POINT,
         { cache: "no-cache" } // Re check before production
       );
       const json: frontpage = await response.json();
@@ -76,9 +91,9 @@ export const getFrontPage = async () => {
 export const getAtuacaoList = async () => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ATUACAO_LIST_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_LIST_END_POINT,
+        process.env.API_HOST + ATUACAO_LIST_END_POINT,
         { cache: "no-cache" } // Re check before production
       );
       const json: atuacaoGeral[] = await response.json();
@@ -96,9 +111,9 @@ export const getAtuacaoList = async () => {
 export const getAtuacaoMainPage = async (atuacao: string) => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ATUACAO_MAIN_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_MAIN_END_POINT + atuacao,
+        process.env.API_HOST + ATUACAO_MAIN_END_POINT + atuacao,
         { cache: "no-cache" } // Re check before production
       );
       const json: AtuacaoMainPage = await response.json();
@@ -120,10 +135,10 @@ export const getDiretrizMainPage = async (
 ) => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.DIRETRIZ_MAIN_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
         process.env.API_HOST +
-          process.env.DIRETRIZ_MAIN_END_POINT +
+          DIRETRIZ_MAIN_END_POINT +
           atuacao +
           "/" +
           diretriz,
@@ -145,9 +160,9 @@ export const getDiretrizMainPage = async (
 export const getArtigosGeneralList = async () => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ARTIGOS_GENERAL_LIST_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ARTIGOS_GENERAL_LIST_END_POINT,
+        process.env.API_HOST + ARTIGOS_GENERAL_LIST_END_POINT,
         { cache: "no-cache" } // Re check before production
       );
       const json: artigoGeneral[] = await response.json();
@@ -169,16 +184,9 @@ export const getArtigosCategoryList = async (
 ) => {
   try {
     // add on demand revalidate
-    if (
-      process.env.API_HOST &&
-      process.env.ARTIGOS_BY_CATEGORY_END_POINT &&
-      process.env.ARTIGOS_BY_CATEGORY_PARAMS
-    ) {
-      let url =
-        process.env.API_HOST +
-        process.env.ARTIGOS_BY_CATEGORY_END_POINT +
-        category;
-      url += process.env.ARTIGOS_BY_CATEGORY_PARAMS + page;
+    if (process.env.API_HOST) {
+      let url = process.env.API_HOST + ARTIGOS_BY_CATEGORY_END_POINT + category;
+      url += ARTIGOS_BY_CATEGORY_PARAMS + page;
 
       const response = await fetch(
         url,
@@ -201,14 +209,33 @@ export const getArtigosCategoryList = async (
 export const getArticlesMainPage = async (article: string) => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ARTIGOS_MAIN_PAGE_END_POINT) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST +
-          process.env.ARTIGOS_MAIN_PAGE_END_POINT +
-          article,
+        process.env.API_HOST + ARTIGOS_MAIN_PAGE_END_POINT + article,
         { cache: "no-cache" } // Re check before production
       );
       const json: articlePage = await response.json();
+      if (!json) return null;
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getInformationCategoryPage = async (category: string) => {
+  try {
+    // add on demand revalidate
+    if (process.env.API_HOST) {
+      const response = await fetch(
+        process.env.API_HOST + INFORMATION_CATEGORY_END_POINT + category,
+        { cache: "no-cache" } // Re check before production
+      );
+      const json: hiddenContentSubCategoryItems = await response.json();
       if (!json) return null;
       return json;
     } else {
@@ -261,29 +288,12 @@ export const postArticlesRating = async (rating: ratingData) => {
 //   return null;
 // };
 
-export const getClientIP = async () => {
-  if (process.env.PUBLIC_IP_REQ) {
-    const response = await fetch(process.env.PUBLIC_IP_REQ, {
-      cache: "no-cache",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const resData: ipRes = await response.json();
-    return resData;
-  }
-  const returnFail: ipRes = {
-    ip: "0.0.0.0",
-  };
-  return returnFail;
-};
-
 export const getAtuacaoSummary = async () => {
   try {
     // add on demand revalidate
-    if (process.env.API_HOST && process.env.ATUACAO_SUMMARY) {
+    if (process.env.API_HOST) {
       const response = await fetch(
-        process.env.API_HOST + process.env.ATUACAO_SUMMARY,
+        process.env.API_HOST + ATUACAO_SUMMARY,
         { cache: "no-cache" } // Re check before production
       );
       const json: atuacaoFrontPage = await response.json();

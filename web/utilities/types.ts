@@ -377,3 +377,21 @@ export interface JSONContent {
   text?: string;
   [key: string]: any;
 }
+
+export interface subcategoriesItems {
+  id: number;
+  titulo: number;
+}
+
+export interface subcategoriesList {
+  id: number;
+  name: string;
+  items: subcategoriesItems[];
+}
+
+export interface hiddenContentSubCategoryItems {
+  id: number;
+  category: string;
+  symbol: string;
+  subcategory: subcategoriesList[];
+}

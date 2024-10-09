@@ -7,12 +7,12 @@ from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
-    ArticleRating, CategoriesListPage, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
+    ArticleRating, CategoriesListPage, HiddenArticlesList, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, CategoriasGetSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, CategoriasGetSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenContentWebSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
 
 from rest_framework.response import Response
 from django.core.paginator import Paginator
@@ -143,6 +143,33 @@ class HiddenArtigoViewSet(viewsets.ModelViewSet):
             permission_classes = [IsAuthenticated, (AdminPermission | PublishPermission)]
         return [permission() for permission in permission_classes]
 
+
+class HiddenContentWebViewSet(APIView):
+    def get(self, request, category=None):
+        model_hidden_category = HiddenMainCategoria.objects.get(nome=category)
+        model_hidden_subcategory = HiddenSubCategoria.objects.filter(main_categoria=model_hidden_category).order_by('nome')
+        data_obj=HiddenArticlesList()
+        data_obj.id=getattr(model_hidden_category,'id')
+        data_obj.id=1
+        data_obj.category=getattr(model_hidden_category,'nome')
+        data_obj.symbol=getattr(model_hidden_category,'sigla')
+
+        aux_data=[]
+
+        for hidden_subcategoria in model_hidden_subcategory:
+            aux_subcategory={
+                "id":getattr(hidden_subcategoria,'id'),
+                "name":getattr(hidden_subcategoria,'nome')
+            }
+            
+            aux_article=HiddenArtigo.objects.filter(categoria=hidden_subcategoria).values("id",'titulo').order_by('titulo')
+            aux_subcategory['items']=aux_article
+            aux_data.append(aux_subcategory)
+        data_obj.subcategory=aux_data
+
+        # data = HiddenContentWebSerializer(category).data
+        data = HiddenContentWebSerializer(data_obj).data
+        return Response(data,status=status.HTTP_200_OK)
 
 class ArtigoByCategoryViewSet(APIView):
     def get(self, request, category=None):

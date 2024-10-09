@@ -35,9 +35,11 @@ class ArtigoCategoriaIntermediate(models.Model):
 
 class HiddenMainCategoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
+    sigla = models.CharField(max_length=5, name='sigla', blank=True)
+    
     def __str__(self):
         return self.nome
-    
+
 
 class HiddenSubCategoria(models.Model):
     nome = models.CharField(max_length=80, unique=True, name='nome')
@@ -67,6 +69,14 @@ class ArticleRating(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['ipaddress','article'], name='unique_rating')
         ]
+
+
+class HiddenArticlesList:
+    def __init__(self,id=None,category=None,symbol=None,subcategory=None):
+        self.id=id
+        self.category=category
+        self.symbol=symbol
+        self.subcategory=subcategory
 
 class ArtigosList:
     def __init__(self,id,titulo,imagem):

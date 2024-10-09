@@ -15,9 +15,11 @@ const CreateHiddenCategoria: React.FC<createHiddenCategoriaComponent> = ({
   setModal,
 }) => {
   const [nome, setNome] = useState<string>("");
+  const [sigla, setSigla] = useState<string>("");
 
   const resetvalues = () => {
     setNome("");
+    setSigla("");
   };
 
   const closeModal = () => {
@@ -28,12 +30,16 @@ const CreateHiddenCategoria: React.FC<createHiddenCategoriaComponent> = ({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     formData.set("nome", nome);
+    if (sigla) {
+      formData.set("sigla", sigla);
+    }
     const res = await postHiddenCategoria(formData);
 
     if (res) {
       const auxData: hiddenCategoriaListReq = {
         id: res.id,
         nome: res.nome,
+        sigla: res.sigla,
       };
       setHiddenCategoriaCreated(auxData);
       resetvalues();
@@ -77,6 +83,19 @@ const CreateHiddenCategoria: React.FC<createHiddenCategoriaComponent> = ({
                       name="nome"
                       value={nome}
                       lenght={80}
+                    />
+                  </div>
+                </div>
+                <div className="items-center gap-x-3 grid grid-cols-12 ">
+                  <label className="font-noto_sans text-end col-span-2">
+                    Sigla:
+                  </label>
+                  <div className="col-span-10">
+                    <Input
+                      setValue={setSigla}
+                      name="sigla"
+                      value={sigla}
+                      lenght={5}
                     />
                   </div>
                 </div>

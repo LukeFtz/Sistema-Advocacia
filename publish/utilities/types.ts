@@ -53,6 +53,7 @@ export interface categoriaListReq {
 export interface hiddenCategoriaListReq {
   id: number;
   nome: string;
+  sigla: string;
 }
 
 export interface hiddenSubcategoriaListReq {
@@ -125,6 +126,7 @@ export interface categoriaContent {
 export interface hiddenCategoriaContent {
   id: number;
   nome: string;
+  sigla: string;
 }
 
 export interface atuacaoListItem {

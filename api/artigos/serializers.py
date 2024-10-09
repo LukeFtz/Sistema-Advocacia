@@ -34,12 +34,7 @@ class CategoriaListSerializer(serializers.ModelSerializer):
 class HiddenCategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = HiddenMainCategoria
-        fields = ['id','nome','url']
-
-class HiddenCategoriaRelationSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = HiddenMainCategoria
-        fields = ['id']
+        fields = ['id','nome','sigla','url']
 
 
 class CategoriasGetSerializer(serializers.Serializer):
@@ -265,3 +260,9 @@ class ArticleRatingSerializer(serializers.Serializer):
         instance.save()
         return instance
 
+
+class HiddenContentWebSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    category = serializers.CharField(max_length=80)
+    symbol = serializers.CharField(max_length=5)
+    subcategory = serializers.JSONField()

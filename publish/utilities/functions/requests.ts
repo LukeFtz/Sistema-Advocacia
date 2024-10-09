@@ -261,7 +261,7 @@ export const patchHiddenCategoria = async (body: FormData, id: number) => {
     method: "PATCH",
     body,
   });
-  const data: hiddenSubcategoriaContent | null = await res.json();
+  const data: hiddenCategoriaContent | null = await res.json();
   return data;
 };
 
