@@ -131,7 +131,6 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
   const getHiddenArticleItemData = async () => {
     if (hiddenArtigoSelected) {
       const auxData = await getHiddenArtigoItem(hiddenArtigoSelected.id);
-      console.log(auxData);
       setUpdateHiddenData(auxData);
     }
   };

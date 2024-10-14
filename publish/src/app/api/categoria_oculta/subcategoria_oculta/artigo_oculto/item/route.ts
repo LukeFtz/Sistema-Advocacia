@@ -44,6 +44,8 @@ export async function PATCH(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
     const id = searchParams.get("id");
     const auxBody = await req.formData();
+    console.log("*******");
+    console.log(auxBody);
     const res = await fetch(
       process.env.API_HOST + HIDDEN_ARTIGO_END_POINT + id + "/",
       {

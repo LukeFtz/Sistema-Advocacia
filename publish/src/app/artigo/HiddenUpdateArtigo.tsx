@@ -1,21 +1,16 @@
 "use client";
-import { Checkbox, Input } from "@/components/geral/Input";
+import { Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { JSONContent, useCurrentEditor } from "@tiptap/react";
+import { JSONContent } from "@tiptap/react";
 import {
-  getArtigoItem,
   getHiddenArtigoItem,
-  patchArtigo,
   patchHiddenArtigo,
 } from "@/utilities/functions/requests";
 import {
-  artigoContent,
-  artigoListReq,
   categoryListItem,
   hiddenArtigoContent,
   hiddenArtigoListReq,
-  updateArtigoComponent,
   updateHiddenArtigoComponent,
 } from "@/utilities/types";
 import dropicon from "public/svg/dropicon.svg";
@@ -96,7 +91,12 @@ const HiddenUpdateArtigo: React.FC<updateHiddenArtigoComponent> = ({
     if (data && textContent !== data.conteudo) {
       formData.set("conteudo", JSON.stringify(textContent));
     }
-    if (data && categoriaSelected && categoriaSelected.id !== data.categoria) {
+    if (
+      data &&
+      toggleCategoriaList &&
+      categoriaSelected &&
+      categoriaSelected.id !== data.categoria
+    ) {
       formData.set("categoria", categoriaSelected.id + "");
     }
 

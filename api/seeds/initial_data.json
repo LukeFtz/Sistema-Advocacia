@@ -67,7 +67,8 @@
     "model": "artigos.hiddenmaincategoria",
     "fields": {
       "id": 1,
-      "nome": "Cidade"
+      "nome": "Distrito Federal",
+      "sigla": "DF"
     }
   },
   {
