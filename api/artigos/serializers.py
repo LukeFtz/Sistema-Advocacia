@@ -65,7 +65,16 @@ class HiddenSubCategoriaListSerializer(serializers.ModelSerializer):
 
 class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
     # autor = UserSerializer()
+    hidden_categories_list = serializers.SerializerMethodField()
     hidden_subcategories_list = serializers.SerializerMethodField()
+
+    def get_hidden_categories_list(self, obj):
+        # category=HiddenSubCategoria.objects.all().values('id','nome').order_by("nome")
+        main_category=HiddenMainCategoria.objects.all().values('id','nome').order_by("nome")
+        try:
+            return main_category
+        except:
+            return None
 
     def get_hidden_subcategories_list(self, obj):
         # category=HiddenSubCategoria.objects.all().values('id','nome').order_by("nome")
@@ -100,11 +109,11 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
         if user:
             autor=User.objects.get(id=user.pk)
             data.update({'autor': autor})
-
         return data
+    
     class Meta:
         model = HiddenArtigo
-        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','hidden_subcategories_list']
+        fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','hidden_categories_list','hidden_subcategories_list']
 
 
 class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
