@@ -27,6 +27,7 @@ const config: Config = {
         noto_sans_display: ["var(--font-noto_sans_display)"],
       },
       height: {
+        "50vh": "50vh",
         "70vh": "70vh",
         "80vh": "80vh",
         "90vh": "90vh",

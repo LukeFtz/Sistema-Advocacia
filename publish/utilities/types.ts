@@ -178,6 +178,8 @@ export interface hiddenArtigoContent {
   url: string;
   destaque_id: number;
   conteudo: JSONContent;
+  hidden_maincategory: categoryListItem;
+  hidden_categories_list: categoryListItem[];
   hidden_subcategories_list: categoryListItem[];
 }
 
