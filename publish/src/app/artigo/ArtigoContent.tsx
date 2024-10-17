@@ -8,8 +8,9 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteArtigo } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
 import { memo } from "react";
+import UpdateArtigo from "./UpdateArtigo";
 
-const UpdateArtigo = dynamic(() => import("./UpdateArtigo"));
+// const UpdateArtigo = dynamic(() => import("./UpdateArtigo"));
 const CreateArtigo = dynamic(() => import("./CreateArtigo"));
 
 // const ArtigoContent: React.FC<artigoContentType> = ({

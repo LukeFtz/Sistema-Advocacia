@@ -16,8 +16,9 @@ import {
 } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
 import { memo } from "react";
+import HiddenUpdateArtigo from "./HiddenUpdateArtigo";
 
-const UpdateHiddenArtigo = dynamic(() => import("./HiddenUpdateArtigo"));
+// const UpdateHiddenArtigo = dynamic(() => import("./HiddenUpdateArtigo"));
 const CreateHiddenArtigo = dynamic(() => import("./HiddenCreateArtigo"));
 
 const HiddenArtigoContent = memo(function ArtigoContentComponent({
@@ -237,7 +238,7 @@ const HiddenArtigoContent = memo(function ArtigoContentComponent({
           </div>
         </div>
         {hiddenArtigoUpdateBtn && updateHiddenData && hiddenArtigoSelected && (
-          <UpdateHiddenArtigo
+          <HiddenUpdateArtigo
             hiddenArtigoSelected={hiddenArtigoSelected}
             setHiddenArtigoUpdated={setHiddenArtigoUpdated}
           />

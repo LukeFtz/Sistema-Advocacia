@@ -59,7 +59,7 @@ const CreateHiddenSubcategoria: React.FC<createHiddenSubcategoriaComponent> = ({
             <div className="w-full"></div>
             <div>
               <p className="font-noto_sans text-center text-2xl text-neutral-600">
-                Criar Categoria Oculta
+                Criar Subcategoria Oculta
               </p>
             </div>
             <div className="w-full flex justify-end">

@@ -113,10 +113,10 @@ const HiddenUpdateArtigo: React.FC<updateHiddenArtigoComponent> = ({
     if (
       data &&
       toggleCategoriaList &&
-      categoriaSelected &&
-      categoriaSelected.id !== data.categoria
+      subcategoriaSelected &&
+      subcategoriaSelected.id !== data.categoria
     ) {
-      formData.set("categoria", categoriaSelected.id + "");
+      formData.set("categoria", subcategoriaSelected.id + "");
     }
 
     const res = await patchHiddenArtigo(formData, hiddenArtigoSelected.id);
@@ -158,7 +158,9 @@ const HiddenUpdateArtigo: React.FC<updateHiddenArtigoComponent> = ({
   }, [btnSelectCategory]);
 
   useEffect(() => {
-    getData();
+    if (hiddenArtigoSelected) {
+      getData();
+    }
   }, [hiddenArtigoSelected]);
 
   // useEffect(() => {
