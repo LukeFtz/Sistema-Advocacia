@@ -265,6 +265,30 @@ export interface articlePage extends ratingRes {
   updated_at: string;
 }
 
+export interface hiddenArticlePage extends ratingRes {
+  id: number;
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  conteudo: {
+    blocks: [
+      {
+        type:
+          | "paragraph"
+          | "Header"
+          | "List"
+          | "Checklist"
+          | "LinkTool"
+          | "Image";
+        data: dataContent;
+      }
+    ];
+  };
+  autor: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ratingRes {
   rating: {
     count: number;

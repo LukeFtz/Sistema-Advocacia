@@ -132,6 +132,12 @@ class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
         fields = ['id', 'titulo', 'url','categoria']
 
 
+class HiddenArtigoWebSerializer(serializers.ModelSerializer):    
+    class Meta:
+        model = HiddenArtigo
+        fields = ['id', 'titulo', 'descricao','imagem','conteudo','autor','created_at','updated_at']
+
+
 class ArtigoPublishSerializer(serializers.ModelSerializer):
     # autor = UserSerializer()
     destaque_id = serializers.SerializerMethodField()

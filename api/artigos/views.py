@@ -12,7 +12,7 @@ from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from .serializers import CategoriaSerializer, ArtigoSerializer, ArtigoGeneralSerializer, ArtigoMainSerializer, \
-    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, CategoriasGetSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenCategoriaSerializer, HiddenContentWebSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
+    ArtigoByCategorySerializer, ArticleRatingSerializer, ArtigoPublishSerializer, ArtigoPublishListSerializer, CategoriasGetSerializer, HiddenArtigoPublishListSerializer, HiddenArtigoPublishSerializer, HiddenArtigoWebSerializer, HiddenCategoriaSerializer, HiddenContentWebSerializer, HiddenSubCategoriaListSerializer, HiddenSubCategoriaSerializer
 
 from rest_framework.response import Response
 from django.core.paginator import Paginator
@@ -167,8 +167,17 @@ class HiddenContentWebViewSet(APIView):
             aux_data.append(aux_subcategory)
         data_obj.subcategory=aux_data
 
-        # data = HiddenContentWebSerializer(category).data
         data = HiddenContentWebSerializer(data_obj).data
+        return Response(data,status=status.HTTP_200_OK)
+
+
+class HiddenArticleContentWebView(APIView):
+    def get(self, request, category=None,subcategory=None,article=None):
+        model_hidden_category = HiddenMainCategoria.objects.get(nome=category)
+        model_hidden_subcategory = HiddenSubCategoria.objects.filter(Q(main_categoria=model_hidden_category)&Q(nome=subcategory)).first()
+        model_hidden_article = HiddenArtigo.objects.get(Q(titulo=article)&Q(categoria=model_hidden_subcategory))
+
+        data = HiddenArtigoWebSerializer(model_hidden_article).data
         return Response(data,status=status.HTTP_200_OK)
 
 class ArtigoByCategoryViewSet(APIView):
@@ -215,7 +224,6 @@ class ArtigoByCategoryViewSet(APIView):
                 return Response(general_serializer,status=status.HTTP_200_OK)
         except Exception as e:
             Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-        # raise NotFound(detail="Error 404, data not found", code=404)
 
 class ArtigoContentViewSet(APIView):
     def get(self, request,artigo=None):
@@ -239,7 +247,6 @@ class ArtigoContentViewSet(APIView):
         except Exception as e:
             print(e)
             return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-        # raise NotFound(detail="Error 404, data not found", code=404)
 
 class ArtigoRatingViewSet(APIView):
     def post(self, request):

@@ -26,6 +26,7 @@ import {
   motion,
   useMotionValue,
 } from "framer-motion";
+import HiddenSubcategoriaContent from "./HiddenSubcategoriaContent";
 
 const CategoriaContent = dynamic(() => import("./CategoriaContent"));
 const ArtigoContent = dynamic(() => import("./ArtigoContent"));
@@ -33,9 +34,9 @@ const ArtigoContent = dynamic(() => import("./ArtigoContent"));
 const HiddenCategoriaContent = dynamic(
   () => import("./HiddenCategoriaContent")
 );
-const HiddenSubcategoriaContent = dynamic(
-  () => import("./HiddenSubcategoriaContent")
-);
+// const HiddenSubcategoriaContent = dynamic(
+//   () => import("./HiddenSubcategoriaContent")
+// );
 const HiddenArtigoContent = dynamic(() => import("./HiddenArtigoContent"));
 
 const DARK_YELLOW_COLOR = "#966C1B";
