@@ -8,6 +8,7 @@ import {
   ATUACAO_SUMMARY,
   DIRETRIZ_MAIN_END_POINT,
   FRONTPAGE_END_POINT,
+  HIDDEN_ARTIGOS_MAIN_PAGE_END_POINT,
   INFORMATION_CATEGORY_END_POINT,
   NAVBAR_END_POINT,
   SITEMAP_END_POINT,
@@ -28,6 +29,7 @@ import {
   ratingData,
   ipRes,
   hiddenContentSubCategoryItems,
+  hiddenArticlePage,
 } from "../types";
 
 export const getNavbarData = async () => {
@@ -215,6 +217,37 @@ export const getArticlesMainPage = async (article: string) => {
         { cache: "no-cache" } // Re check before production
       );
       const json: articlePage = await response.json();
+      if (!json) return null;
+      return json;
+    } else {
+      console.log("No Server Defined");
+      return null;
+    }
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+export const getHiddenArticlesMainPage = async (
+  categoria: string,
+  subcategoria: string,
+  artigo: string
+) => {
+  try {
+    // add on demand revalidate
+    if (process.env.API_HOST) {
+      const response = await fetch(
+        process.env.API_HOST +
+          HIDDEN_ARTIGOS_MAIN_PAGE_END_POINT +
+          categoria +
+          "/" +
+          subcategoria +
+          "/" +
+          artigo,
+        { cache: "no-cache" } // Re check before production
+      );
+      const json: hiddenArticlePage = await response.json();
       if (!json) return null;
       return json;
     } else {

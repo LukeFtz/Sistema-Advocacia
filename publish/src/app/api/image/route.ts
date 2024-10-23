@@ -46,7 +46,6 @@ export async function POST(req: NextRequest) {
   }
   try {
     const auxBody = await req.formData();
-    console.log(auxBody);
     const res = await fetch(process.env.API_HOST + IMAGES_END_POINT, {
       method: "POST",
       headers: {

@@ -26,7 +26,14 @@ const Page: React.FC<{
               {category.items.map((item) => (
                 <li key={item.id}>
                   <Link
-                    href={"/home"}
+                    href={
+                      "/informacoes/" +
+                      encodeURI(data.category) +
+                      "/" +
+                      encodeURI(category.name) +
+                      "/" +
+                      encodeURI(item.titulo)
+                    }
                     target="_self"
                     className="font-noto_sans text-blue-700 hover:text-blue-link visited:text-purple-600"
                   >

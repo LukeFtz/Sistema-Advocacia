@@ -42,14 +42,14 @@ class HiddenMainCategoria(models.Model):
 
 
 class HiddenSubCategoria(models.Model):
-    nome = models.CharField(max_length=80, unique=True, name='nome')
+    nome = models.CharField(max_length=80, name='nome')
     main_categoria = models.ForeignKey(HiddenMainCategoria, on_delete=models.SET_DEFAULT, default=1)
     def __str__(self):
         return self.nome
 
 
 class HiddenArtigo(models.Model):
-      titulo = models.CharField(max_length=200,unique=True)
+      titulo = models.CharField(max_length=200)
       descricao = models.CharField(max_length=300)
       imagem = models.ImageField(upload_to='artigos/')
       conteudo = models.JSONField()

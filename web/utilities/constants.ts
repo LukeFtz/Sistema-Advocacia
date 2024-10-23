@@ -12,5 +12,7 @@ export const ARTIGOS_BY_CATEGORY_END_POINT = "/api/artigos/categoria/";
 export const ARTIGOS_BY_CATEGORY_PARAMS = "?page=";
 export const ARTIGOS_MAIN_PAGE_END_POINT = "/api/artigos/titulo/";
 export const INFORMATION_CATEGORY_END_POINT = "/api/artigos/hidden_content/";
+export const HIDDEN_ARTIGOS_MAIN_PAGE_END_POINT =
+  "/api/artigos/hidden_article/";
 export const ATUACAO_SUMMARY = "/api/areaatuacao/summary";
 export const RATING_END_POINT = "/api/artigos/avaliacao";

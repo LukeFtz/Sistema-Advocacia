@@ -285,8 +285,19 @@ export interface hiddenArticlePage extends ratingRes {
     ];
   };
   autor: string;
+  hidden_maincategory: hiddenMainCategory;
+  hidden_subcategory: hiddenSubcategory;
   created_at: string;
   updated_at: string;
+}
+
+export interface hiddenMainCategory {
+  id: number;
+  sigla: string;
+}
+export interface hiddenSubcategory {
+  id: number;
+  nome: string;
 }
 
 export interface ratingRes {
@@ -404,7 +415,7 @@ export interface JSONContent {
 
 export interface subcategoriesItems {
   id: number;
-  titulo: number;
+  titulo: string;
 }
 
 export interface subcategoriesList {

@@ -11,13 +11,14 @@ import SelectButton from "@/components/geral/Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { hiddenDeleteSubcategoriaItem } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
+import HiddenUpdateSubcategoria from "./HiddenUpdateSubcategoria";
 
 const CreateHiddenSubCategoria = dynamic(
   () => import("./HiddenCreateSubcategoria")
 );
-const UpdateHiddenSubcategoria = dynamic(
-  () => import("./HiddenUpdateSubcategoria")
-);
+// const UpdateHiddenSubcategoria = dynamic(
+//   () => import("./HiddenUpdateSubcategoria")
+// );
 
 const PageContent: React.FC<hiddenSubcategoriaContentType> = ({
   data,
@@ -149,7 +150,8 @@ const PageContent: React.FC<hiddenSubcategoriaContentType> = ({
       )}
       {modalUpdate && hiddenSubcategoriaSelected && (
         <div className="fixed w-screen h-screen top-0 left-0 z-10">
-          <UpdateHiddenSubcategoria
+          {/* <UpdateHiddenSubcategoria */}
+          <HiddenUpdateSubcategoria
             hiddenSubcategoriaSelected={hiddenSubcategoriaSelected}
             setHiddenSubCategoriaUpdated={setHiddenSubcategoriaUpdated}
             setModal={setModalUpdate}

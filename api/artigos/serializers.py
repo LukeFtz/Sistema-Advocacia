@@ -132,10 +132,28 @@ class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
         fields = ['id', 'titulo', 'url','categoria']
 
 
-class HiddenArtigoWebSerializer(serializers.ModelSerializer):    
+class HiddenArtigoWebSerializer(serializers.ModelSerializer):
+    hidden_maincategory = serializers.SerializerMethodField()
+    hidden_subcategory = serializers.SerializerMethodField()
+
+    def get_hidden_maincategory(self, obj):
+        subcategory=HiddenSubCategoria.objects.filter(id=obj.categoria.id).values('main_categoria').first()
+        main_category=HiddenMainCategoria.objects.filter(id=subcategory['main_categoria']).values('id','sigla').first()
+        try:
+            return main_category
+        except:
+            return None
+            
+    def get_hidden_subcategory(self, obj):
+        subcategory=HiddenSubCategoria.objects.filter(id=obj.categoria.id).values('id','nome').first()
+        try:
+            return subcategory
+        except:
+            return None
+        
     class Meta:
         model = HiddenArtigo
-        fields = ['id', 'titulo', 'descricao','imagem','conteudo','autor','created_at','updated_at']
+        fields = ['id', 'titulo', 'descricao','imagem','conteudo','autor','hidden_maincategory','hidden_subcategory','created_at','updated_at']
 
 
 class ArtigoPublishSerializer(serializers.ModelSerializer):
