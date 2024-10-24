@@ -252,7 +252,7 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
 
   useEffect(() => {
     defineStars();
-    getIP();
+    // getIP();
   }, [userAvaliation]);
 
   return (
