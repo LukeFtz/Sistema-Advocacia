@@ -10,8 +10,11 @@ python3 manage.py makemigrations sessions
 python3 manage.py migrate sessions
 python3 manage.py makemigrations atuacao
 python3 manage.py migrate atuacao
-python3 manage.py makemigrations artigos
-python3 manage.py migrate --fake-initial artigos
+# python3 manage.py makemigrations artigos
+mkdir /code/artigos/migrations
+touch /code/artigos/migrations/__init__.py
+cp migrations_files/0001_hiddentables.py /code/artigos/migrations
+python3 manage.py migrate artigos
 python3 manage.py makemigrations geral
 python3 manage.py migrate geral
 cp seeds/imgs/direito_criminal.svg /media
