@@ -1,6 +1,6 @@
 "use client";
 import {
-  getClientIP,
+  // getClientIP,
   postArticlesRating,
 } from "@/utilities/requests/layoutRequests";
 import {
@@ -44,10 +44,10 @@ const Rating: React.FC<ratingComponent> = ({ rating, article }) => {
     setRatingRes(aux);
   };
 
-  const getIP = async () => {
-    const aux = await getClientIP();
-    ip = aux.ip;
-  };
+  // const getIP = async () => {
+  //   const aux = await getClientIP();
+  //   ip = aux.ip;
+  // };
 
   const defineStarsNumbers = ({ stars }: starsNumbers) => {
     if (starRef1 && starRef1.current) {
