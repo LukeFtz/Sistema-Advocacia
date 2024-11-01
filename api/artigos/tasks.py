@@ -21,3 +21,21 @@ def transferArticlesToHiddenArticles():
         )
         hiddenarticle.save()
         article.delete()
+
+def transferHiddenArticlesToArticles():
+    category_id=Categoria.objects.get(nome="Áreas Gerais")
+    hidden_article_list=HiddenArtigo.objects.all()
+    for hidden_article in hidden_article_list:
+        article=Artigo(
+            titulo=getattr(hidden_article,'titulo'),
+            descricao=getattr(hidden_article,'descricao'),
+            imagem=getattr(hidden_article,'imagem'),
+            conteudo=getattr(hidden_article,'conteudo'),
+            autor=getattr(hidden_article,'autor'),
+            created_at=getattr(hidden_article,'created_at'),
+            updated_at=getattr(hidden_article,'updated_at'),
+        )
+        article.save()
+        article.categoria.set([category_id])
+        article.save()
+        hidden_article.delete()
