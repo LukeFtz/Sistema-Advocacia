@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from api.pagination import PaginationClass, ViewsetsPagination
-from artigos.models import Categoria, Artigo, ArtigosSitemap
+from artigos.models import Categoria, Artigo, ArtigosSitemap, HiddenArtigo, HiddenArtigosSitemap, HiddenMainCategoria, HiddenSubCategoria
 from atuacao.models import AreaAtuacao, Diretrizes, AtuacaoSitemap
 from geral.models import NavbarItem, ImageManager
 from geral.serializers import NarvbarSerializer, SitemapSerializer, ImageManagerSerializer
@@ -61,7 +61,7 @@ class NavbarViewSet(APIView):
     def get(self, request):
         data_list={"atuacao":[],"artigo":[]}
         atuacao_queryset = AreaAtuacao.objects.filter(~Q(nome="Geral")).values('id', 'nome', 'icone').order_by('nome')
-        artigo_queryset = Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).values('id', 'nome', 'icone').order_by('nome')
+        artigo_queryset = Categoria.objects.filter(~Q(nome="Gerais")&~Q(nome="Destaques")).values('id', 'nome', 'icone').order_by('id').reverse()
 
         for atuacao in atuacao_queryset:
             nav_item=NavbarItem(atuacao['id'],atuacao['nome'],"/media/"+atuacao['icone'])
@@ -70,6 +70,7 @@ class NavbarViewSet(APIView):
         for artigo in artigo_queryset:
             nav_item=NavbarItem(artigo['id'],artigo['nome'],"/media/"+artigo['icone'])
             data_list["artigo"].append(nav_item.getDict)
+
         navbar_serializer = NarvbarSerializer(data_list).data
         return Response(navbar_serializer)
 
@@ -109,8 +110,11 @@ class SitemapViewSet(APIView):
         try:
             category_queryset = Categoria.objects.all()
             atuacao_queryset = AreaAtuacao.objects.all()
+            hidden_main_artigo_queryset = HiddenMainCategoria.objects.all().order_by('nome')
+            # hidden_subcategory_artigo_queryset = HiddenSubCategoria.objects.all().order_by('nome')
+            # hidden_artigo_queryset = HiddenArtigo.objects.all().order_by('nome')
 
-            serializer_data = {"artigo":[],"atuacao":[],'artigo_cat':[],'atuacoes_cat':[]}
+            serializer_data = {"artigo":[],"atuacao":[],'artigo_cat':[],'atuacoes_cat':[],"hidden_artigo":[]}
 
             for category in category_queryset:
                 article_queryset = Artigo.objects.filter(categoria=category).order_by('id').reverse()
@@ -123,6 +127,17 @@ class SitemapViewSet(APIView):
                 serializer_data["atuacoes_cat"].append(atuacao.nome)
                 for diretriz in diretriz_queryset:
                     serializer_data["atuacao"].append(AtuacaoSitemap(categoria=atuacao.nome,atuacao=diretriz.nome).getDict)
+
+            for hidden_main_category in hidden_main_artigo_queryset:
+                hidden_subcategory_artigo_queryset = HiddenSubCategoria.objects.filter(main_categoria=hidden_main_category)
+                for hidden_subcategory in hidden_subcategory_artigo_queryset:
+                    hidden_artigo_queryset = HiddenArtigo.objects.filter(categoria=hidden_subcategory).order_by('id').reverse()
+                    for hidden_article in hidden_artigo_queryset:
+                        serializer_data["hidden_artigo"].append(HiddenArtigosSitemap(
+                            main_category=hidden_main_category.nome,
+                            subcategory=hidden_subcategory.nome,
+                            article=hidden_article.titulo
+                        ).getDict)
 
             sitemap_serializer = SitemapSerializer(serializer_data).data
 

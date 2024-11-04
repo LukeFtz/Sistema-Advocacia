@@ -77,11 +77,18 @@ export interface navbarType {
   artigo: iconItems[];
 }
 
+export interface hiddenArticleSitemapItems {
+  main_category: string;
+  subcategory: string;
+  article: string;
+}
+
 export interface sitemapType {
   atuacao: atuacaoSitemapItems[];
   artigo: articleSitemapItems[];
   artigo_cat: string[];
   atuacoes_cat: string[];
+  hidden_artigo: hiddenArticleSitemapItems[];
 }
 
 export interface atuacaoFrontPage {

@@ -139,3 +139,18 @@ class ArtigosSitemap:
     def getDict(self):
         data = {'categoria': self.categoria,'artigo':self.artigo}
         return data
+
+class HiddenArtigosSitemap:
+    def __init__(self,main_category,subcategory,article):
+        self.main_category=main_category
+        self.subcategory=subcategory
+        self.article=article
+
+    @property
+    def getDict(self):
+        data = {
+            'main_category': self.main_category,
+            'subcategory': self.subcategory,
+            'article':self.article
+        }
+        return data

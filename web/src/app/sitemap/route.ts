@@ -1,3 +1,4 @@
+import { SITEMAP_END_POINT } from "@/utilities/constants";
 import { sitemapType } from "@/utilities/types";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +22,7 @@ interface sitemapNext {
 async function reqSitemapData() {
   let data: sitemapType | null = null;
   try {
-    const response = await fetch(
-      "" + process.env.API_HOST + process.env.SITEMAP_END_POINT
-    );
+    const response = await fetch("" + process.env.API_HOST + SITEMAP_END_POINT);
     data = await response.json();
   } catch (error) {
     data = null;
@@ -48,6 +47,17 @@ async function reqSitemapData() {
         encodeURIComponent(item.categoria) +
         "/artigo/" +
         encodeURIComponent(item.artigo);
+      urls = [...urls, url];
+    });
+    data.hidden_artigo.map((item) => {
+      const url =
+        process.env.CLIENT_HOST +
+        "/informacoes/" +
+        encodeURIComponent(item.main_category) +
+        "/" +
+        encodeURIComponent(item.subcategory) +
+        "/" +
+        encodeURIComponent(item.article);
       urls = [...urls, url];
     });
 
@@ -141,14 +151,13 @@ const mapRowToUrl = ({
 const sitemapToXml = (sitemap: sitemapNext[]) => `
 <urlset 
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    ${sitemap.map(mapRowToUrl).join("\n     ")}
+    ${sitemap.map(mapRowToUrl).join("\n")}
 </urlset>
 `;
 
 export async function GET() {
   const sitemap = await reqSitemapData();
   const sitemapXml = sitemapToXml(sitemap);
-  // logger.info(JSON.stringify(sitemapXml));
   return new Response(sitemapXml, {
     status: 200,
     headers: { "Content-Type": "text/xml; charset=utf-8" },
