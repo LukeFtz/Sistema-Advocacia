@@ -27,8 +27,8 @@ COPY . .
 # COPY tsconfig.json .
 
 CMD \
-  if [ -f yarn.lock ]; then yarn dev; \
+  if [ -f yarn.lock ]; then yarn --require ./instrumentation.ts dev; \
   elif [ -f package-lock.json ]; then npm run dev; \
   elif [ -f pnpm-lock.yaml ]; then pnpm dev; \
-  else yarn dev; \
+  else yarn --require ./instrumentation.ts dev; \
   fi

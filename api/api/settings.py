@@ -26,13 +26,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = '#*&A0rt2$0c%@o+7wtlu4-rv*(3ul&%zyl=8p3lh1v$rxss1zb$j2g!it'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG = True
-DEBUG = False
+DEBUG = True
+# DEBUG = False
 
-# ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["*"]
 # ALLOWED_HOSTS = ["localhost", "127.0.0.1", "web", "api", "apiserver", "admin.localhost",'publish']
-ALLOWED_HOSTS = ["nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br",
-                 "publicacao.nascimentopeixotoadv.com.br"]
+# ALLOWED_HOSTS = ["nascimentopeixotoadv.com.br","admin.nascimentopeixotoadv.com.br",
+#                  "publicacao.nascimentopeixotoadv.com.br"]
 
 # Application definition
 
@@ -153,12 +153,12 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': PAGE_PAGINATION_SIZE
 }
 
-# CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = True
 
-CORS_ALLOWED_ORIGINS = [
-    "https://nascimentopeixotoadv.com.br",
-    "https://publicacao.nascimentopeixotoadv.com.br",
-]
+# CORS_ALLOWED_ORIGINS = [
+#     "https://nascimentopeixotoadv.com.br",
+#     "https://publicacao.nascimentopeixotoadv.com.br",
+# ]
 
 # CORS_ALLOWED_ORIGINS = [
 #     "http://web:3000",

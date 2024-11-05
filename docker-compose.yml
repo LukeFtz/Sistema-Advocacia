@@ -46,6 +46,7 @@ services:
     networks:
       - nginx-publish
       - publish-next-django
+      - otel-collector-publish
     depends_on:
       - api
   api:
@@ -112,6 +113,30 @@ services:
     depends_on:
       - web
       - api
+  zipkin:
+    image: openzipkin/zipkin:latest
+    restart: always
+    ports:
+      - "9411:9411"
+    networks:
+      - otel-collector-publish
+  otel-collector:
+    build:
+      context: ./collector
+      dockerfile: Dockerfile
+    image: otel-collector
+    restart: always
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    ports:
+      - "1888:1888" # pprof extension
+      - "13133:13133" # health_check extension
+      - "4317:4317" # OTLP gRPC receiver
+      - "4318:4318" # OTLP HTTP receiver
+      - "55679:55679" # zpages extension
+    networks:
+      - otel-collector-publish
+    depends_on:
+      - zipkin
   db-postgress:
     image: postgres:15
     container_name: postgres
@@ -161,6 +186,8 @@ networks:
   nginx-publish:
     driver: bridge
   nginx-pgadmin:
+    driver: bridge
+  otel-collector-publish:
     driver: bridge
 volumes:
   np-data:
