@@ -5,10 +5,15 @@ receivers:
         endpoint: 0.0.0.0:4317
       http:
         endpoint: 0.0.0.0:4318
+        cors:
+          allowed_origins:
+            - http://*
+            - https://*
+  zipkin:
+    http:
+      endpoint: "0.0.0.0:9411"
 
 exporters:
-  debug:
-
   zipkin:
     endpoint: "http://zipkin:9411/api/v2/spans"
     format: proto
@@ -18,15 +23,22 @@ processors:
 
 extensions:
   health_check:
+    endpoint: http://localhost:13133
   pprof:
-    endpoint: :1888
+    endpoint: http://localhost:1888
   zpages:
-    endpoint: :55679
+    endpoint: http://localhost:55679
 
 service:
   extensions: [pprof, zpages, health_check]
+  telemetry:
+    logs:
+      level: "debug"
   pipelines:
     traces:
-      receivers: [otlp]
+      # receivers: [otlp]
+      # processors: [batch]
+      # exporters: [zipkin]
+      receivers: [zipkin]
       processors: [batch]
-      exporters: [debug, zipkin]
+      exporters: [zipkin]
