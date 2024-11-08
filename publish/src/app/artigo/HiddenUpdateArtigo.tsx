@@ -17,10 +17,11 @@ import {
 import dropicon from "public/svg/dropicon.svg";
 import Image from "next/image";
 import SelectButton from "../../components/geral/Button";
+import TextEditor from "../../components/texteditor/TextEditor";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+// const TextEditor = dynamic(
+//   () => import("../../components/texteditor/TextEditor")
+// );
 const formData = new FormData();
 
 const HiddenUpdateArtigo: React.FC<updateHiddenArtigoComponent> = ({

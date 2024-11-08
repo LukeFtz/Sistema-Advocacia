@@ -393,7 +393,7 @@ export const patchArtigo = async (body: FormData, id: number) => {
 
 export const patchHiddenArtigo = async (body: FormData, id: number) => {
   // const timeoutSignal = AbortSignal.timeout(5000);
-  console.log(id);
+  // console.log(id);
   const res = await fetch(
     "/api/categoria_oculta/subcategoria_oculta/artigo_oculto/item?id=" + id,
     {

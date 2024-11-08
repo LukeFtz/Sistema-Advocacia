@@ -59,4 +59,4 @@ sdk.start();
 
 // provider.register();
 
-console.log("OpenTelemetry Tracing initialized.");
+// console.log("OpenTelemetry Tracing initialized.");

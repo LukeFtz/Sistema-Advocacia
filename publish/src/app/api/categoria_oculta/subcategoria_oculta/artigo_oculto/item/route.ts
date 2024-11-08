@@ -40,6 +40,7 @@ export async function PATCH(req: NextRequest) {
   if (!session?.user) {
     redirect(LINK_AUTH_SIGNIN);
   }
+
   try {
     const searchParams = req.nextUrl.searchParams;
     const id = searchParams.get("id");
@@ -56,9 +57,11 @@ export async function PATCH(req: NextRequest) {
       }
     );
     if (res.status === 401 || res.status === 403) {
+      console.log("Error: " + res.status);
       return Response.json(null);
     }
     const data = await res.json();
+    console.log("API Request: Success");
     return Response.json(data);
   } catch (e) {
     console.log(e);
