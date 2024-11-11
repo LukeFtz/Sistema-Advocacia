@@ -1,13 +1,17 @@
 import { NodeSDK } from "@opentelemetry/sdk-node";
+import {
+  BatchLogRecordProcessor,
+  ConsoleLogRecordExporter,
+  LoggerProvider,
+  SimpleLogRecordProcessor,
+} from "@opentelemetry/sdk-logs";
 import { getNodeAutoInstrumentations } from "@opentelemetry/auto-instrumentations-node";
 import { ZipkinExporter } from "@opentelemetry/exporter-zipkin";
 import { Resource } from "@opentelemetry/resources";
 import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions";
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import {
-  NodeTracerProvider,
-  SimpleSpanProcessor,
-} from "@opentelemetry/sdk-trace-node";
+import { SimpleSpanProcessor } from "@opentelemetry/sdk-trace-node";
+import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
+import { logs } from "@opentelemetry/api-logs";
 
 // import { DiagConsoleLogger, DiagLogLevel, diag } from "@opentelemetry/api";
 
@@ -25,6 +29,7 @@ const sdk = new NodeSDK({
       })
     ),
   ],
+  // logRecordProcessors: [new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())],
   instrumentations: [
     getNodeAutoInstrumentations({
       // disable fs instrumentation to reduce noise
@@ -34,6 +39,21 @@ const sdk = new NodeSDK({
     }),
   ],
 });
+
+// https://www.npmjs.com/package/@opentelemetry/exporter-logs-otlp-http
+const logExporter = new OTLPLogExporter({
+  url: "<opentelemetry-collector-url>", // url is optional and can be omitted - default is http://localhost:4318/v1/logs
+  concurrencyLimit: 1, // an optional limit on pending requests
+});
+
+const loggerProvider = new LoggerProvider();
+loggerProvider.addLogRecordProcessor(
+  // new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())
+  new BatchLogRecordProcessor(logExporter)
+);
+
+logs.setGlobalLoggerProvider(loggerProvider);
+
 sdk.start();
 
 // const telemetry = new NodeSDK({
