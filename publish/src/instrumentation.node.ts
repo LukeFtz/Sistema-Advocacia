@@ -25,11 +25,21 @@ const sdk = new NodeSDK({
     new SimpleSpanProcessor(
       new ZipkinExporter({
         serviceName: "publish-web-app",
-        url: "http://zipkin:9411/api/v2/spans",
+        // url: "http://zipkin:9411/api/v2/spans",
+        url: "http://zipkin:9411",
       })
     ),
   ],
   // logRecordProcessors: [new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())],
+  // logRecordProcessors: [
+  //   // @ts-ignore
+  //   new SimpleLogRecordProcessor(
+  //     new OTLPLogExporter({
+  //       url: "http://fluent-bit:24224/v1/logs", // url is optional and can be omitted - default is http://localhost:4318/v1/logs
+  //       concurrencyLimit: 1, // an optional limit on pending requests
+  //     })
+  //   ),
+  // ],
   instrumentations: [
     getNodeAutoInstrumentations({
       // disable fs instrumentation to reduce noise
@@ -40,21 +50,21 @@ const sdk = new NodeSDK({
   ],
 });
 
-// https://www.npmjs.com/package/@opentelemetry/exporter-logs-otlp-http
-const logExporter = new OTLPLogExporter({
-  url: "<opentelemetry-collector-url>", // url is optional and can be omitted - default is http://localhost:4318/v1/logs
-  concurrencyLimit: 1, // an optional limit on pending requests
-});
-
-const loggerProvider = new LoggerProvider();
-loggerProvider.addLogRecordProcessor(
-  // new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())
-  new BatchLogRecordProcessor(logExporter)
-);
-
-logs.setGlobalLoggerProvider(loggerProvider);
-
 sdk.start();
+
+// // https://www.npmjs.com/package/@opentelemetry/exporter-logs-otlp-http
+// const logExporter = new OTLPLogExporter({
+//   url: "<opentelemetry-collector-url>", // url is optional and can be omitted - default is http://localhost:4318/v1/logs
+//   concurrencyLimit: 1, // an optional limit on pending requests
+// });
+
+// const loggerProvider = new LoggerProvider();
+// loggerProvider.addLogRecordProcessor(
+//   // new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())
+//   new BatchLogRecordProcessor(logExporter)
+// );
+
+// logs.setGlobalLoggerProvider(loggerProvider);
 
 // const telemetry = new NodeSDK({
 //   traceExporter: new ZipkinExporter({

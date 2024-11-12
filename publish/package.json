@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_OPTIONS='-r newrelic' next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_OPTIONS='-r newrelic' next start",
     "lint": "next lint"
   },
   "dependencies": {
@@ -47,6 +47,7 @@
     "eslint": "8.49.0",
     "eslint-config-next": "^14.2.5",
     "framer-motion": "12.0.0-alpha.0",
+    "newrelic": "^12.7.0",
     "next": "^14.2.5",
     "next-auth": "^5.0.0-beta.20",
     "postcss": "8.4.29",

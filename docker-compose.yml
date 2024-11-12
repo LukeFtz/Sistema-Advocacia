@@ -120,6 +120,17 @@ services:
       - "9411:9411"
     networks:
       - otel-collector-publish
+  # fluent-bit:
+  #   build:
+  #     context: ./logging
+  #     dockerfile: Dockerfile
+  #   image: fluent-bit
+  #   restart: always
+  #   ports:
+  #     - 24224:24224
+  #     - 2020:2020
+  #   networks:
+  #     - otel-collector-publish
   otel-collector:
     build:
       context: ./collector
@@ -137,6 +148,7 @@ services:
       - otel-collector-publish
     depends_on:
       - zipkin
+      # - fluent-bit
   db-postgress:
     image: postgres:15
     container_name: postgres
