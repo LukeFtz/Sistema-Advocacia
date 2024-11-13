@@ -1,3 +1,4 @@
+import "newrelic";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -8,6 +9,7 @@ import NavBar from "@/components/geral/Navbar";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/root/auth";
 import logo from "public/logo.jpg";
+// import newrelic from "newrelic";
 
 config.autoAddCss = false;
 
@@ -43,6 +45,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const session = await auth();
+
+  // const browserTimingHeader = newrelic.getBrowserTimingHeader({
+  //   hasToRemoveScriptWrapper: true,
+  // });
+
   if (session?.user) {
     // TODO: Look into https://react.dev/reference/react/experimental_taintObjectReference
     // filter out sensitive data before passing to client.

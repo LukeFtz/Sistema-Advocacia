@@ -1,18 +1,20 @@
 exports.config = {
-  app_name: [process.env.NEW_RELIC_APP_NAME], // Replace with your app name
-  license_key: process.env.NEW_RELIC_LICENSE_KEY, // Replace with your New Relic license key
-  logging: {
-    level: "info", // Log level: 'trace', 'debug', 'info', 'warn', 'error', 'fatal'
-    filepath: "stdout", // Log file destination: 'stdout' or 'stderr'
-  },
+  app_name: ["publish-web-next-app"], // Replace with your app name
+  license_key: "698340802c4152fd9b6a63dac40a1661FFFFNRAL", // Replace with your New Relic license key
   distributed_tracing: {
     enabled: true, // Enable distributed tracing if needed
+  },
+  logging: {
+    level: "info",
   },
   logs: {
     forward: true, // Forward logs to New Relic
   },
   application_logging: {
     forwarding: {
+      enabled: true,
+    },
+    local_decorating: {
       enabled: true,
     },
   },

@@ -1,4 +1,5 @@
 import { auth } from "@/root/auth";
+import { logger } from "@/root/utilities/functions/utils";
 import {
   HIDDEN_ARTIGO_END_POINT,
   LINK_AUTH_SIGNIN,
@@ -28,6 +29,10 @@ export async function GET(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: HIDDEN_ARTIGO_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
@@ -60,7 +65,10 @@ export async function PATCH(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
-    console.log("API Request: Success");
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: HIDDEN_ARTIGO_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
@@ -89,6 +97,10 @@ export async function DELETE(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: HIDDEN_ARTIGO_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);

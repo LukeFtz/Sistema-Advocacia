@@ -1,4 +1,5 @@
 import { auth } from "@/root/auth";
+import { logger } from "@/root/utilities/functions/utils";
 import {
   LINK_AUTH_SIGNIN,
   LIST_HIDDEN_SUBCATEGORIA_END_POINT,
@@ -30,6 +31,10 @@ export async function GET(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: LIST_HIDDEN_SUBCATEGORIA_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
@@ -60,6 +65,10 @@ export async function PATCH(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: LIST_HIDDEN_SUBCATEGORIA_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
@@ -88,6 +97,10 @@ export async function POST(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: LIST_HIDDEN_SUBCATEGORIA_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
@@ -116,6 +129,10 @@ export async function DELETE(req: NextRequest) {
       return Response.json(null);
     }
     const data = await res.json();
+    logger.info("API Request: Success", {
+      application: "Publish web app",
+      pathname: LIST_HIDDEN_SUBCATEGORIA_END_POINT,
+    });
     return Response.json(data);
   } catch (e) {
     console.log(e);
