@@ -12,8 +12,10 @@ import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions";
 import { SimpleSpanProcessor } from "@opentelemetry/sdk-trace-node";
 import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
 import { logs } from "@opentelemetry/api-logs";
-
+import { HttpInstrumentation } from "@opentelemetry/instrumentation-http";
+import { CollectorTraceExporter } from "@opentelemetry/exporter-collector";
 // import { DiagConsoleLogger, DiagLogLevel, diag } from "@opentelemetry/api";
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 
 // diag.setLogger(new DiagConsoleLogger(), DiagLogLevel.DEBUG);
 
@@ -22,25 +24,22 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_NAME]: "publish-web-app",
   }),
   spanProcessors: [
+    // new SimpleSpanProcessor(
+    //   new ZipkinExporter({
+    //     serviceName: "publish-web-app",
+    //     // url: "http://zipkin:9411/api/v2/spans",
+    //     url: "http://zipkin:9411",
+    //   })
+    // ),
     new SimpleSpanProcessor(
-      new ZipkinExporter({
-        serviceName: "publish-web-app",
-        // url: "http://zipkin:9411/api/v2/spans",
-        url: "http://zipkin:9411",
+      new OTLPTraceExporter({
+        url: "http://otel-collector:4317/v1/traces", // URL of the OpenTelemetry Collector (make sure it's running)
+        headers: {}, // Optional headers, e.g., authentication
       })
     ),
   ],
-  // logRecordProcessors: [new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())],
-  // logRecordProcessors: [
-  //   // @ts-ignore
-  //   new SimpleLogRecordProcessor(
-  //     new OTLPLogExporter({
-  //       url: "http://fluent-bit:24224/v1/logs", // url is optional and can be omitted - default is http://localhost:4318/v1/logs
-  //       concurrencyLimit: 1, // an optional limit on pending requests
-  //     })
-  //   ),
-  // ],
   instrumentations: [
+    new HttpInstrumentation(),
     getNodeAutoInstrumentations({
       // disable fs instrumentation to reduce noise
       "@opentelemetry/instrumentation-fs": {
@@ -51,6 +50,7 @@ const sdk = new NodeSDK({
 });
 
 sdk.start();
+console.log("Telemetry started");
 
 // // https://www.npmjs.com/package/@opentelemetry/exporter-logs-otlp-http
 // const logExporter = new OTLPLogExporter({

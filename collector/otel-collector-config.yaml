@@ -9,36 +9,59 @@ receivers:
           allowed_origins:
             - http://*
             - https://*
-  zipkin:
-    http:
-      endpoint: "0.0.0.0:9411"
+  # zipkin:
+  #   http:
+  #     endpoint: "0.0.0.0:9411"
 
 exporters:
-  zipkin:
-    endpoint: "http://zipkin:9411/api/v2/spans"
-    format: proto
+  # zipkin:
+  #   endpoint: "http://zipkin:9411/api/v2/spans"
+  #   format: proto
+  otlphttp:
+    endpoint: "https://otlp.nr-data.net"
+    headers:
+      api-key: "698340802c4152fd9b6a63dac40a1661FFFFNRAL"
 
 processors:
   batch:
+  transform:
+    trace_statements:
+      - context: span
+        statements:
+          - truncate_all(attributes, 4095)
+          - truncate_all(resource.attributes, 4095)
+    log_statements:
+      - context: log
+        statements:
+          - truncate_all(attributes, 4095)
+          - truncate_all(resource.attributes, 4095)
 
-extensions:
-  health_check:
-    endpoint: http://localhost:13133
-  pprof:
-    endpoint: http://localhost:1888
-  zpages:
-    endpoint: http://localhost:55679
+# extensions:
+#   health_check:
+#     endpoint: http://localhost:13133
+#   pprof:
+#     endpoint: http://localhost:1888
+#   zpages:
+#     endpoint: http://localhost:55679
 
 service:
-  extensions: [pprof, zpages, health_check]
+  # extensions: [pprof, zpages, health_check]
   telemetry:
     logs:
       level: "debug"
   pipelines:
     traces:
-      # receivers: [otlp]
+      # receivers: [zipkin]
       # processors: [batch]
       # exporters: [zipkin]
-      receivers: [zipkin]
+      receivers: [otlp]
+      processors: [batch, transform]
+      exporters: [otlphttp]
+    metrics:
+      receivers: [otlp]
       processors: [batch]
-      exporters: [zipkin]
+      exporters: [otlphttp]
+    logs:
+      receivers: [otlp]
+      processors: [batch, transform]
+      exporters: [otlphttp]

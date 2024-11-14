@@ -29,10 +29,6 @@ const nextConfig = {
     ],
   },
   output: "standalone",
-  experimental: {
-    instrumentationHook: true,
-    serverComponentsExternalPackages: ["newrelic"],
-  },
 };
 
 module.exports = nextConfig;
