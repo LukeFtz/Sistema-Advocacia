@@ -18,7 +18,7 @@ exporters:
   #   endpoint: "http://zipkin:9411/api/v2/spans"
   #   format: proto
   otlphttp:
-    endpoint: "https://otlp.nr-data.net"
+    endpoint: "https://otlp.nr-data.net:4318"
     headers:
       api-key: "698340802c4152fd9b6a63dac40a1661FFFFNRAL"
 

@@ -21,7 +21,7 @@ import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 
 const sdk = new NodeSDK({
   resource: new Resource({
-    [ATTR_SERVICE_NAME]: "publish-web-app",
+    [ATTR_SERVICE_NAME]: "publish-web-next-app",
   }),
   spanProcessors: [
     // new SimpleSpanProcessor(
@@ -33,7 +33,7 @@ const sdk = new NodeSDK({
     // ),
     new SimpleSpanProcessor(
       new OTLPTraceExporter({
-        url: "http://otel-collector:4317/v1/traces", // URL of the OpenTelemetry Collector (make sure it's running)
+        url: "http://otel-collector:4318/v1/traces", // URL of the OpenTelemetry Collector (make sure it's running)
         headers: {}, // Optional headers, e.g., authentication
       })
     ),
