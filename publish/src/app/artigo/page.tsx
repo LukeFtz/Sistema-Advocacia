@@ -1,8 +1,9 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { auth } from "@/root/auth";
+import PageContent from "./PageContent";
 
-const PageContent = dynamic(() => import("./PageContent"));
+// const PageContent = dynamic(() => import("./PageContent"));
 
 const Page: React.FC = async () => {
   const session = await auth();

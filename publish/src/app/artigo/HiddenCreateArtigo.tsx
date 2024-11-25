@@ -8,10 +8,11 @@ import {
   createHiddenArtigoComponent,
   hiddenArtigoListReq,
 } from "@/utilities/types";
+import TextEditor from "../../components/texteditor/TextEditor";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+// const TextEditor = dynamic(
+//   () => import("../../components/texteditor/TextEditor")
+// );
 
 const formData = new FormData();
 

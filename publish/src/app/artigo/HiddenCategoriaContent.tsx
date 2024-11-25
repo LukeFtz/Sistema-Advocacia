@@ -14,9 +14,11 @@ import {
   hiddenDeleteCategoriaItem,
 } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
+import CreateHiddenCategoria from "./HiddenCreateCategoria";
+import UpdateHiddenCategoria from "./HiddenUpdateCategoria";
 
-const CreateHiddenCategoria = dynamic(() => import("./HiddenCreateCategoria"));
-const UpdateHiddenCategoria = dynamic(() => import("./HiddenUpdateCategoria"));
+// const CreateHiddenCategoria = dynamic(() => import("./HiddenCreateCategoria"));
+// const UpdateHiddenCategoria = dynamic(() => import("./HiddenUpdateCategoria"));
 
 const PageContent: React.FC<hiddenCategoriaContentType> = ({
   data,

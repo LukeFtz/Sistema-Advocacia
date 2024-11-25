@@ -8,9 +8,11 @@ import SelectButton from "@/components/geral/Button";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { deleteCategoriaItem } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
+import CreateCategoria from "./CreateCategoria";
+import UpdateCategoria from "./UpdateCategoria";
 
-const CreateCategoria = dynamic(() => import("./CreateCategoria"));
-const UpdateCategoria = dynamic(() => import("./UpdateCategoria"));
+// const CreateCategoria = dynamic(() => import("./CreateCategoria"));
+// const UpdateCategoria = dynamic(() => import("./UpdateCategoria"));
 
 const PageContent: React.FC<categoriaContentType> = ({
   data,

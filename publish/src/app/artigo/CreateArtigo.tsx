@@ -5,10 +5,11 @@ import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
 import { postArtigo } from "@/utilities/functions/requests";
 import { artigoListReq, createArtigoComponent } from "@/utilities/types";
+import TextEditor from "../../components/texteditor/TextEditor";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+// const TextEditor = dynamic(
+//   () => import("../../components/texteditor/TextEditor")
+// );
 
 const formData = new FormData();
 

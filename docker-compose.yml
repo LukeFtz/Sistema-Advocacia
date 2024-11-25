@@ -49,6 +49,7 @@ services:
       - otel-collector-publish
     depends_on:
       - api
+      - otel-collector
   api:
     build: ./api
     image: django-app
@@ -113,13 +114,13 @@ services:
     depends_on:
       - web
       - api
-  zipkin:
-    image: openzipkin/zipkin:latest
-    restart: always
-    ports:
-      - "9411:9411"
-    networks:
-      - otel-collector-publish
+  # zipkin:
+  #   image: openzipkin/zipkin:latest
+  #   restart: always
+  #   ports:
+  #     - "9411:9411"
+  #   networks:
+  #     - otel-collector-publish
   # fluent-bit:
   #   build:
   #     context: ./logging
@@ -131,6 +132,7 @@ services:
   #     - 2020:2020
   #   networks:
   #     - otel-collector-publish
+
   otel-collector:
     build:
       context: ./collector
@@ -146,9 +148,6 @@ services:
       - "55679:55679" # zpages extension
     networks:
       - otel-collector-publish
-    depends_on:
-      - zipkin
-      # - fluent-bit
   db-postgress:
     image: postgres:15
     container_name: postgres

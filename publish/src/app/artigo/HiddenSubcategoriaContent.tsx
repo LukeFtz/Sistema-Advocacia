@@ -12,10 +12,11 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { hiddenDeleteSubcategoriaItem } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
 import HiddenUpdateSubcategoria from "./HiddenUpdateSubcategoria";
+import CreateHiddenSubCategoria from "./HiddenCreateSubcategoria";
 
-const CreateHiddenSubCategoria = dynamic(
-  () => import("./HiddenCreateSubcategoria")
-);
+// const CreateHiddenSubCategoria = dynamic(
+//   () => import("./HiddenCreateSubcategoria")
+// );
 // const UpdateHiddenSubcategoria = dynamic(
 //   () => import("./HiddenUpdateSubcategoria")
 // );

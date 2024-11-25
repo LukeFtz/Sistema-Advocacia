@@ -45,10 +45,10 @@ processors:
 #     endpoint: http://localhost:55679
 
 service:
-  # extensions: [pprof, zpages, health_check]
-  telemetry:
-    logs:
-      level: "debug"
+  extensions: [pprof, zpages, health_check]
+  # telemetry:
+  #   logs:
+  #     level: "debug"
   pipelines:
     traces:
       # receivers: [zipkin]

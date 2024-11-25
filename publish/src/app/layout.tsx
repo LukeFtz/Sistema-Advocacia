@@ -46,10 +46,6 @@ export default async function RootLayout({
 }) {
   const session = await auth();
 
-  // const browserTimingHeader = newrelic.getBrowserTimingHeader({
-  //   hasToRemoveScriptWrapper: true,
-  // });
-
   if (session?.user) {
     // TODO: Look into https://react.dev/reference/react/experimental_taintObjectReference
     // filter out sensitive data before passing to client.

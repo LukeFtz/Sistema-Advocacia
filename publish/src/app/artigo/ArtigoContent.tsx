@@ -9,9 +9,10 @@ import { deleteArtigo } from "@/utilities/functions/requests";
 import DeleteComponent from "../../components/geral/DeleteComponent";
 import { memo } from "react";
 import UpdateArtigo from "./UpdateArtigo";
+import CreateArtigo from "./CreateArtigo";
 
 // const UpdateArtigo = dynamic(() => import("./UpdateArtigo"));
-const CreateArtigo = dynamic(() => import("./CreateArtigo"));
+// const CreateArtigo = dynamic(() => import("./CreateArtigo"));
 
 // const ArtigoContent: React.FC<artigoContentType> = ({
 //   data,

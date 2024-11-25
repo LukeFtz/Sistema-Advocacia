@@ -27,13 +27,17 @@ import {
   useMotionValue,
 } from "framer-motion";
 import HiddenSubcategoriaContent from "./HiddenSubcategoriaContent";
+import CategoriaContent from "./CategoriaContent";
+import ArtigoContent from "./ArtigoContent";
+import HiddenCategoriaContent from "./HiddenCategoriaContent";
 
-const CategoriaContent = dynamic(() => import("./CategoriaContent"));
-const ArtigoContent = dynamic(() => import("./ArtigoContent"));
+// const CategoriaContent = dynamic(() => import("./CategoriaContent"));
+// const ArtigoContent = dynamic(() => import("./ArtigoContent"));
 
-const HiddenCategoriaContent = dynamic(
-  () => import("./HiddenCategoriaContent")
-);
+// const HiddenCategoriaContent = dynamic(
+//   () => import("./HiddenCategoriaContent")
+// );
+
 // const HiddenSubcategoriaContent = dynamic(
 //   () => import("./HiddenSubcategoriaContent")
 // );

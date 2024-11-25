@@ -51,7 +51,7 @@
     "framer-motion": "12.0.0-alpha.0",
     "newrelic": "^12.7.0",
     "next": "15.0.3",
-    "next-auth": "^5.0.0-beta.20",
+    "next-auth": "^5.0.0-beta.25",
     "postcss": "8.4.29",
     "react": "19.0.0-rc-66855b96-20241106",
     "react-dom": "19.0.0-rc-66855b96-20241106",

@@ -12,10 +12,11 @@ import {
 } from "@/utilities/types";
 import dropicon from "public/svg/dropicon.svg";
 import Image from "next/image";
+import TextEditor from "../../components/texteditor/TextEditor";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+// const TextEditor = dynamic(
+//   () => import("../../components/texteditor/TextEditor")
+// );
 const formData = new FormData();
 
 const UpdateArtigo: React.FC<updateArtigoComponent> = ({
