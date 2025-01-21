@@ -13,7 +13,8 @@ const EditorFooter = memo(function TextEditorComponent({
   content,
   setTextCont,
   allowed,
-}: textEdittComponent) {
+}: // submit,
+textEdittComponent) {
   // const EditorFooter: React.FC<textEdittComponent> = ({
   //   setTextCont,
   //   content,
@@ -35,6 +36,7 @@ const EditorFooter = memo(function TextEditorComponent({
 
   return (
     <div className="w-full flex justify-end">
+      {/* {submit && ( */}
       <button
         onClick={sendData}
         type="submit"
@@ -46,6 +48,7 @@ const EditorFooter = memo(function TextEditorComponent({
       >
         Publicar
       </button>
+      {/* )} */}
     </div>
   );
 });

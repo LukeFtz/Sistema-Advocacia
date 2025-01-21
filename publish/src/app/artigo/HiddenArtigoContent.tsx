@@ -116,6 +116,7 @@ const HiddenArtigoContent = memo(function ArtigoContentComponent({
       setDataList(auxData);
       setHiddenArtigoSelected(null);
       setHiddenArtigoUpdated(null);
+      setHiddenArtigoUpdateBtn(false);
     }
   }, [hiddenArtigoUpdated, dataList]);
 

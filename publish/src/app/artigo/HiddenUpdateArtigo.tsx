@@ -344,8 +344,16 @@ const HiddenUpdateArtigo: React.FC<updateHiddenArtigoComponent> = ({
             setTextCont={setTextContent}
             content={textContent}
             allowed={true}
+            // submit={false}
           />
         </div>
+        {/* <button
+          // onClick={sendData}
+          type="submit"
+          className="px-8 py-4 bg-custom-orange-btn hover:bg-custom-orange transition-colors hover:text-white"
+        >
+          Publicar
+        </button> */}
       </form>
     </div>
   );

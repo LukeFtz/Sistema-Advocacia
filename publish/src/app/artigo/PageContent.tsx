@@ -222,6 +222,7 @@ const PageContent: React.FC<userAuthData> = ({ role }) => {
 
   useEffect(() => {
     if (hiddenArtigoUpdateBtn) {
+      // setHiddenArtigoUpdateBtn(false);
       getHiddenArticleItemData();
     }
   }, [hiddenArtigoUpdateBtn, hiddenArtigoSelected]);

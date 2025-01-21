@@ -79,7 +79,8 @@ const TextEditor = memo(function TextEditorComponent({
   setTextCont,
   content,
   allowed,
-}: textEdittComponent) {
+}: // submit,
+textEdittComponent) {
   return (
     <div className="w-full">
       <EditorProvider
@@ -93,6 +94,7 @@ const TextEditor = memo(function TextEditorComponent({
             setTextCont={setTextCont}
             content={content}
             allowed={allowed}
+            // submit={submit}
           />
         }
       />

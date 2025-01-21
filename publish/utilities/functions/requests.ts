@@ -397,6 +397,9 @@ export const patchHiddenArtigo = async (body: FormData, id: number) => {
   const res = await fetch(
     "/api/categoria_oculta/subcategoria_oculta/artigo_oculto/item?id=" + id,
     {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
       method: "PATCH",
       body,
     }

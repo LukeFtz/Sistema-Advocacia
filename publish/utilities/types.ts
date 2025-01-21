@@ -8,6 +8,7 @@ export interface selectImageComponent {
 
 export interface textEdittComponent {
   allowed: boolean;
+  // submit: boolean;
   content: JSONContent | null;
   setTextCont: (textContent: JSONContent | null) => void;
 }
