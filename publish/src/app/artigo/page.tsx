@@ -8,7 +8,7 @@ const Page: React.FC = async () => {
 
   if (!session?.user) return <div />;
 
-  console.log(data);
+  // console.log(data);
 
   return (
     <div className="w-screen">

@@ -22,6 +22,7 @@ import {
   resDelete,
 } from "../types";
 import { AUTH_END_POINT } from "../constants";
+import { logger } from "./utils";
 
 export const userAuth = async (body: reqAuth) => {
   try {
@@ -183,6 +184,10 @@ export const deleteDiretriz = async (id: number) => {
 };
 
 export const getCategoriaList = async () => {
+  logger.info("UI Request: location", {
+    application: "Publish web app",
+    pathname: "/api/categoria",
+  });
   const res = await fetch("/api/categoria", {
     headers: {
       "Content-Type": "application/json",

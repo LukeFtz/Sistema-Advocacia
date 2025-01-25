@@ -1,6 +1,5 @@
 "use client";
 import React, { ChangeEvent, useActionState, useState } from "react";
-// import { signIn } from "@/root/auth";
 import Image from "next/image";
 import logo_page from "public/svg/logo_page.svg";
 import {

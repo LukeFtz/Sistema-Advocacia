@@ -1,9 +1,9 @@
 "use server";
 import { signIn, handlers } from "@/root/auth";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { LINK_AUTH_SIGNIN } from "../constants";
 import { AuthError } from "@auth/core/errors";
-import { isRedirectError } from "next/dist/client/components/redirect";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 export const handleSubmit = async (prevState: any, formData: FormData) => {
   // export const handleSubmit = async (username: string, password: string) => {
