@@ -1,5 +1,5 @@
 "use client";
-import React, { ChangeEvent, useState } from "react";
+import React, { ChangeEvent, useActionState, useState } from "react";
 // import { signIn } from "@/root/auth";
 import Image from "next/image";
 import logo_page from "public/svg/logo_page.svg";
@@ -12,7 +12,7 @@ import { handleSubmit } from "@/root/utilities/functions/serverFunctions";
 import { useFormState, useFormStatus } from "react-dom";
 
 const SigninForm: React.FC = () => {
-  const [errorMessage, dispatch] = useFormState(handleSubmit, undefined);
+  const [errorMessage, dispatch] = useActionState(handleSubmit, undefined);
   const { pending } = useFormStatus();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
