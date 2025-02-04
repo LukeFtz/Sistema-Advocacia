@@ -7,7 +7,8 @@ from api.pagination import PaginationClass
 from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
-    ArticleRating, CategoriesListPage, HiddenArticlesList, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria
+    ArticleRating, CategoriesListPage, HiddenArticlesList, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria, \
+    ArtigoPublishListPage
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
@@ -51,14 +52,17 @@ class ArtigoViewSet(viewsets.ModelViewSet):
     queryset = Artigo.objects.all().order_by('titulo')
     serializer_class = ArtigoPublishSerializer
     authentication_classes = [TokenAuthentication]
-    # permission_classes = [IsAuthenticated]
 
     def list(self, request):
-        requested_categoria = int(request.query_params['categoria'])
-        categoria = Categoria.objects.get(id=requested_categoria)
-        queryset = Artigo.objects.filter(categoria=categoria).order_by('titulo')
-        serializer_class = ArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
-        return Response(serializer_class,status=status.HTTP_200_OK)
+        try:
+            requested_categoria = int(request.query_params['categoria'])
+            categoria = Categoria.objects.get(id=requested_categoria)
+            queryset = Artigo.objects.filter(categoria=categoria).order_by('titulo').values('id','titulo')
+            article = ArtigoPublishListPage(fields=queryset, category_id=getattr(categoria,'id'),category_name=getattr(categoria,'nome'))
+            serializer_class = ArtigoPublishListSerializer(article).data
+            return Response(serializer_class,status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()

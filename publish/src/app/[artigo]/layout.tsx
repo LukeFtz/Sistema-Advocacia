@@ -38,7 +38,7 @@ export default async function HeaderLayout({
           Publicar Artigos
         </h1>
       </React.Fragment>
-      <div className="w-3/4 mx-auto h-96 mt-10">
+      <div className="w-3/4 mx-auto mt-10 h-fit">
         <div className="w-3/4 mx-auto grid grid-cols-2 gap-x-1">
           <Link
             href={"/artigo"}

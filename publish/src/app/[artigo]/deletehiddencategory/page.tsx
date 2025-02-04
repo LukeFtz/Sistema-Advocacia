@@ -1,6 +1,6 @@
 import React from "react";
 import DeleteHiddenCategory from "./DeleteHiddenCategory";
-import Modal from "./ModalDeleteHiddenCategory";
+import Modal from "./ModalDeleteHideenCategory";
 
 interface pageProps {
   searchParams: Promise<{ artigo: string; name: string }>;

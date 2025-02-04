@@ -71,10 +71,15 @@ export interface categoriesListReq {
   hidden_category: hiddenCategoriaListReq[];
 }
 
-export interface artigoListReq {
+export interface artigoListItem {
   id: number;
   titulo: string;
-  url: string;
+}
+
+export interface articleListCard {
+  category_id: number;
+  category_name: string;
+  fields: artigoListItem[];
 }
 
 export interface hiddenArtigoListReq {

@@ -12,7 +12,6 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
         model = User
         fields = ['first_name', 'last_name']
 
-
 class CategoriaSerializer(serializers.ModelSerializer):
     destaque_id = serializers.SerializerMethodField()
     def get_destaque_id(self, obj):
@@ -206,13 +205,17 @@ class ArtigoPublishSerializer(serializers.ModelSerializer):
         return data
     class Meta:
         model = Artigo
-        # fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','destaque_id']
         fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','destaque_id','categories_list']
 
-class ArtigoPublishListSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Artigo
-        fields = ['id', 'titulo', 'url']
+class ArtigoPublishListSerializer(serializers.Serializer):
+    category_id = serializers.IntegerField()
+    category_name = serializers.CharField(max_length=80)
+    fields = serializers.JSONField()
+
+# class ArtigoPublishListSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = Artigo
+#         fields = ['id', 'titulo', 'url']
 
 class ArtigoSerializer(serializers.ModelSerializer):
     id = serializers.IntegerField()

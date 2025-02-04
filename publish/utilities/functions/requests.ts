@@ -1,5 +1,6 @@
 import { User } from "next-auth";
 import {
+  articleListCard,
   artigoContent,
   artigoListReq,
   atuacaoContent,
@@ -22,6 +23,7 @@ import {
   resDelete,
 } from "../types";
 import {
+  ARTIGO_END_POINT,
   AUTH_END_POINT,
   LINK_AUTH_SIGNIN,
   LIST_CATEGORIA_END_POINT,
@@ -364,13 +366,29 @@ export const getHiddenArtigoList = async (subcategoria: number) => {
 };
 
 export const getArtigoList = async (categoria: number) => {
-  const res = await fetch("/api/categoria/artigo?categoria=" + categoria, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: artigoListReq[] | null = await res.json();
-  return data;
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST + ARTIGO_END_POINT + "?categoria=" + categoria,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: articleListCard | null = await res.json();
+    return data;
+  } catch (e) {
+    return null;
+  }
 };
 
 export const getArtigoItem = async (id: number) => {
