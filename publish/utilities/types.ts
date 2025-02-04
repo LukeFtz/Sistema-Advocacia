@@ -223,6 +223,11 @@ export interface btnClickComponent {
   setClick: (click: boolean) => void;
 }
 
+export interface btnLinkComponent {
+  valid: boolean;
+  link: string;
+}
+
 export interface btnSubmitComponent {
   valid: boolean;
 }

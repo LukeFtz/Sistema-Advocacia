@@ -21,7 +21,13 @@ import {
   resAuth,
   resDelete,
 } from "../types";
-import { AUTH_END_POINT } from "../constants";
+import {
+  AUTH_END_POINT,
+  LINK_AUTH_SIGNIN,
+  LIST_CATEGORIA_END_POINT,
+} from "../constants";
+import { auth } from "@/root/auth";
+import { redirect } from "next/navigation";
 
 export const userAuth = async (body: reqAuth) => {
   try {
@@ -183,13 +189,29 @@ export const deleteDiretriz = async (id: number) => {
 };
 
 export const getCategoriaList = async () => {
-  const res = await fetch("/api/categoria", {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: categoriesListReq | null = await res.json();
-  return data;
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+
+  try {
+    const res = await fetch(process.env.API_HOST + LIST_CATEGORIA_END_POINT, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Token " + session.user.access_token,
+      },
+      cache: "no-store",
+    });
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: categoriesListReq | null = await res.json();
+
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const getHiddenSubCategoriaList = async () => {

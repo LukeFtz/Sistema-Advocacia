@@ -67,5 +67,5 @@ urlpatterns = [
     path('api/areaatuacao/diretriz/<str:atuacao>/<str:diretriz>', DiretrizByAtuacaoViewSet.as_view()),
     path('api/areaatuacao/main/<str:atuacao>/', AtuacaoPageViewSet.as_view()),
     path('api/areaatuacao/summary', AtuacaoSummaryViewSet.as_view()),
-]
-# ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ]
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

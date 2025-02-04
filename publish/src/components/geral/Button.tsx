@@ -1,11 +1,13 @@
 "use client";
 import {
   btnClickComponent,
+  btnLinkComponent,
   btnSubmitComponent,
   buttonPaginationNavigationType,
 } from "@/utilities/types";
 import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import React from "react";
 
 const SelectButton: React.FC<btnClickComponent> = ({ valid, setClick }) => {
@@ -25,6 +27,22 @@ const SelectButton: React.FC<btnClickComponent> = ({ valid, setClick }) => {
     >
       Selecionar
     </button>
+  );
+};
+
+export const SelectBtn: React.FC<btnLinkComponent> = ({ link, valid }) => {
+  return (
+    <Link
+      href={link}
+      type="button"
+      className={
+        valid
+          ? "w-40 h-11 flex justify-center items-center border border-white hover:border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-white hover:text-white"
+          : "pointer-events-none w-40 h-11 flex justify-center items-center border border-neutral-500 transition-colors rounded-lg text-lg font-noto_sans text-neutral-500"
+      }
+    >
+      Selecionar
+    </Link>
   );
 };
 
