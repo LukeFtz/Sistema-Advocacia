@@ -13,3 +13,5 @@ export const AUTH_END_POINT = "/api/auth/";
 export const LINK_AUTH_SIGNIN = "/auth/signin";
 export const LINK_ATUACAO = "/atuacao";
 export const LINK_ARTIGO = "/artigo";
+
+export const DESTAQUES_CATEGORY_ID = 1;

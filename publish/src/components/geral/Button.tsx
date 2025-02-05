@@ -46,6 +46,25 @@ export const SelectBtn: React.FC<btnLinkComponent> = ({ link, valid }) => {
   );
 };
 
+export const SelectBtnBorder: React.FC<btnLinkComponent> = ({
+  link,
+  valid,
+}) => {
+  return (
+    <Link
+      href={link}
+      type="button"
+      className={
+        valid
+          ? "w-40 h-11 flex justify-center items-center border border-custom-orange hover:border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+          : "pointer-events-none w-40 h-11 flex justify-center items-center border border-neutral-500 transition-colors rounded-lg text-lg font-noto_sans text-neutral-500"
+      }
+    >
+      Selecionar
+    </Link>
+  );
+};
+
 export const CreateButton: React.FC<btnSubmitComponent> = ({ valid }) => {
   return (
     <button

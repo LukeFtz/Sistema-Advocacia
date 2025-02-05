@@ -113,7 +113,7 @@ const ListCategory: React.FC<componentProps> = ({ data, role }) => {
                   ? true
                   : false
               }
-              link="#"
+              link={"/artigo/category/" + categoriaSelected?.id}
             />
           </div>
         </div>
