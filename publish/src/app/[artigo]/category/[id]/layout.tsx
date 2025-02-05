@@ -4,6 +4,7 @@ import React from "react";
 interface pageProps {
   createarticle: React.ReactNode;
   updatearticle: React.ReactNode;
+  deletearticle: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -11,15 +12,16 @@ export default async function HeaderLayout({
   children,
   createarticle,
   updatearticle,
+  deletearticle,
 }: pageProps) {
   const session = await auth();
   if (!session?.user) return <div />;
-  // const data = await getCategoriaList();
 
   return (
     <div lang="pt">
       <div>{createarticle}</div>
       <div>{updatearticle}</div>
+      <div>{deletearticle}</div>
       <main>{children}</main>
     </div>
   );

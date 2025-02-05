@@ -56,10 +56,18 @@ export interface hiddenCategoriaListReq {
   sigla: string;
 }
 
-export interface hiddenSubcategoriaListReq {
+export interface hiddenSubcategoryItem {
   id: number;
   nome: string;
-  main_categoria: number;
+}
+
+export interface hiddenSubcategoriaListReq {
+  // id: number;
+  // nome: string;
+  // main_categoria: number;
+  hidden_category_id: number;
+  hidden_category_name: string;
+  fields: hiddenSubcategoryItem[];
 }
 
 export interface hiddenSubcategoriaContent extends hiddenSubcategoriaListReq {

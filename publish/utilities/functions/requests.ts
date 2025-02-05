@@ -27,6 +27,7 @@ import {
   AUTH_END_POINT,
   LINK_AUTH_SIGNIN,
   LIST_CATEGORIA_END_POINT,
+  LIST_HIDDEN_SUBCATEGORIA_END_POINT,
 } from "../constants";
 import { auth } from "@/root/auth";
 import { redirect } from "next/navigation";
@@ -259,16 +260,33 @@ export const getHiddenCategoriaItem = async (id: number) => {
 };
 
 export const getHiddenSubcategoriaItem = async (id: number) => {
-  const res = await fetch(
-    "/api/categoria_oculta/subcategoria_oculta/item?id=" + id,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST +
+        LIST_HIDDEN_SUBCATEGORIA_END_POINT +
+        "?hidden_categoria=" +
+        id,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
     }
-  );
-  const data: hiddenSubcategoriaContent | null = await res.json();
-  return data;
+    const data: hiddenSubcategoriaContent = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const patchCategoria = async (body: FormData, id: number) => {
@@ -338,17 +356,33 @@ export const hiddenDeleteSubcategoriaItem = async (id: number) => {
 };
 
 export const getHiddenSubcategoriaList = async (subcategoria: number) => {
-  const res = await fetch(
-    "/api/categoria_oculta/subcategoria_oculta?hidden_categoria=" +
-      subcategoria,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST +
+        LIST_HIDDEN_SUBCATEGORIA_END_POINT +
+        "?hidden_categoria=" +
+        subcategoria,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
     }
-  );
-  const data: hiddenSubcategoriaListReq[] | null = await res.json();
-  return data;
+    const data: hiddenSubcategoriaListReq = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const getHiddenArtigoList = async (subcategoria: number) => {

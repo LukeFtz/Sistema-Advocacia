@@ -56,10 +56,15 @@ class HiddenSubCategoriaSerializer(serializers.ModelSerializer):
         fields = ['id','nome','main_categoria','hidden_categories_list']
 
 
-class HiddenSubCategoriaListSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = HiddenSubCategoria
-        fields = ['id','nome','main_categoria']
+class HiddenSubCategoriaListSerializer(serializers.Serializer):
+    hidden_category_id = serializers.IntegerField()
+    hidden_category_name = serializers.CharField(max_length=80)
+    fields = serializers.JSONField()
+
+# class HiddenSubCategoriaListSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = HiddenSubCategoria
+#         fields = ['id','nome','main_categoria']
 
 
 class HiddenArtigoPublishSerializer(serializers.ModelSerializer):

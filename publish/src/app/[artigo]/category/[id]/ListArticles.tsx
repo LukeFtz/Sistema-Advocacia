@@ -13,14 +13,6 @@ interface componentProps {
 }
 
 const ListArticles: React.FC<componentProps> = ({ list, role, id }) => {
-  const [articleSelected, setArticleSelected] = useState<artigoListItem | null>(
-    null
-  );
-
-  const selectItem = (item: artigoListItem) => {
-    setArticleSelected(item);
-  };
-
   return (
     <div className="w-full h-full">
       <div className="w-full border-2 border-custom-orange py-5 px-2 rounded-3xl">
@@ -29,21 +21,20 @@ const ListArticles: React.FC<componentProps> = ({ list, role, id }) => {
             list.map((item) => (
               <div
                 key={item.id}
-                onClick={() => selectItem(item)}
-                className="font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                className="font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 transition-colors"
               >
                 <div className="grid grid-cols-12 w-full">
-                  <div className="col-span-10 w-full">
+                  <div className="col-span-10 w-full flex items-center">
                     <p>{item.titulo}</p>
                   </div>
                   {role.includes("Administrativo") ? (
                     <div className="flex items-center justify-center">
                       <Link
                         href={{
-                          pathname: "/artigo/deletecategory",
+                          pathname: `/artigo/category/${id}/deletearticle`,
                           query: {
-                            artigo: articleSelected?.id,
-                            name: articleSelected?.titulo,
+                            article: item.id,
+                            name: item.titulo,
                           },
                         }}
                         className="p-2 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-full font-bold text-xl font-noto_sans text-red-600 hover:text-white"

@@ -104,6 +104,12 @@ class ArtigoPublishListPage:
         self.category_name=category_name
         self.fields=fields
 
+class HiddenSubcategoryPublishListPage:
+    def __init__(self,hidden_category_id,hidden_category_name,fields):
+        self.hidden_category_id=hidden_category_id
+        self.hidden_category_name=hidden_category_name
+        self.fields=fields
+
 class ArtigosGeneralPage:
     def __init__(self,categoria,icone,artigos,paginacao,categoryList):
         self.categoria=categoria

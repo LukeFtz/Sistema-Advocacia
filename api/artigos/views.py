@@ -8,7 +8,7 @@ from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
     ArticleRating, CategoriesListPage, HiddenArticlesList, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria, \
-    ArtigoPublishListPage
+    ArtigoPublishListPage,HiddenSubcategoryPublishListPage
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
@@ -103,11 +103,24 @@ class HiddenSubCategoriaViewSet(viewsets.ModelViewSet):
     pagination_class = None
 
     def list(self, request):
-        requested_hidden_categoria = int(request.query_params['hidden_categoria'])
-        hidden_categoria = HiddenMainCategoria.objects.get(id=requested_hidden_categoria)
-        queryset = HiddenSubCategoria.objects.filter(main_categoria=hidden_categoria).order_by('nome')
-        serializer_class = HiddenSubCategoriaListSerializer(queryset,many=True,context = {'request': request}).data
-        return Response(serializer_class,status=status.HTTP_200_OK)
+        try:
+            requested_hidden_categoria = int(request.query_params['hidden_categoria'])
+            hidden_categoria = HiddenMainCategoria.objects.get(id=requested_hidden_categoria)
+            queryset = HiddenSubCategoria.objects.filter(main_categoria=hidden_categoria).order_by('nome').values('id','nome')
+            hidden_subcategory = HiddenSubcategoryPublishListPage(fields=queryset, hidden_category_id=getattr(hidden_categoria,'id'), hidden_category_name=getattr(hidden_categoria,'nome'))
+            serializer_class = HiddenSubCategoriaListSerializer(hidden_subcategory).data
+            return Response(serializer_class,status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({"Error":str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    # requested_categoria = int(request.query_params['categoria'])
+    #         categoria = Categoria.objects.get(id=requested_categoria)
+    #         queryset = Artigo.objects.filter(categoria=categoria).order_by('titulo').values('id','titulo')
+    #         article = ArtigoPublishListPage(fields=queryset, category_id=getattr(categoria,'id'),category_name=getattr(categoria,'nome'))
+    #         serializer_class = ArtigoPublishListSerializer(article).data
+    #         return Response(serializer_class,status=status.HTTP_200_OK)
+    #     except Exception as e:
+    #         return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()
