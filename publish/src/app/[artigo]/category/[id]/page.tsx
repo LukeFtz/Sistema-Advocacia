@@ -39,7 +39,11 @@ const Page: React.FC<pageProps> = async ({ params }) => {
           </div>
         </div>
         <div className="w-full">
-          <ListArticles list={data.fields} role={session.user.role} />
+          <ListArticles
+            list={data.fields}
+            role={session.user.role}
+            id={Number.parseInt(id)}
+          />
         </div>
       </div>
     </div>

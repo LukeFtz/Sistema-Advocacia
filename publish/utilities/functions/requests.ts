@@ -392,17 +392,27 @@ export const getArtigoList = async (categoria: number) => {
 };
 
 export const getArtigoItem = async (id: number) => {
-  const res = await fetch("/api/categoria/artigo/item?id=" + id, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: artigoContent | null = await res.json();
-
-  if (process.env.NODE_ENV == "development" && data) {
-    data.imagem = data.imagem.replace("http://api", "http://localhost");
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
   }
-  return data;
+  try {
+    const res = await fetch(process.env.API_HOST + ARTIGO_END_POINT + id, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Token " + session.user.access_token,
+      },
+      cache: "no-store",
+    });
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const getHiddenArtigoItem = async (id: number) => {

@@ -8,10 +8,11 @@ import Link from "next/link";
 
 interface componentProps {
   list: artigoListItem[];
+  id: number;
   role: ("Administrativo" | "Publicacao")[];
 }
 
-const ListArticles: React.FC<componentProps> = ({ list, role }) => {
+const ListArticles: React.FC<componentProps> = ({ list, role, id }) => {
   const [articleSelected, setArticleSelected] = useState<artigoListItem | null>(
     null
   );
@@ -56,8 +57,8 @@ const ListArticles: React.FC<componentProps> = ({ list, role }) => {
                   <div className="flex items-center justify-cente">
                     <Link
                       href={{
-                        pathname: "/artigo/updatecategory",
-                        query: { artigo: articleSelected?.id },
+                        pathname: `/artigo/category/${id}/updatearticle`,
+                        query: { article: item.id },
                       }}
                       className="p-2 flex items-center hover:cursor-pointer border border-dark-blue hover:border-white hover:bg-white transition-colors rounded-full font-bold text-xl font-noto_sans text-dark-blue hover:text-custom-orange"
                     >
