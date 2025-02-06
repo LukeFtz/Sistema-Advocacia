@@ -102,7 +102,7 @@ const ListHiddenCategory: React.FC<componentProps> = ({ data, role }) => {
           </div>
           <div>
             <SelectBtn
-              link="#"
+              link={`/artigo_oculto/hiddencategory/${hiddenCategoriaSelected?.id}`}
               valid={
                 hiddenCategoriaSelected &&
                 (role.includes("Publicacao") || role.includes("Administrativo"))

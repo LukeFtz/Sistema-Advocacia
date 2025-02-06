@@ -34,9 +34,9 @@ const ListHiddenSubcategory: React.FC<componentProps> = ({
                     <div className="flex items-center justify-center">
                       <Link
                         href={{
-                          pathname: `/artigo_oculto/hiddencategory/${hidden_subcategory}/deletesubcategory`,
+                          pathname: `/artigo_oculto/hiddencategory/${hidden_subcategory}/deletehiddensubcategory`,
                           query: {
-                            article: item.id,
+                            hiddensubcategory: item.id,
                             name: item.nome,
                           },
                         }}

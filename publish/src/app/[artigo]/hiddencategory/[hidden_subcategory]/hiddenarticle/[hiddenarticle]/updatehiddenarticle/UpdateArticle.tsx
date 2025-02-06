@@ -1,0 +1,252 @@
+"use client";
+import { Checkbox, Input } from "@/components/geral/Input";
+import React, { FormEvent, useEffect, useState } from "react";
+import { JSONContent } from "@tiptap/react";
+import { getArtigoItem, patchArtigo } from "@/utilities/functions/requests";
+import TextEditor from "@/root/src/components/texteditor/TextEditor";
+import { useRouter } from "next/navigation";
+import { artigoContent, categoryListItem } from "@/root/utilities/types";
+import dropicon from "public/svg/dropicon.svg";
+import Image from "next/image";
+
+interface componentProps {
+  article: number;
+  category: number;
+  data: artigoContent;
+}
+
+const formData = new FormData();
+
+const UpdateArticle: React.FC<componentProps> = ({
+  category,
+  article,
+  data,
+}) => {
+  const router = useRouter();
+
+  const [titulo, setTitulo] = useState<string>(data.titulo);
+  const [descricao, setDescricao] = useState<string>(data.descricao);
+  const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(
+    data.imagem
+  );
+  const [destaque, setDestaque] = useState<boolean>(
+    data.categoria.includes(data.destaque_id) ? true : false
+  );
+  const [textContent, setTextContent] = useState<JSONContent | null>(
+    data.conteudo
+  );
+  const [allowed, setAllowed] = useState<boolean>(false);
+  const [categoriaSelected, setCategoriaSelected] =
+    useState<categoryListItem | null>(null);
+  const [toggleCategoriaList, setToggleCategoriaList] =
+    useState<boolean>(false);
+
+  const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.currentTarget.files) {
+      formData.set("imagem", e.currentTarget.files[0]);
+
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        setImagePath(reader.result);
+      });
+
+      reader.readAsDataURL(e.currentTarget.files[0]);
+    }
+  };
+
+  const selectItem = (item: categoryListItem) => {
+    setCategoriaSelected(item);
+  };
+
+  const toggleCategoria = () => {
+    setToggleCategoriaList(!toggleCategoriaList);
+  };
+
+  const resetvalues = () => {
+    setTitulo("");
+    setDescricao("");
+    setImagePath(null);
+    setDestaque(false);
+    setTextContent({});
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (data && titulo !== data.titulo) {
+      formData.set("titulo", titulo);
+    }
+    if (data && descricao !== data.descricao) {
+      formData.set("descricao", descricao);
+    }
+    if (data && textContent !== data.conteudo) {
+      formData.set("conteudo", JSON.stringify(textContent));
+    }
+    if (data && destaque) {
+      if (toggleCategoriaList && categoriaSelected) {
+        let auxCategory = [data.destaque_id, categoriaSelected.id];
+        formData.set("categoria", JSON.stringify(auxCategory));
+      } else if (!data.categoria.includes(data.destaque_id)) {
+        let auxCategory = data.categoria;
+        auxCategory = [...auxCategory, data.destaque_id];
+        formData.set("categoria", JSON.stringify(auxCategory));
+      }
+    } else if (data && !destaque) {
+      if (toggleCategoriaList && categoriaSelected) {
+        let auxCategory = [categoriaSelected.id];
+        formData.set("categoria", JSON.stringify(auxCategory));
+      } else if (data.categoria.includes(data.destaque_id)) {
+        let auxCategory = data.categoria;
+        const index = auxCategory.indexOf(data.destaque_id);
+        auxCategory.splice(index, 1);
+        formData.set("categoria", JSON.stringify(auxCategory));
+      }
+    }
+    const res = await patchArtigo(formData, article);
+
+    if (res) {
+      resetvalues();
+      router.back();
+    } else {
+      resetvalues();
+      router.back();
+    }
+  };
+
+  useEffect(() => {
+    if (titulo !== "" && descricao !== "" && imagePath) {
+      setAllowed(true);
+    } else {
+      setAllowed(false);
+    }
+  }, [titulo, descricao, imagePath]);
+
+  return (
+    <div className="w-full h-full flex flex-col items-center">
+      <form className="flex flex-col w-full" onSubmit={handleSubmit}>
+        <div className="w-11/12 flex flex-col mx-auto gap-y-5">
+          <div className="items-center gap-x-3 grid grid-cols-12 ">
+            <label className="font-noto_sans text-end col-span-2">
+              Título:
+            </label>
+            <div className="col-span-10">
+              <Input
+                setValue={setTitulo}
+                name="titulo"
+                value={titulo}
+                lenght={200}
+              />
+            </div>
+          </div>
+          <div className="items-center gap-x-3 grid grid-cols-12 ">
+            <label className="font-noto_sans text-end col-span-2">
+              Descricao:
+            </label>
+            <div className="col-span-10">
+              <Input
+                setValue={setDescricao}
+                name="descricao"
+                value={descricao}
+                lenght={300}
+              />
+            </div>
+          </div>
+          <div className="items-center gap-x-3 grid grid-cols-12">
+            <label className="font-noto_sans text-end col-span-2">
+              Imagem Principal:
+            </label>
+            <div className="col-span-10 flex gap-x-10 items-center">
+              <input
+                className="hidden"
+                type="file"
+                id="image_uploads_create_article"
+                name="image_uploads_create_article"
+                onChange={(e) => onImageChange(e)}
+                accept="image/png, image/jpeg"
+              />
+              <label
+                className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
+                        transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
+                htmlFor="image_uploads_create_article"
+              >
+                +
+              </label>
+              {imagePath && (
+                <div className="">
+                  <img
+                    alt="preview image"
+                    // @ts-expect-error
+                    src={imagePath}
+                    object-fit="contain"
+                    className="h-52"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="items-center gap-x-3 grid grid-cols-12 ">
+            <label className="font-noto_sans text-end col-span-2">
+              Destaque:
+            </label>
+            <div className="col-span-10">
+              <Checkbox setValue={setDestaque} value={destaque} />
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="items-center gap-x-3 grid grid-cols-12">
+              <label className="font-noto_sans text-end col-span-2">
+                Trocar Categoria:
+              </label>
+              <div className="col-span-10">
+                <button
+                  type="button"
+                  onClick={toggleCategoria}
+                  className="w-10 h-10 flex items-center justify-center border border-transparent hover:border-custom-orange transition-colors rounded-lg"
+                >
+                  <div
+                    className={
+                      toggleCategoriaList
+                        ? "w-4 mx-auto transition rotate-180"
+                        : "w-4 mx-auto rotate-0"
+                    }
+                  >
+                    <Image alt="dropicon" src={dropicon} object-fit="contain" />
+                  </div>
+                </button>
+              </div>
+            </div>
+            {toggleCategoriaList && (
+              <div>
+                <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
+                  {data &&
+                    data.categories_list.map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => selectItem(item)}
+                        className={
+                          categoriaSelected?.id === item.id
+                            ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                            : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                        }
+                      >
+                        {item.nome}
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="w-11/12 mx-auto mt-10 mb-5">
+          <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
+          <TextEditor
+            setTextCont={setTextContent}
+            content={textContent}
+            allowed={allowed}
+          />
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default UpdateArticle;

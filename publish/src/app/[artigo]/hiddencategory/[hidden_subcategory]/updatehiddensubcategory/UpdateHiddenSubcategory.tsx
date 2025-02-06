@@ -3,17 +3,18 @@ import { Input } from "@/components/geral/Input";
 import React, { FormEvent, useState } from "react";
 import { patchHiddenSubcategoria } from "@/utilities/functions/requests";
 import {
-  hiddenSubcategoriaContent,
+  hiddenSubcategoriaItem,
   hiddenSubcategoryItem,
 } from "@/utilities/types";
 import { AtualizarButton } from "@/components/geral/Button";
 import Image from "next/image";
 import dropicon from "public/svg/dropicon.svg";
+import { useRouter } from "next/navigation";
 
 interface componentProps {
   hidden_subcategory: number;
   hidden_subcategory_select: number;
-  data: hiddenSubcategoriaContent;
+  data: hiddenSubcategoriaItem;
 }
 
 const formData = new FormData();
@@ -23,8 +24,9 @@ const HiddenUpdateSubcategoria: React.FC<componentProps> = ({
   hidden_subcategory_select,
   data,
 }) => {
-  console.log(data);
-  const [nome, setNome] = useState<string>(data.hidden_category_name);
+  const [nome, setNome] = useState<string>(data.nome);
+
+  const router = useRouter();
 
   const [toggleHiddenCategoriaList, setToggleHiddenCategoriaList] =
     useState<boolean>(false);
@@ -48,7 +50,7 @@ const HiddenUpdateSubcategoria: React.FC<componentProps> = ({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (data && nome !== data.hidden_category_name) {
+    if (data && nome !== data.nome) {
       formData.set("nome", nome);
     }
     if (
@@ -65,10 +67,10 @@ const HiddenUpdateSubcategoria: React.FC<componentProps> = ({
     );
     if (res) {
       resetvalues();
-      // setModal(false);
+      router.back();
     } else {
       resetvalues();
-      // setModal(false);
+      router.back();
     }
   };
 
@@ -122,7 +124,7 @@ const HiddenUpdateSubcategoria: React.FC<componentProps> = ({
                 <div>
                   <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
                     {data &&
-                      data.fields.map((item) => (
+                      data.hidden_categories_list.map((item) => (
                         <div
                           key={item.id}
                           onClick={() => selectItem(item)}
@@ -145,9 +147,9 @@ const HiddenUpdateSubcategoria: React.FC<componentProps> = ({
                 valid={
                   data &&
                   nome !== "" &&
-                  (nome !== data.hidden_category_name ||
+                  (nome !== data.nome ||
                     (hiddenCategoriaSelected &&
-                      hidden_subcategory !== hiddenCategoriaSelected.id))
+                      data.main_categoria !== hiddenCategoriaSelected.id))
                     ? true
                     : false
                 }

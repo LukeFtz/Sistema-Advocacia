@@ -10,11 +10,13 @@ import {
   categoriesListReq,
   diretrizContent,
   diretrizListReq,
+  hiddenArticleList,
   hiddenArtigoContent,
   hiddenArtigoListReq,
   hiddenCategoriaContent,
   hiddenCategoriaListReq,
   hiddenSubcategoriaContent,
+  hiddenSubcategoriaItem,
   hiddenSubcategoriaListReq,
   imageGetReq,
   imageType,
@@ -25,6 +27,7 @@ import {
 import {
   ARTIGO_END_POINT,
   AUTH_END_POINT,
+  HIDDEN_ARTIGO_END_POINT,
   LINK_AUTH_SIGNIN,
   LIST_CATEGORIA_END_POINT,
   LIST_HIDDEN_SUBCATEGORIA_END_POINT,
@@ -266,10 +269,7 @@ export const getHiddenSubcategoriaItem = async (id: number) => {
   }
   try {
     const res = await fetch(
-      process.env.API_HOST +
-        LIST_HIDDEN_SUBCATEGORIA_END_POINT +
-        "?hidden_categoria=" +
-        id,
+      process.env.API_HOST + LIST_HIDDEN_SUBCATEGORIA_END_POINT + id,
       {
         headers: {
           "Content-Type": "application/json",
@@ -281,7 +281,7 @@ export const getHiddenSubcategoriaItem = async (id: number) => {
     if (res.status === 401 || res.status === 403) {
       return null;
     }
-    const data: hiddenSubcategoriaContent = await res.json();
+    const data: hiddenSubcategoriaItem = await res.json();
     return data;
   } catch (e) {
     console.log(e);
@@ -386,17 +386,33 @@ export const getHiddenSubcategoriaList = async (subcategoria: number) => {
 };
 
 export const getHiddenArtigoList = async (subcategoria: number) => {
-  const res = await fetch(
-    "/api/categoria_oculta/subcategoria_oculta/artigo_oculto?hidden_subcategoria=" +
-      subcategoria,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST +
+        HIDDEN_ARTIGO_END_POINT +
+        "?hidden_subcategoria=" +
+        subcategoria,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
     }
-  );
-  const data: hiddenArtigoListReq[] | null = await res.json();
-  return data;
+    const data: hiddenArticleList = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const getArtigoList = async (categoria: number) => {

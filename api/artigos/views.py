@@ -8,7 +8,7 @@ from geral.constants import PAGE_PAGINATION_SIZE
 from geral.pernissions import AdminPermission, PublishPermission
 from .models import Categoria, Artigo, ArtigosList, ArtigosGeneralPage, ArtigoMainPage, ArtigosCategoryList, \
     ArticleRating, CategoriesListPage, HiddenArticlesList, HiddenArtigo, HiddenMainCategoria, HiddenSubCategoria, \
-    ArtigoPublishListPage,HiddenSubcategoryPublishListPage
+    ArtigoPublishListPage,HiddenSubcategoryPublishListPage,HiddenArtigoPublishListPage
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
@@ -140,13 +140,17 @@ class HiddenArtigoViewSet(viewsets.ModelViewSet):
     serializer_class = HiddenArtigoPublishSerializer
     authentication_classes = [TokenAuthentication]
     pagination_class = None
-
     def list(self, request):
-        requested_hidden_subcategoria = int(request.query_params['hidden_subcategoria'])
-        hidden_subcategoria = HiddenSubCategoria.objects.get(id=requested_hidden_subcategoria)
-        queryset = HiddenArtigo.objects.filter(categoria=hidden_subcategoria).order_by('titulo')
-        serializer_class = HiddenArtigoPublishListSerializer(queryset,many=True,context = {'request': request}).data
-        return Response(serializer_class,status=status.HTTP_200_OK)
+        try:
+            requested_hidden_subcategoria = int(request.query_params['hidden_subcategoria'])
+            hidden_subcategoria = HiddenSubCategoria.objects.get(id=requested_hidden_subcategoria)
+            queryset = HiddenArtigo.objects.filter(categoria=hidden_subcategoria).order_by('titulo').values('id','titulo')
+            hidden_article = HiddenArtigoPublishListPage(fields=queryset, hidden_category_id=getattr(hidden_subcategoria,'id'),
+                                                        hidden_category_name=getattr(hidden_subcategoria,'nome'))
+            serializer_class = HiddenArtigoPublishListSerializer(hidden_article).data
+            return Response(serializer_class,status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response(None,status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()

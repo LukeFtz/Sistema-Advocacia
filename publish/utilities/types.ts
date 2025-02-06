@@ -70,6 +70,13 @@ export interface hiddenSubcategoriaListReq {
   fields: hiddenSubcategoryItem[];
 }
 
+export interface hiddenSubcategoriaItem {
+  id: number;
+  nome: string;
+  main_categoria: number;
+  hidden_categories_list: hiddenSubcategoryItem[];
+}
+
 export interface hiddenSubcategoriaContent extends hiddenSubcategoriaListReq {
   hidden_categories_list: hiddenCategoriaListReq[];
 }
@@ -95,6 +102,17 @@ export interface hiddenArtigoListReq {
   titulo: string;
   url: string;
   categoria: number;
+}
+
+export interface hiddenArticleItem {
+  id: number;
+  titulo: string;
+}
+
+export interface hiddenArticleList {
+  hidden_category_id: number;
+  hidden_category_name: string;
+  fields: hiddenArticleItem[];
 }
 
 export interface inputType {

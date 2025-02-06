@@ -3,16 +3,16 @@ import DeleteArticle from "./DeleteArticle";
 import Modal from "./ModalDeleteArticle";
 
 interface pageProps {
-  searchParams: Promise<{ hidden_category: string; name: string }>;
+  searchParams: Promise<{ article: string; name: string }>;
 }
 
 const Page: React.FC<pageProps> = async ({ searchParams }) => {
-  const { hidden_category, name } = await searchParams;
+  const { article, name } = await searchParams;
 
   return (
     <div>
       <Modal name={name}>
-        <DeleteArticle id={Number.parseInt(hidden_category)} />
+        <DeleteArticle id={Number.parseInt(article)} />
       </Modal>
     </div>
   );
