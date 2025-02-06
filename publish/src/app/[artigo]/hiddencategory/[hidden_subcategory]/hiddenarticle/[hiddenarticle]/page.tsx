@@ -14,9 +14,6 @@ const Page: React.FC<pageProps> = async ({ params }) => {
   if (!session?.user) return <div />;
   const hidden_subcategory_id = (await params).hidden_subcategory;
   const hidden_article_id = (await params).hiddenarticle;
-  console.log("****");
-  console.log("hidden_subcategory_id:" + hidden_subcategory_id);
-  console.log("hidden_article_id:" + hidden_article_id);
 
   const data = await getHiddenArtigoList(Number.parseInt(hidden_article_id));
   if (!data) notFound();

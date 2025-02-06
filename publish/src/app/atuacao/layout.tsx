@@ -5,24 +5,30 @@ import React from "react";
 import { notFound } from "next/navigation";
 import ListAreaAtuacao from "./ListAreaAtuacao";
 
-interface pageProps {
-  createatuacao: React.ReactNode;
-  updateatuacao: React.ReactNode;
-  deleteatuacao: React.ReactNode;
-  children: React.ReactNode;
-  params: Promise<{ artigo: string }>;
-}
+// interface pageProps {
+//   createatuacao: React.ReactNode;
+//   updateatuacao: React.ReactNode;
+//   deleteatuacao: React.ReactNode;
+//   children: React.ReactNode;
+//   params: Promise<{ artigo: string }>;
+// }
 
 export default async function HeaderLayout({
   children,
-  params,
-  createatuacao,
-  updateatuacao,
-  deleteatuacao,
-}: pageProps) {
+}: // params,
+// createatuacao,
+// updateatuacao,
+// deleteatuacao,
+{
+  // createatuacao: React.ReactNode;
+  // updateatuacao: React.ReactNode;
+  // deleteatuacao: React.ReactNode;
+  children: React.ReactNode;
+  // params: Promise<{ artigo: string }>;
+}) {
   const session = await auth();
   if (!session?.user) return <div />;
-  const artigo = (await params).artigo;
+  // const artigo = (await params).artigo;
   const data = await getAtuacaoList();
 
   if (!data) notFound();
@@ -67,9 +73,9 @@ export default async function HeaderLayout({
           )} */}
         </div>
       </div>
-      <div>{createatuacao}</div>
+      {/* <div>{createatuacao}</div>
       <div>{updateatuacao}</div>
-      <div>{deleteatuacao}</div>
+      <div>{deleteatuacao}</div> */}
       <main>{children}</main>
     </div>
   );

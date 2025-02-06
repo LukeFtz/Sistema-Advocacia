@@ -8,21 +8,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ListHiddenSubcategory from "./ListHiddenSubcategory";
 
-interface pageProps {
-  params: Promise<{ artigo_oculto: string; hidden_subcategory: string }>;
-  createhiddensubcategory: React.ReactNode;
-  updatehiddensubcategory: React.ReactNode;
-  deletehiddensubcategory: React.ReactNode;
-  children: React.ReactNode;
-}
+// interface pageProps {
+//   params: Promise<{ artigo_oculto: string; hidden_subcategory: string }>;
+//   createhiddensubcategory: React.ReactNode;
+//   updatehiddensubcategory: React.ReactNode;
+//   deletehiddensubcategory: React.ReactNode;
+//   children: React.ReactNode;
+// }
 
 export default async function HeaderLayout({
   children,
-  createhiddensubcategory,
-  updatehiddensubcategory,
-  deletehiddensubcategory,
+  // createhiddensubcategory,
+  // updatehiddensubcategory,
+  // deletehiddensubcategory,
   params,
-}: pageProps) {
+}: {
+  params: Promise<{ artigo_oculto: string; hidden_subcategory: string }>;
+  // createhiddensubcategory: React.ReactNode;
+  // updatehiddensubcategory: React.ReactNode;
+  // deletehiddensubcategory: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const session = await auth();
   if (!session?.user) return <div />;
   const id = (await params).hidden_subcategory;
@@ -65,9 +71,9 @@ export default async function HeaderLayout({
           </div>
         </div>
       </div>
-      <div>{createhiddensubcategory}</div>
+      {/* <div>{createhiddensubcategory}</div>
       <div>{updatehiddensubcategory}</div>
-      <div>{deletehiddensubcategory}</div>
+      <div>{deletehiddensubcategory}</div> */}
       <main>{children}</main>
     </div>
   );

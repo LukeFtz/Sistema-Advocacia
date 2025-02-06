@@ -5,27 +5,30 @@ import React from "react";
 import ListCategory from "./ListCategory";
 import ListHiddenCategory from "./ListHiddenCategory";
 
-interface pageProps {
-  createcategory: React.ReactNode;
-  createhiddencategory: React.ReactNode;
-  updatecategory: React.ReactNode;
-  updatehiddencategory: React.ReactNode;
-  deletecategory: React.ReactNode;
-  deletehiddencategory: React.ReactNode;
-  children: React.ReactNode;
-  params: Promise<{ artigo: string }>;
-}
+// interface pageProps {
+//   createcategory: React.ReactNode;
+//   createhiddencategory: React.ReactNode;
+//   updatecategory: React.ReactNode;
+//   updatehiddencategory: React.ReactNode;
+//   deletecategory: React.ReactNode;
+//   deletehiddencategory: React.ReactNode;
+//   children: React.ReactNode;
+//   params: Promise<{ artigo: string }>;
+// }
 
 export default async function HeaderLayout({
   children,
   params,
-  createcategory,
-  createhiddencategory,
-  updatecategory,
-  updatehiddencategory,
-  deletecategory,
-  deletehiddencategory,
-}: pageProps) {
+}: // createcategory,
+// createhiddencategory,
+// updatecategory,
+// updatehiddencategory,
+// deletecategory,
+// deletehiddencategory,
+{
+  children: React.ReactNode;
+  params: Promise<{ artigo: string }>;
+}) {
   const session = await auth();
   if (!session?.user) return <div />;
   const artigo = (await params).artigo;
@@ -102,12 +105,12 @@ export default async function HeaderLayout({
           )}
         </div>
       </div>
-      <div>{createcategory}</div>
+      {/* <div>{createcategory}</div>
       <div>{createhiddencategory}</div>
       <div>{updatecategory}</div>
       <div>{updatehiddencategory}</div>
       <div>{deletecategory}</div>
-      <div>{deletehiddencategory}</div>
+      <div>{deletehiddencategory}</div> */}
       <main>{children}</main>
     </div>
   );
