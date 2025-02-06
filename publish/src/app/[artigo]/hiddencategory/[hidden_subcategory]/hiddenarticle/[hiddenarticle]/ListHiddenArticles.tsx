@@ -9,10 +9,16 @@ import Link from "next/link";
 interface componentProps {
   list: artigoListItem[];
   id: number;
+  hidden_article_id: number;
   role: ("Administrativo" | "Publicacao")[];
 }
 
-const ListHiddenArticles: React.FC<componentProps> = ({ list, role, id }) => {
+const ListHiddenArticles: React.FC<componentProps> = ({
+  list,
+  role,
+  id,
+  hidden_article_id,
+}) => {
   return (
     <div className="w-full h-full">
       <div className="w-full border-2 border-custom-orange py-5 px-2 rounded-3xl">
@@ -31,9 +37,9 @@ const ListHiddenArticles: React.FC<componentProps> = ({ list, role, id }) => {
                     <div className="flex items-center justify-center">
                       <Link
                         href={{
-                          pathname: `/artigo/category/${id}/deletearticle`,
+                          pathname: `/artigo_oculto/hiddencategory/${id}/hiddenarticle/${hidden_article_id}/deletehiddenarticle`,
                           query: {
-                            article: item.id,
+                            hidden_article: item.id,
                             name: item.titulo,
                           },
                         }}
@@ -48,8 +54,8 @@ const ListHiddenArticles: React.FC<componentProps> = ({ list, role, id }) => {
                   <div className="flex items-center justify-cente">
                     <Link
                       href={{
-                        pathname: `/artigo/category/${id}/updatearticle`,
-                        query: { article: item.id },
+                        pathname: `/artigo_oculto/hiddencategory/${id}/hiddenarticle/${hidden_article_id}/updatehiddenarticle`,
+                        query: { hidden_article: item.id },
                       }}
                       className="p-2 flex items-center hover:cursor-pointer border border-dark-blue hover:border-white hover:bg-white transition-colors rounded-full font-bold text-xl font-noto_sans text-dark-blue hover:text-custom-orange"
                     >

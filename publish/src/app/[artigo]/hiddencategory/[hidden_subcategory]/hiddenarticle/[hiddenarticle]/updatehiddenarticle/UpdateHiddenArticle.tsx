@@ -1,43 +1,50 @@
 "use client";
-import { Checkbox, Input } from "@/components/geral/Input";
-import React, { FormEvent, useEffect, useState } from "react";
+import { Input } from "@/components/geral/Input";
+import React, { FormEvent, useState } from "react";
 import { JSONContent } from "@tiptap/react";
-import { getArtigoItem, patchArtigo } from "@/utilities/functions/requests";
 import TextEditor from "@/root/src/components/texteditor/TextEditor";
 import { useRouter } from "next/navigation";
-import { artigoContent, categoryListItem } from "@/root/utilities/types";
+import {
+  categoryListItem,
+  hiddenArtigoContent,
+  hiddenSubcategoriaListReq,
+} from "@/root/utilities/types";
 import dropicon from "public/svg/dropicon.svg";
 import Image from "next/image";
+import {
+  getHiddenSubcategoriaListClient,
+  patchHiddenArtigo,
+} from "@/root/utilities/functions/requests";
 
 interface componentProps {
-  article: number;
-  category: number;
-  data: artigoContent;
+  hidden_article: number;
+  hidden_category: number;
+  data_props: hiddenArtigoContent;
 }
 
 const formData = new FormData();
 
-const UpdateArticle: React.FC<componentProps> = ({
-  category,
-  article,
-  data,
+const UpdateHiddenArticle: React.FC<componentProps> = ({
+  hidden_category,
+  hidden_article,
+  data_props,
 }) => {
   const router = useRouter();
 
-  const [titulo, setTitulo] = useState<string>(data.titulo);
-  const [descricao, setDescricao] = useState<string>(data.descricao);
+  const [dataHiddenSubcategory, setDataHiddenSubcategory] =
+    useState<hiddenSubcategoriaListReq | null>(null);
+  const [titulo, setTitulo] = useState<string>(data_props.titulo);
+  const [descricao, setDescricao] = useState<string>(data_props.descricao);
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(
-    data.imagem
-  );
-  const [destaque, setDestaque] = useState<boolean>(
-    data.categoria.includes(data.destaque_id) ? true : false
+    data_props.imagem
   );
   const [textContent, setTextContent] = useState<JSONContent | null>(
-    data.conteudo
+    data_props.conteudo
   );
-  const [allowed, setAllowed] = useState<boolean>(false);
   const [categoriaSelected, setCategoriaSelected] =
     useState<categoryListItem | null>(null);
+  const [subcategoriaSelected, setSubcategoriaSelected] =
+    useState<categoryListItem | null>({ id: data_props.categoria, nome: "" });
   const [toggleCategoriaList, setToggleCategoriaList] =
     useState<boolean>(false);
 
@@ -54,8 +61,12 @@ const UpdateArticle: React.FC<componentProps> = ({
     }
   };
 
-  const selectItem = (item: categoryListItem) => {
+  const selectCategoryItem = (item: categoryListItem) => {
     setCategoriaSelected(item);
+  };
+
+  const selectItem = (item: categoryListItem) => {
+    setSubcategoriaSelected(item);
   };
 
   const toggleCategoria = () => {
@@ -66,42 +77,33 @@ const UpdateArticle: React.FC<componentProps> = ({
     setTitulo("");
     setDescricao("");
     setImagePath(null);
-    setDestaque(false);
+    setCategoriaSelected(null);
+    setSubcategoriaSelected(null);
+    setToggleCategoriaList(false);
     setTextContent({});
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (data && titulo !== data.titulo) {
+    if (data_props && titulo !== data_props.titulo) {
       formData.set("titulo", titulo);
     }
-    if (data && descricao !== data.descricao) {
+    if (data_props && descricao !== data_props.descricao) {
       formData.set("descricao", descricao);
     }
-    if (data && textContent !== data.conteudo) {
+    if (data_props && textContent !== data_props.conteudo) {
       formData.set("conteudo", JSON.stringify(textContent));
     }
-    if (data && destaque) {
-      if (toggleCategoriaList && categoriaSelected) {
-        let auxCategory = [data.destaque_id, categoriaSelected.id];
-        formData.set("categoria", JSON.stringify(auxCategory));
-      } else if (!data.categoria.includes(data.destaque_id)) {
-        let auxCategory = data.categoria;
-        auxCategory = [...auxCategory, data.destaque_id];
-        formData.set("categoria", JSON.stringify(auxCategory));
-      }
-    } else if (data && !destaque) {
-      if (toggleCategoriaList && categoriaSelected) {
-        let auxCategory = [categoriaSelected.id];
-        formData.set("categoria", JSON.stringify(auxCategory));
-      } else if (data.categoria.includes(data.destaque_id)) {
-        let auxCategory = data.categoria;
-        const index = auxCategory.indexOf(data.destaque_id);
-        auxCategory.splice(index, 1);
-        formData.set("categoria", JSON.stringify(auxCategory));
-      }
+    if (
+      data_props &&
+      toggleCategoriaList &&
+      subcategoriaSelected &&
+      subcategoriaSelected.id !== data_props.categoria
+    ) {
+      formData.set("categoria", subcategoriaSelected.id + "");
     }
-    const res = await patchArtigo(formData, article);
+
+    const res = await patchHiddenArtigo(formData, hidden_article);
 
     if (res) {
       resetvalues();
@@ -112,13 +114,18 @@ const UpdateArticle: React.FC<componentProps> = ({
     }
   };
 
-  useEffect(() => {
-    if (titulo !== "" && descricao !== "" && imagePath) {
-      setAllowed(true);
-    } else {
-      setAllowed(false);
+  const getHiddenSubCategoriaData = async () => {
+    console.log(categoriaSelected);
+    if (categoriaSelected) {
+      const auxData = await getHiddenSubcategoriaListClient(
+        categoriaSelected.id
+      );
+
+      if (auxData) {
+        setDataHiddenSubcategory(auxData);
+      }
     }
-  }, [titulo, descricao, imagePath]);
+  };
 
   return (
     <div className="w-full h-full flex flex-col items-center">
@@ -158,15 +165,15 @@ const UpdateArticle: React.FC<componentProps> = ({
               <input
                 className="hidden"
                 type="file"
-                id="image_uploads_create_article"
-                name="image_uploads_create_article"
+                id="image_uploads_update_article"
+                name="image_uploads_update_article"
                 onChange={(e) => onImageChange(e)}
                 accept="image/png, image/jpeg"
               />
               <label
                 className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                         transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                htmlFor="image_uploads_create_article"
+                htmlFor="image_uploads_update_article"
               >
                 +
               </label>
@@ -183,18 +190,10 @@ const UpdateArticle: React.FC<componentProps> = ({
               )}
             </div>
           </div>
-          <div className="items-center gap-x-3 grid grid-cols-12 ">
-            <label className="font-noto_sans text-end col-span-2">
-              Destaque:
-            </label>
-            <div className="col-span-10">
-              <Checkbox setValue={setDestaque} value={destaque} />
-            </div>
-          </div>
           <div className="w-full">
             <div className="items-center gap-x-3 grid grid-cols-12">
               <label className="font-noto_sans text-end col-span-2">
-                Trocar Categoria:
+                Trocar Subcategoria:
               </label>
               <div className="col-span-10">
                 <button
@@ -215,22 +214,57 @@ const UpdateArticle: React.FC<componentProps> = ({
               </div>
             </div>
             {toggleCategoriaList && (
-              <div>
-                <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
-                  {data &&
-                    data.categories_list.map((item) => (
-                      <div
-                        key={item.id}
-                        onClick={() => selectItem(item)}
-                        className={
-                          categoriaSelected?.id === item.id
-                            ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
-                            : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
-                        }
-                      >
-                        {item.nome}
-                      </div>
-                    ))}
+              <div className="border border-custom-orange max-h-50vh overflow-auto py-5 rounded-2xl my-3 flex flex-col gap-y-10">
+                <div className="flex flex-col gap-y-2 bg-custom-orange/10 p-5 m-5 rounded-xl">
+                  <label className="font-noto_sans text-custom-orange font-semibold">
+                    Categoria:
+                  </label>
+                  <div className="grid grid-cols-3 gap-1 px-20">
+                    {data_props &&
+                      data_props.hidden_categories_list.map((item) => (
+                        <div
+                          key={item.id}
+                          onClick={() => selectCategoryItem(item)}
+                          className={
+                            categoriaSelected?.id === item.id
+                              ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                              : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                          }
+                        >
+                          {item.nome}
+                        </div>
+                      ))}
+                  </div>
+                  <div className="w-full flex justify-end mt-2">
+                    <button
+                      onClick={getHiddenSubCategoriaData}
+                      type="button"
+                      className="w-40 h-11 flex justify-center items-center border border-custom-orange hover:bg-custom-orange transition-colors rounded-lg text-lg font-noto_sans text-custom-orange hover:text-white"
+                    >
+                      Selecionar
+                    </button>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-y-2 bg-custom-orange/10 p-5 m-5 rounded-xl">
+                  <label className="font-noto_sans text-custom-orange font-semibold">
+                    Subcategoria:
+                  </label>
+                  <div className=" grid grid-cols-3 gap-1 px-20">
+                    {dataHiddenSubcategory &&
+                      dataHiddenSubcategory.fields.map((item) => (
+                        <div
+                          key={item.id}
+                          onClick={() => selectItem(item)}
+                          className={
+                            subcategoriaSelected?.id === item.id
+                              ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
+                              : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
+                          }
+                        >
+                          {item.nome}
+                        </div>
+                      ))}
+                  </div>
                 </div>
               </div>
             )}
@@ -241,7 +275,7 @@ const UpdateArticle: React.FC<componentProps> = ({
           <TextEditor
             setTextCont={setTextContent}
             content={textContent}
-            allowed={allowed}
+            allowed={true}
           />
         </div>
       </form>
@@ -249,4 +283,4 @@ const UpdateArticle: React.FC<componentProps> = ({
   );
 };
 
-export default UpdateArticle;
+export default UpdateHiddenArticle;

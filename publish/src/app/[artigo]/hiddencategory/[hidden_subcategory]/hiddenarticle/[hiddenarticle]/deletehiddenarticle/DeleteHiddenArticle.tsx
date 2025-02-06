@@ -1,13 +1,13 @@
 "use client";
 import React from "react";
 import { useRouter } from "next/navigation";
-import { deleteArtigo } from "@/root/utilities/functions/requests";
+import { deleteHiddenArtigo } from "@/root/utilities/functions/requests";
 
-const DeleteArticle: React.FC<{ id: number }> = async ({ id }) => {
+const DeleteHiddenArticle: React.FC<{ id: number }> = async ({ id }) => {
   const router = useRouter();
 
   const deleteItem = async () => {
-    const auxData = await deleteArtigo(id);
+    const auxData = await deleteHiddenArtigo(id);
 
     if (auxData) {
       router.back();
@@ -40,4 +40,4 @@ const DeleteArticle: React.FC<{ id: number }> = async ({ id }) => {
   );
 };
 
-export default DeleteArticle;
+export default DeleteHiddenArticle;

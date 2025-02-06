@@ -355,6 +355,20 @@ export const hiddenDeleteSubcategoriaItem = async (id: number) => {
   return data;
 };
 
+export const getHiddenSubcategoriaListClient = async (subcategoria: number) => {
+  const res = await fetch(
+    "/api/categoria_oculta/subcategoria_oculta?hidden_categoria=" +
+      subcategoria,
+    {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+  const data: hiddenSubcategoriaListReq | null = await res.json();
+  return data;
+};
+
 export const getHiddenSubcategoriaList = async (subcategoria: number) => {
   const session = await auth();
   if (!session?.user) {
@@ -466,20 +480,45 @@ export const getArtigoItem = async (id: number) => {
 };
 
 export const getHiddenArtigoItem = async (id: number) => {
-  const res = await fetch(
-    "/api/categoria_oculta/subcategoria_oculta/artigo_oculto/item?id=" + id,
-    {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
-  const data: hiddenArtigoContent | null = await res.json();
+  // const res = await fetch(
+  //   "/api/categoria_oculta/subcategoria_oculta/artigo_oculto/item?id=" + id,
+  //   {
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   }
+  // );
+  // const data: hiddenArtigoContent | null = await res.json();
 
-  if (process.env.NODE_ENV == "development" && data) {
-    data.imagem = data.imagem.replace("http://api", "http://localhost");
+  // if (process.env.NODE_ENV == "development" && data) {
+  //   data.imagem = data.imagem.replace("http://api", "http://localhost");
+  // }
+  // return data;
+
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
   }
-  return data;
+  try {
+    const res = await fetch(
+      process.env.API_HOST + HIDDEN_ARTIGO_END_POINT + id,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: hiddenArtigoContent = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const patchArtigo = async (body: FormData, id: number) => {

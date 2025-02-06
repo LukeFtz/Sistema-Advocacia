@@ -1,25 +1,24 @@
 "use client";
-import { Checkbox, Input } from "@/components/geral/Input";
+import { Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
 import { JSONContent } from "@tiptap/react";
-import { postArtigo } from "@/utilities/functions/requests";
+import { postHiddenArtigo } from "@/utilities/functions/requests";
 import TextEditor from "@/root/src/components/texteditor/TextEditor";
-import { DESTAQUES_CATEGORY_ID } from "@/root/utilities/constants";
 import { useRouter } from "next/navigation";
 
 interface componentProps {
-  category: number;
+  hidden_category_id: number;
 }
 
 const formData = new FormData();
 
-const CreateHiddenArticle: React.FC<componentProps> = ({ category }) => {
+const CreateHiddenArticle: React.FC<componentProps> = ({
+  hidden_category_id,
+}) => {
   const router = useRouter();
-
   const [titulo, setTitulo] = useState<string>("");
   const [descricao, setDescricao] = useState<string>("");
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
-  const [destaque, setDestaque] = useState<boolean>(false);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
   const [allowed, setAllowed] = useState<boolean>(false);
 
@@ -40,7 +39,6 @@ const CreateHiddenArticle: React.FC<componentProps> = ({ category }) => {
     setTitulo("");
     setDescricao("");
     setImagePath(null);
-    setDestaque(false);
     setTextContent({});
   };
 
@@ -49,19 +47,16 @@ const CreateHiddenArticle: React.FC<componentProps> = ({ category }) => {
     formData.set("titulo", titulo);
     formData.set("descricao", descricao);
     formData.set("conteudo", JSON.stringify(textContent));
-    if (destaque) {
-      let auxCategory = [category, DESTAQUES_CATEGORY_ID];
-      formData.set("categoria", JSON.stringify(auxCategory));
-    } else if (!destaque) {
-      let auxCategory = [category];
-      formData.set("categoria", JSON.stringify(auxCategory));
-    }
-    const res = await postArtigo(formData);
+    formData.set("categoria", hidden_category_id + "");
+
+    const res = await postHiddenArtigo(formData);
 
     if (res) {
+      resetvalues();
       router.back();
     } else {
-      // resetvalues();
+      resetvalues();
+      router.back();
     }
   };
 
@@ -134,14 +129,6 @@ const CreateHiddenArticle: React.FC<componentProps> = ({ category }) => {
                   />
                 </div>
               )}
-            </div>
-          </div>
-          <div className="items-center gap-x-3 grid grid-cols-12 ">
-            <label className="font-noto_sans text-end col-span-2">
-              Destaque:
-            </label>
-            <div className="col-span-10">
-              <Checkbox setValue={setDestaque} value={destaque} />
             </div>
           </div>
         </div>

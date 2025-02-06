@@ -1,18 +1,18 @@
 import React from "react";
-import DeleteArticle from "./DeleteArticle";
-import Modal from "./ModalDeleteArticle";
+import Modal from "./ModalDeleteHiddenArticle";
+import DeleteHiddenArticle from "./DeleteHiddenArticle";
 
 interface pageProps {
-  searchParams: Promise<{ article: string; name: string }>;
+  searchParams: Promise<{ hidden_article: string; name: string }>;
 }
 
 const Page: React.FC<pageProps> = async ({ searchParams }) => {
-  const { article, name } = await searchParams;
+  const { hidden_article, name } = await searchParams;
 
   return (
     <div>
       <Modal name={name}>
-        <DeleteArticle id={Number.parseInt(article)} />
+        <DeleteHiddenArticle id={Number.parseInt(hidden_article)} />
       </Modal>
     </div>
   );

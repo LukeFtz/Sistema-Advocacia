@@ -14,10 +14,11 @@ const Page: React.FC<pageProps> = async ({ params }) => {
   if (!session?.user) return <div />;
   const hidden_subcategory_id = (await params).hidden_subcategory;
   const hidden_article_id = (await params).hiddenarticle;
+  console.log("****");
+  console.log("hidden_subcategory_id:" + hidden_subcategory_id);
+  console.log("hidden_article_id:" + hidden_article_id);
 
-  const data = await getHiddenArtigoList(
-    Number.parseInt(hidden_subcategory_id)
-  );
+  const data = await getHiddenArtigoList(Number.parseInt(hidden_article_id));
   if (!data) notFound();
 
   return (
@@ -29,7 +30,6 @@ const Page: React.FC<pageProps> = async ({ params }) => {
           <div className="flex gap-x-3 items-center justify-self-end">
             <p className="font-noto_sans">Adicionar novo artigo</p>
             <Link
-              // artigo_oculto/hiddencategory/1/hiddenarticle/1
               href={
                 "/artigo_oculto/hiddencategory/" +
                 hidden_subcategory_id +
@@ -53,6 +53,7 @@ const Page: React.FC<pageProps> = async ({ params }) => {
           <ListHiddenArticles
             list={data.fields}
             role={session.user.role}
+            hidden_article_id={Number(hidden_article_id)}
             id={Number.parseInt(hidden_subcategory_id)}
           />
         </div>

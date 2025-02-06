@@ -1,17 +1,19 @@
 import React from "react";
-import CreateCategory from "./CreateHiddenArticle";
+import CreateHiddenArticle from "./CreateHiddenArticle";
 import Modal from "./ModalCreateHiddenArticle";
 
 interface pageProps {
-  params: Promise<{ artigo: string; id: string }>;
+  params: Promise<{ hiddenarticle: string }>;
 }
 
 const Page: React.FC<pageProps> = async ({ params }) => {
-  const category_id = (await params).id;
+  const hidden_category_id = (await params).hiddenarticle;
   return (
     <div>
       <Modal>
-        <CreateCategory category={Number.parseInt(category_id)} />
+        <CreateHiddenArticle
+          hidden_category_id={Number.parseInt(hidden_category_id)}
+        />
       </Modal>
     </div>
   );

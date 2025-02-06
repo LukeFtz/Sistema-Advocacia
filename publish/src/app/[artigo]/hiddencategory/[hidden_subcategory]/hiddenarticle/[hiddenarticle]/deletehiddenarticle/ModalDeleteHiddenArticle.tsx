@@ -7,7 +7,7 @@ interface pageProps {
   name: string;
 }
 
-const ModalDeleteArticle = ({ children, name }: pageProps) => {
+const ModalDeleteHiddenArticle = ({ children, name }: pageProps) => {
   const router = useRouter();
   return (
     <div className="fixed w-screen h-screen top-0 left-0 z-10">
@@ -17,7 +17,7 @@ const ModalDeleteArticle = ({ children, name }: pageProps) => {
             <div className="w-full"></div>
             <div className="text-center col-span-4">
               <span className="font-noto_sans text-center text-2xl">
-                Tem certeza que deseja excluir o artigo:&nbsp;
+                Tem certeza que deseja excluir o artigo oculto:&nbsp;
               </span>
               <span className="font-noto_sans text-center text-2xl font-bold">
                 {name}
@@ -41,4 +41,4 @@ const ModalDeleteArticle = ({ children, name }: pageProps) => {
   );
 };
 
-export default ModalDeleteArticle;
+export default ModalDeleteHiddenArticle;

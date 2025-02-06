@@ -13,7 +13,7 @@ const ModalCreateArticle = ({ children }: { children: React.ReactNode }) => {
             <div className="w-full"></div>
             <div>
               <p className="font-noto_sans text-center text-2xl text-neutral-600">
-                Atualizar Artigo
+                Atualizar Artigo Oculto
               </p>
             </div>
             <div className="w-full flex justify-end">

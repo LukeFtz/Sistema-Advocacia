@@ -18,7 +18,6 @@ import DeleteComponent from "../../components/geral/DeleteComponent";
 import { memo } from "react";
 import HiddenUpdateArtigo from "./HiddenUpdateArtigo";
 
-// const UpdateHiddenArtigo = dynamic(() => import("./HiddenUpdateArtigo"));
 const CreateHiddenArtigo = dynamic(() => import("./HiddenCreateArtigo"));
 
 const HiddenArtigoContent = memo(function ArtigoContentComponent({
