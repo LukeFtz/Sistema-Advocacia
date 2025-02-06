@@ -2,7 +2,7 @@ import { User } from "next-auth";
 import {
   articleListCard,
   artigoContent,
-  artigoListReq,
+  // artigoListReq,
   atuacaoContent,
   atuacaoListReq,
   categoriaContent,
@@ -10,10 +10,10 @@ import {
   categoriesListReq,
   diretrizContent,
   diretrizList,
-  diretrizListReq,
+  // diretrizListReq,
   hiddenArticleList,
   hiddenArtigoContent,
-  hiddenArtigoListReq,
+  // hiddenArtigoListReq,
   hiddenCategoriaContent,
   hiddenCategoriaListReq,
   hiddenSubcategoriaContent,
@@ -22,7 +22,7 @@ import {
   imageGetReq,
   imageType,
   reqAuth,
-  resAuth,
+  // resAuth,
   resDelete,
 } from "../types";
 import {

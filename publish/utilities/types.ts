@@ -244,15 +244,15 @@ export interface updateAtuacaoComponent {
   setModal: (modal: boolean) => void;
 }
 
-export interface updateDiretrizComponent {
-  diretrizSelected: diretrizListReq;
-  setDiretrizUpdated: (diretrizSelected: diretrizListReq | null) => void;
-}
+// export interface updateDiretrizComponent {
+//   diretrizSelected: diretrizListReq;
+//   setDiretrizUpdated: (diretrizSelected: diretrizListReq | null) => void;
+// }
 
-export interface createDiretrizComponent {
-  atuacaoSelected: atuacaoListReq;
-  setDiretrizCreated: (diretrizCreated: diretrizListReq | null) => void;
-}
+// export interface createDiretrizComponent {
+//   atuacaoSelected: atuacaoListReq;
+//   setDiretrizCreated: (diretrizCreated: diretrizListReq | null) => void;
+// }
 
 export interface btnClickComponent {
   valid: boolean;
@@ -273,27 +273,27 @@ export interface atuacaoContentType extends userAuthData {
   setAtuacaoSelectedReq: (atuacaoSelectedReq: atuacaoListReq | null) => void;
 }
 
-export interface diretrizContentType extends userAuthData {
-  data: atuacaoListReq[] | null;
-  diretrizSelected: diretrizListReq | null;
-  setDiretrizSelected: (diretrizSelected: diretrizListReq | null) => void;
-  updateData: diretrizContent | null;
-  setUpdateData: (updateData: diretrizContent | null) => void;
-  diretrizUpdateBtn: boolean;
-  setDiretrizUpdateBtn: (diretrizUpdateBtn: boolean) => void;
-  atuacaoSelectedReq: atuacaoListReq;
-}
+// export interface diretrizContentType extends userAuthData {
+//   data: atuacaoListReq[] | null;
+//   diretrizSelected: diretrizListReq | null;
+//   setDiretrizSelected: (diretrizSelected: diretrizListReq | null) => void;
+//   updateData: diretrizContent | null;
+//   setUpdateData: (updateData: diretrizContent | null) => void;
+//   diretrizUpdateBtn: boolean;
+//   setDiretrizUpdateBtn: (diretrizUpdateBtn: boolean) => void;
+//   atuacaoSelectedReq: atuacaoListReq;
+// }
 
-export interface artigoContentType extends userAuthData {
-  data: artigoListReq[] | null;
-  artigoSelected: artigoListReq | null;
-  setArtigoSelected: (artigoSelected: artigoListReq | null) => void;
-  updateData: artigoContent | null;
-  setUpdateData: (updateData: artigoContent | null) => void;
-  artigoUpdateBtn: boolean;
-  setArtigoUpdateBtn: (artigoUpdateBtn: boolean) => void;
-  categoriaSelectedReq: categoriaListReq;
-}
+// export interface artigoContentType extends userAuthData {
+//   data: artigoListReq[] | null;
+//   artigoSelected: artigoListReq | null;
+//   setArtigoSelected: (artigoSelected: artigoListReq | null) => void;
+//   updateData: artigoContent | null;
+//   setUpdateData: (updateData: artigoContent | null) => void;
+//   artigoUpdateBtn: boolean;
+//   setArtigoUpdateBtn: (artigoUpdateBtn: boolean) => void;
+//   categoriaSelectedReq: categoriaListReq;
+// }
 
 export interface hiddenArtigoContentType extends userAuthData {
   data: hiddenArtigoListReq[] | null;
@@ -388,10 +388,10 @@ export interface resAuth {
   token: string;
 }
 
-export interface updateArtigoComponent {
-  artigoSelected: artigoListReq;
-  setArtigoUpdated: (artigoSelected: artigoListReq | null) => void;
-}
+// export interface updateArtigoComponent {
+//   artigoSelected: artigoListReq;
+//   setArtigoUpdated: (artigoSelected: artigoListReq | null) => void;
+// }
 
 export interface updateHiddenArtigoComponent {
   hiddenArtigoSelected: hiddenArtigoListReq;
@@ -400,10 +400,10 @@ export interface updateHiddenArtigoComponent {
   ) => void;
 }
 
-export interface createArtigoComponent {
-  categoriaSelected: categoriaListReq;
-  setArtigoCreated: (artigoCreated: artigoListReq | null) => void;
-}
+// export interface createArtigoComponent {
+//   categoriaSelected: categoriaListReq;
+//   setArtigoCreated: (artigoCreated: artigoListReq | null) => void;
+// }
 
 export interface createHiddenArtigoComponent {
   subcategoriaSelected: hiddenSubcategoriaListReq;
