@@ -130,10 +130,6 @@ class HiddenArtigoPublishSerializer(serializers.ModelSerializer):
         fields = ['id', 'titulo', 'categoria','descricao','imagem','conteudo','autor','hidden_maincategory','hidden_categories_list','hidden_subcategories_list']
 
 
-# class HiddenArtigoPublishListSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = HiddenArtigo
-#         fields = ['id', 'titulo', 'categoria']
 class HiddenArtigoPublishListSerializer(serializers.Serializer):
     hidden_category_id = serializers.IntegerField()
     hidden_category_name = serializers.CharField(max_length=80)

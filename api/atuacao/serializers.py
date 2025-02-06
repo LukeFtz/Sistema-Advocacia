@@ -41,11 +41,10 @@ class DiretrizSerializer(serializers.ModelSerializer):
         model = Diretrizes
         fields = ['id', 'nome','url', 'atuacao', 'descricao', 'imagem', 'conteudo','atuacao_list']
 
-
-class DiretrizListSerializer(serializers.HyperlinkedModelSerializer):
-    class Meta:
-        model = Diretrizes
-        fields = ['id', 'nome', 'url']
+class DiretrizListSerializer(serializers.Serializer):
+    diretriz_id = serializers.IntegerField()
+    diretriz_name = serializers.CharField(max_length=80)
+    fields = serializers.JSONField()
 
 class AtuacaoSummarySerializer(serializers.Serializer):
     count = serializers.IntegerField()

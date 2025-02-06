@@ -1,25 +1,20 @@
 "use client";
-import { Checkbox, Input } from "@/components/geral/Input";
+import { Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import { JSONContent } from "@tiptap/react";
-import { postHiddenArtigo } from "@/utilities/functions/requests";
-import {
-  createHiddenArtigoComponent,
-  hiddenArtigoListReq,
-} from "@/utilities/types";
+import { postDiretriz } from "@/utilities/functions/requests";
+import TextEditor from "@/root/src/components/texteditor/TextEditor";
+import { useRouter } from "next/navigation";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+interface componentProps {
+  atuacao: number;
+}
 
 const formData = new FormData();
 
-const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
-  setHiddenArtigoCreated,
-  subcategoriaSelected,
-}) => {
-  const [titulo, setTitulo] = useState<string>("");
+const CreateDiretriz: React.FC<componentProps> = ({ atuacao }) => {
+  const router = useRouter();
+  const [nome, setNome] = useState<string>("");
   const [descricao, setDescricao] = useState<string>("");
   const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
   const [textContent, setTextContent] = useState<JSONContent | null>(null);
@@ -39,7 +34,7 @@ const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
   };
 
   const resetvalues = () => {
-    setTitulo("");
+    setNome("");
     setDescricao("");
     setImagePath(null);
     setTextContent({});
@@ -47,58 +42,42 @@ const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    formData.set("titulo", titulo);
+    formData.set("atuacao", atuacao + "");
+    formData.set("nome", nome);
     formData.set("descricao", descricao);
     formData.set("conteudo", JSON.stringify(textContent));
-    formData.set("categoria", subcategoriaSelected.id + "");
-
-    const res = await postHiddenArtigo(formData);
+    const res = await postDiretriz(formData);
 
     if (res) {
-      const auxData: hiddenArtigoListReq = {
-        id: res.id,
-        titulo: res.titulo,
-        url: res.url,
-        categoria: res.categoria,
-      };
-      setHiddenArtigoCreated(auxData);
       resetvalues();
+      router.back();
     } else {
       resetvalues();
+      router.back();
     }
   };
 
   useEffect(() => {
-    if (titulo !== "" && descricao !== "" && imagePath) {
+    if (nome !== "" && descricao !== "" && imagePath) {
       setAllowed(true);
     } else {
       setAllowed(false);
     }
-  }, [titulo, descricao, imagePath]);
+  }, [nome, descricao, imagePath]);
 
   return (
     <div className="w-full h-full flex flex-col items-center">
-      <div className="w-8/12 mx-auto">
-        <p className="text-center text-xl font-bold mt-10 mb-5">Criar Artigo</p>
-      </div>
       <form className="flex flex-col w-full" onSubmit={handleSubmit}>
         <div className="w-11/12 flex flex-col mx-auto gap-y-5">
           <div className="items-center gap-x-3 grid grid-cols-12 ">
-            <label className="font-noto_sans text-end col-span-2">
-              Título:
-            </label>
+            <label className="font-noto_sans text-end col-span-2">Nome:</label>
             <div className="col-span-10">
-              <Input
-                setValue={setTitulo}
-                name="titulo"
-                value={titulo}
-                lenght={200}
-              />
+              <Input setValue={setNome} name="nome" value={nome} lenght={100} />
             </div>
           </div>
           <div className="items-center gap-x-3 grid grid-cols-12 ">
             <label className="font-noto_sans text-end col-span-2">
-              Descricao:
+              descricao:
             </label>
             <div className="col-span-10">
               <Input
@@ -117,15 +96,15 @@ const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
               <input
                 className="hidden"
                 type="file"
-                id="image_uploads_create_article"
-                name="image_uploads_create_article"
+                id="image_uploads_create_guideline"
+                name="image_uploads_create_guideline"
                 onChange={(e) => onImageChange(e)}
                 accept="image/png, image/jpeg"
               />
               <label
                 className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                         transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                htmlFor="image_uploads_create_article"
+                htmlFor="image_uploads_create_guideline"
               >
                 +
               </label>
@@ -143,7 +122,7 @@ const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
             </div>
           </div>
         </div>
-        <div className="w-full mt-10 mb-5">
+        <div className="w-11/12 mx-auto mt-10 mb-5">
           <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
           <TextEditor
             setTextCont={setTextContent}
@@ -156,4 +135,4 @@ const HiddenCreateArtigo: React.FC<createHiddenArtigoComponent> = ({
   );
 };
 
-export default HiddenCreateArtigo;
+export default CreateDiretriz;

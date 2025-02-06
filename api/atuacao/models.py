@@ -22,6 +22,12 @@ class Diretrizes(models.Model):
     def __str__(self):
         return self.nome
 
+class DiretrizesList:
+    def __init__(self,diretriz_id,diretriz_name,fields):
+        self.diretriz_id= diretriz_id
+        self.diretriz_name= diretriz_name
+        self.fields = fields
+
 class AtuacaoSummary:
     def __init__(self,count,atuacao):
         self.count = count

@@ -38,10 +38,15 @@ export interface atuacaoListReq {
   url: string;
 }
 
-export interface diretrizListReq {
+export interface diretrizListItem {
   id: number;
   nome: string;
-  url: string;
+}
+
+export interface diretrizList {
+  diretriz_id: number;
+  diretriz_name: string;
+  fields: diretrizListItem[];
 }
 
 export interface categoriaListReq {

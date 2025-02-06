@@ -3,7 +3,7 @@ from rest_framework.authentication import TokenAuthentication
 from rest_framework.exceptions import NotFound
 
 from geral.pernissions import AdminPermission, PublishPermission
-from .models import AreaAtuacao, Diretrizes, AtuacaoSummary
+from .models import AreaAtuacao, Diretrizes, AtuacaoSummary,DiretrizesList
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
@@ -59,11 +59,15 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     pagination_class = None
 
     def list(self, request):
-        requested_atuacao = int(request.query_params['atuacao'])
-        atuacao = AreaAtuacao.objects.get(id=requested_atuacao)
-        queryset = Diretrizes.objects.filter(atuacao=atuacao).order_by('nome')
-        serializer_class = DiretrizListSerializer(queryset,many=True,context = {'request': request}).data
-        return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
+        try:
+            requested_atuacao = int(request.query_params['atuacao'])
+            atuacao = AreaAtuacao.objects.get(id=requested_atuacao)
+            queryset = Diretrizes.objects.filter(atuacao=atuacao).order_by('nome').values('id','nome')
+            diretriz = DiretrizesList(fields=queryset, diretriz_id=getattr(atuacao,'id'),diretriz_name=getattr(atuacao,'nome'))
+            serializer_class = DiretrizListSerializer(diretriz).data
+            return Response(serializer_class,status=status.HTTP_202_ACCEPTED)
+        except Exception as e:
+            return Response({"error":str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     def destroy(self, request, pk=None):
         obj_del = self.get_object()

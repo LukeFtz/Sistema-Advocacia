@@ -1,55 +1,49 @@
 "use client";
 import { Checkbox, Input } from "@/components/geral/Input";
 import React, { FormEvent, useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-import { JSONContent, useCurrentEditor } from "@tiptap/react";
-import { getArtigoItem, patchArtigo } from "@/utilities/functions/requests";
+import { JSONContent } from "@tiptap/react";
 import {
-  artigoContent,
-  artigoListReq,
+  getArtigoItem,
+  patchArtigo,
+  pathDiretriz,
+} from "@/utilities/functions/requests";
+import TextEditor from "@/root/src/components/texteditor/TextEditor";
+import { useRouter } from "next/navigation";
+import {
+  atuacaoListItem,
   categoryListItem,
-  updateArtigoComponent,
-} from "@/utilities/types";
+  diretrizContent,
+} from "@/root/utilities/types";
 import dropicon from "public/svg/dropicon.svg";
 import Image from "next/image";
 
-const TextEditor = dynamic(
-  () => import("../../components/texteditor/TextEditor")
-);
+interface componentProps {
+  diretriz_selected: number;
+  atuacao_id: number;
+  data: diretrizContent;
+}
+
 const formData = new FormData();
 
-const UpdateArtigo: React.FC<updateArtigoComponent> = ({
-  artigoSelected,
-  setArtigoUpdated,
+const UpdateDiretriz: React.FC<componentProps> = ({
+  diretriz_selected,
+  atuacao_id,
+  data,
 }) => {
-  const [data, setData] = useState<artigoContent | null>(null);
-  const [titulo, setTitulo] = useState<string>("");
-  const [descricao, setDescricao] = useState<string>("");
-  const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(null);
-  const [destaque, setDestaque] = useState<boolean>(false);
-  const [textContent, setTextContent] = useState<JSONContent | null>(null);
-  const [allowed, setAllowed] = useState<boolean>(false);
-  const [categoriaSelected, setCategoriaSelected] =
-    useState<categoryListItem | null>(null);
-  const [toggleCategoriaList, setToggleCategoriaList] =
-    useState<boolean>(false);
+  const router = useRouter();
 
-  const getData = async () => {
-    const auxData = await getArtigoItem(artigoSelected.id);
-    setData(auxData);
-  };
+  const [nome, setNome] = useState<string>(data.nome);
+  const [descricao, setDescricao] = useState<string>(data.descricao);
+  const [imagePath, setImagePath] = useState<string | ArrayBuffer | null>(
+    data.imagem
+  );
+  const [textContent, setTextContent] = useState<JSONContent | null>(
+    data.conteudo
+  );
 
-  const defineData = () => {
-    if (data) {
-      setTitulo(data.titulo);
-      setDescricao(data.descricao);
-      setImagePath(data.imagem);
-      setTextContent(data.conteudo);
-      if (data.categoria.includes(data.destaque_id)) {
-        setDestaque(true);
-      }
-    }
-  };
+  const [atuacaoSelected, setAtuacaoSelected] =
+    useState<atuacaoListItem | null>(null);
+  const [toggleAtuacaoList, setToggleAtuacaoList] = useState<boolean>(false);
 
   const onImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.currentTarget.files) {
@@ -64,28 +58,27 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     }
   };
 
-  const selectItem = (item: categoryListItem) => {
-    setCategoriaSelected(item);
+  const selectItem = (item: atuacaoListItem) => {
+    setAtuacaoSelected(item);
   };
 
-  const toggleCategoria = () => {
-    setToggleCategoriaList(!toggleCategoriaList);
+  const toggleAtuacao = () => {
+    setToggleAtuacaoList(!toggleAtuacaoList);
   };
 
   const resetvalues = () => {
-    setTitulo("");
+    setNome("");
     setDescricao("");
     setImagePath(null);
-    setDestaque(false);
-    setCategoriaSelected(null);
-    setToggleCategoriaList(false);
+    setAtuacaoSelected(null);
+    setToggleAtuacaoList(false);
     setTextContent({});
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (data && titulo !== data.titulo) {
-      formData.set("titulo", titulo);
+    if (data && nome !== data.nome) {
+      formData.set("nome", nome);
     }
     if (data && descricao !== data.descricao) {
       formData.set("descricao", descricao);
@@ -93,98 +86,31 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
     if (data && textContent !== data.conteudo) {
       formData.set("conteudo", JSON.stringify(textContent));
     }
-    if (data && destaque) {
-      if (toggleCategoriaList && categoriaSelected) {
-        let category = [data.destaque_id, categoriaSelected.id];
-        formData.set("categoria", JSON.stringify(category));
-      } else if (!data.categoria.includes(data.destaque_id)) {
-        let category = data.categoria;
-        category = [...category, data.destaque_id];
-        formData.set("categoria", JSON.stringify(category));
-      }
-    } else if (data && !destaque) {
-      if (toggleCategoriaList && categoriaSelected) {
-        let category = [categoriaSelected.id];
-        formData.set("categoria", JSON.stringify(category));
-      } else if (data.categoria.includes(data.destaque_id)) {
-        let category = data.categoria;
-        const index = category.indexOf(data.destaque_id);
-        category.splice(index, 1);
-        formData.set("categoria", JSON.stringify(category));
-      }
+
+    if (toggleAtuacaoList && atuacaoSelected) {
+      let atuacao = atuacaoSelected.id;
+      formData.set("atuacao", String(atuacao));
     }
-    const res = await patchArtigo(formData, artigoSelected.id);
+
+    const res = await pathDiretriz(formData, diretriz_selected);
 
     if (res) {
-      const auxData: artigoListReq = {
-        id: res.id,
-        titulo: res.titulo,
-        url: res.url,
-      };
-      setArtigoUpdated(auxData);
       resetvalues();
+      router.back();
     } else {
       resetvalues();
+      router.back();
     }
   };
 
-  useEffect(() => {
-    defineData();
-  }, [data]);
-
-  useEffect(() => {
-    getData();
-  }, [artigoSelected]);
-
-  // useEffect(() => {
-  //   if (
-  //     data &&
-  //     titulo !== "" &&
-  //     descricao !== "" &&
-  //     imagePath &&
-  //     (titulo !== data.titulo ||
-  //       descricao !== data.descricao ||
-  //       imagePath !== data.imagem ||
-  //       destaque !== data.categoria.includes(data.destaque_id) ||
-  //       (toggleCategoriaList && categoriaSelected))
-  //   ) {
-  //     setAllowed(true);
-  //   } else {
-  //     setAllowed(false);
-  //   }
-  // }, [
-  //   titulo,
-  //   descricao,
-  //   imagePath,
-  //   destaque,
-  //   data,
-  //   toggleCategoriaList,
-  //   categoriaSelected,
-  // ]);
-
   return (
     <div className="w-full h-full flex flex-col items-center">
-      <div className="w-8/12 mx-auto">
-        <p className="text-center text-xl font-bold mt-10 mb-5">
-          Editar Artigo: {data && data.titulo}
-        </p>
-      </div>
-      <p className="text-end w-full my-3 font-bold">
-        Autor: {data && data.autor.first_name + " " + data.autor.last_name}
-      </p>
       <form className="flex flex-col w-full" onSubmit={handleSubmit}>
         <div className="w-11/12 flex flex-col mx-auto gap-y-5">
           <div className="items-center gap-x-3 grid grid-cols-12 ">
-            <label className="font-noto_sans text-end col-span-2">
-              Título:
-            </label>
+            <label className="font-noto_sans text-end col-span-2">Nome:</label>
             <div className="col-span-10">
-              <Input
-                setValue={setTitulo}
-                name="titulo"
-                value={titulo}
-                lenght={200}
-              />
+              <Input setValue={setNome} name="nome" value={nome} lenght={100} />
             </div>
           </div>
           <div className="items-center gap-x-3 grid grid-cols-12 ">
@@ -208,15 +134,15 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
               <input
                 className="hidden"
                 type="file"
-                id="image_uploads_update_article"
-                name="image_uploads_update_article"
+                id="image_uploads_update_guideline"
+                name="image_uploads_update_guideline"
                 onChange={(e) => onImageChange(e)}
                 accept="image/png, image/jpeg"
               />
               <label
                 className="px-4 h-9 flex items-center hover:cursor-pointer border border-custom-orange hover:bg-custom-orange 
                         transition-colors rounded-lg font-bold text-xl font-noto_sans text-custom-orange hover:text-white"
-                htmlFor="image_uploads_update_article"
+                htmlFor="image_uploads_update_guideline"
               >
                 +
               </label>
@@ -233,14 +159,6 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
               )}
             </div>
           </div>
-          <div className="items-center gap-x-3 grid grid-cols-12">
-            <label className="font-noto_sans text-end col-span-2">
-              Destaque:
-            </label>
-            <div className="col-span-10">
-              <Checkbox setValue={setDestaque} value={destaque} />
-            </div>
-          </div>
           <div className="w-full">
             <div className="items-center gap-x-3 grid grid-cols-12">
               <label className="font-noto_sans text-end col-span-2">
@@ -249,12 +167,12 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
               <div className="col-span-10">
                 <button
                   type="button"
-                  onClick={toggleCategoria}
+                  onClick={toggleAtuacao}
                   className="w-10 h-10 flex items-center justify-center border border-transparent hover:border-custom-orange transition-colors rounded-lg"
                 >
                   <div
                     className={
-                      toggleCategoriaList
+                      toggleAtuacaoList
                         ? "w-4 mx-auto transition rotate-180"
                         : "w-4 mx-auto rotate-0"
                     }
@@ -264,16 +182,16 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
                 </button>
               </div>
             </div>
-            {toggleCategoriaList && (
+            {toggleAtuacaoList && (
               <div>
                 <div className="border border-custom-orange max-h-96 overflow-auto py-5 px-20 rounded-2xl my-3 grid grid-cols-3 gap-1">
                   {data &&
-                    data.categories_list.map((item) => (
+                    data.atuacao_list.map((item) => (
                       <div
                         key={item.id}
                         onClick={() => selectItem(item)}
                         className={
-                          categoriaSelected?.id === item.id
+                          atuacaoSelected?.id === item.id
                             ? "font-noto_sans py-2 h-full flex items-center bg-custom-orange text-white ps-5 hover:cursor-pointer transition-colors"
                             : "font-noto_sans py-2 h-full flex items-center hover:bg-custom-orange hover:text-white ps-5 hover:cursor-pointer transition-colors"
                         }
@@ -286,7 +204,7 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
             )}
           </div>
         </div>
-        <div className="w-full mt-10 mb-5">
+        <div className="w-11/12 mx-auto mt-10 mb-5">
           <p className="font-noto_sans text-center mb-2">Conteúdo:</p>
           <TextEditor
             setTextCont={setTextContent}
@@ -299,4 +217,4 @@ const UpdateArtigo: React.FC<updateArtigoComponent> = ({
   );
 };
 
-export default UpdateArtigo;
+export default UpdateDiretriz;

@@ -9,6 +9,7 @@ import {
   categoriaListReq,
   categoriesListReq,
   diretrizContent,
+  diretrizList,
   diretrizListReq,
   hiddenArticleList,
   hiddenArtigoContent,
@@ -27,9 +28,12 @@ import {
 import {
   ARTIGO_END_POINT,
   AUTH_END_POINT,
+  FULL_ATUACAO_END_POINT,
   HIDDEN_ARTIGO_END_POINT,
   LINK_AUTH_SIGNIN,
+  LIST_ATUACAO_END_POINT,
   LIST_CATEGORIA_END_POINT,
+  LIST_DIRETRIZ_END_POINT,
   LIST_HIDDEN_SUBCATEGORIA_END_POINT,
 } from "../constants";
 import { auth } from "@/root/auth";
@@ -93,13 +97,35 @@ export const postImages = async (body: FormData) => {
 };
 
 export const getAtuacaoList = async () => {
-  const res = await fetch("/api/atuacao", {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: atuacaoListReq[] | null = await res.json();
-  return data;
+  // const res = await fetch("/api/atuacao", {
+  //   headers: {
+  //     "Content-Type": "application/json",
+  //   },
+  // });
+  // const data: atuacaoListReq[] | null = await res.json();
+  // return data;
+
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(process.env.API_HOST + LIST_ATUACAO_END_POINT, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Token " + session.user.access_token,
+      },
+      cache: "no-store",
+    });
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: atuacaoListReq[] = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const postAtuacao = async (body: FormData) => {
@@ -112,13 +138,30 @@ export const postAtuacao = async (body: FormData) => {
 };
 
 export const getAtuacaoItem = async (id: number) => {
-  const res = await fetch("/api/atuacao/item?id=" + id, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: atuacaoContent | null = await res.json();
-  return data;
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST + FULL_ATUACAO_END_POINT + id,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: atuacaoContent = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const deleteAtuacaoItem = async (id: number) => {
@@ -142,27 +185,71 @@ export const pathAtuacao = async (body: FormData, id: number) => {
 };
 
 export const getDiretrizList = async (atuacao: number) => {
-  const res = await fetch("/api/atuacao/diretriz?atuacao=" + atuacao, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: diretrizListReq[] | null = await res.json();
-  return data;
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
+  }
+  try {
+    const res = await fetch(
+      process.env.API_HOST + LIST_DIRETRIZ_END_POINT + "?atuacao=" + atuacao,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: diretrizList = await res.json();
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const getDiretrizItem = async (id: number) => {
-  const res = await fetch("/api/atuacao/diretriz/item?id=" + id, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-  const data: diretrizContent | null = await res.json();
+  // const res = await fetch("/api/atuacao/diretriz/item?id=" + id, {
+  //   headers: {
+  //     "Content-Type": "application/json",
+  //   },
+  // });
+  // const data: diretrizContent | null = await res.json();
 
-  if (process.env.NODE_ENV == "development" && data) {
-    data.imagem = data.imagem.replace("http://api", "http://localhost");
+  // if (process.env.NODE_ENV == "development" && data) {
+  //   data.imagem = data.imagem.replace("http://api", "http://localhost");
+  // }
+  // return data;
+  const session = await auth();
+  if (!session?.user) {
+    redirect(LINK_AUTH_SIGNIN);
   }
-  return data;
+  try {
+    const res = await fetch(
+      process.env.API_HOST + LIST_DIRETRIZ_END_POINT + id,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Token " + session.user.access_token,
+        },
+        cache: "no-store",
+      }
+    );
+    if (res.status === 401 || res.status === 403) {
+      return null;
+    }
+    const data: diretrizContent | null = await res.json();
+    if (process.env.NODE_ENV == "development" && data) {
+      data.imagem = data.imagem.replace("http://api", "http://localhost");
+    }
+    return data;
+  } catch (e) {
+    console.log(e);
+    return null;
+  }
 };
 
 export const pathDiretriz = async (body: FormData, id: number) => {
