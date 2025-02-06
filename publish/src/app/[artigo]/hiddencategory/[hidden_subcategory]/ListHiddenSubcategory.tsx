@@ -25,14 +25,6 @@ const ListHiddenSubcategory: React.FC<componentProps> = ({
     setHiddenSubcategoriaSelected(item);
   };
 
-  // useEffect(() => {
-  //   if (hiddenSubcategoriaPick && hiddenSubcategoriaSelected) {
-  //     // setHiddenSubcategoriaSelectedReq(hiddenSubcategoriaSelected);
-  //     // setHiddenSubcategoriaPick(false);
-  //     router.();
-  //   }
-  // }, [hiddenSubcategoriaPick, hiddenSubcategoriaSelected]);
-
   return (
     <div className="w-full h-full">
       <div className="w-full border-2 border-custom-orange py-5 px-2 rounded-3xl">
@@ -64,7 +56,11 @@ const ListHiddenSubcategory: React.FC<componentProps> = ({
                             name: item.nome,
                           },
                         }}
-                        className="p-2 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-full font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                        className={
+                          item.id !== 1
+                            ? "p-2 flex items-center hover:cursor-pointer border border-red-600 hover:bg-red-600 transition-colors rounded-full font-bold text-xl font-noto_sans text-red-600 hover:text-white"
+                            : "pointer-events-none p-2 flex items-center hover:cursor-pointer border border-neutral-500 hover:bg-neutral-500 transition-colors rounded-full font-bold text-xl font-noto_sans text-neutral-500 hover:text-white"
+                        }
                       >
                         <FontAwesomeIcon icon={faTrash} />
                       </Link>

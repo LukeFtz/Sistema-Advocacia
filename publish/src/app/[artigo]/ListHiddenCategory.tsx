@@ -60,7 +60,8 @@ const ListHiddenCategory: React.FC<componentProps> = ({ data, role }) => {
             </Link>
             <p
               className={
-                hiddenCategoriaSelected
+                hiddenCategoriaSelected &&
+                hiddenCategoriaSelected.nome !== "Distrito Federal"
                   ? "font-noto_sans text-white"
                   : "font-noto_sans text-neutral-500"
               }

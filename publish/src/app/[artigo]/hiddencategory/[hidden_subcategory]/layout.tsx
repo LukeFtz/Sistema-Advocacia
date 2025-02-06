@@ -37,7 +37,7 @@ export default async function HeaderLayout({
             <div></div>
             <p className="text-3xl text-center">{data.hidden_category_name}</p>
             <div className="flex gap-x-3 items-center justify-self-end">
-              <p className="font-noto_sans">Adicionar novo artigo</p>
+              <p className="font-noto_sans">Adicionar novo estado</p>
               <Link
                 href={
                   "/artigo_oculto/hiddencategory/" +

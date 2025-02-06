@@ -63,7 +63,9 @@ const ListCategory: React.FC<componentProps> = ({ data, role }) => {
             </Link>
             <p
               className={
-                categoriaSelected
+                categoriaSelected &&
+                categoriaSelected.nome !== "Destaques" &&
+                categoriaSelected.nome !== "Gerais"
                   ? "font-noto_sans text-white"
                   : "font-noto_sans text-neutral-500"
               }

@@ -55,7 +55,6 @@ class DiretrizViewSet(viewsets.ModelViewSet):
     queryset = Diretrizes.objects.all().order_by('nome')
     serializer_class = DiretrizSerializer
     authentication_classes = [TokenAuthentication]
-    # permission_classes = [permissions.IsAuthenticated]
     pagination_class = None
 
     def list(self, request):

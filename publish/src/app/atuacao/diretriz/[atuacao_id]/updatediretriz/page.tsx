@@ -15,6 +15,8 @@ const Page: React.FC<pageProps> = async ({ params, searchParams }) => {
 
   if (!data) return <div></div>;
 
+  console.log(data);
+
   return (
     <div>
       <Modal>
