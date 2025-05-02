@@ -1,3 +1,5 @@
 FROM certbot/certbot:latest
 
-RUN sleep infinity
+WORKDIR /src
+
+COPY --chown=755 ./docker-entrypoint.sh .

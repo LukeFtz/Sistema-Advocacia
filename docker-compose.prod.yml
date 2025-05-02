@@ -92,7 +92,9 @@ services:
       dockerfile: Dockerfile
     image: certbot/certbot:latest
     container_name: certbot
-    command: renew --dry-run
+    entrypoint:
+      - /src/docker-entrypoint.sh
+    # command: renew --dry-run
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
