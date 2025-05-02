@@ -7,3 +7,4 @@ RUN pip install wheel
 RUN pip install uwsgi
 RUN pip install --root-user-action=ignore -r requirements.txt
 COPY . .
+RUN chmod 755 docker-entrypoint.sh
