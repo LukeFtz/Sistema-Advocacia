@@ -88,6 +88,7 @@ services:
   certbot:
     image: certbot/certbot:latest
     container_name: certbot
+    restart: always
     command: renew --dry-run && tail -f /var/log/letsencrypt/letsencrypt.log
     volumes:
       - certbot-conf:/etc/letsencrypt
