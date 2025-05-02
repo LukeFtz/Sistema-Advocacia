@@ -2,4 +2,5 @@ FROM certbot/certbot:latest
 
 WORKDIR /src
 
-COPY --chown=755 ./docker-entrypoint.sh .
+COPY ./docker-entrypoint.sh .
+RUN chmod 755 docker-entrypoint.sh
