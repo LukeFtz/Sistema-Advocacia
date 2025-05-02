@@ -87,17 +87,8 @@ services:
       - pgadmin
   certbot:
     image: certbot/certbot:latest
-    # build:
-    #   context: ./certbot
-    #   dockerfile: Dockerfile
-    # image: certbot/certbot:latest
     container_name: certbot
-    # entrypoint:
-    #   - /entrypoint/docker-entrypoint.sh
-    command:
-      - |
-        sleep infinity
-        renew --dry-run
+    command: renew --dry-run && tail -f /var/log/letsencrypt/letsencrypt.log
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot:/var/www/certbot
